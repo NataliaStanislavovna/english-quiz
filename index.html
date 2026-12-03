@@ -115,45 +115,62 @@ function init() {
 
 function renderAll() {
   const c = document.getElementById('quizContent'); c.innerHTML = ''; let gq = 0;
+  // Dialogue card at the TOP (before all questions)
+  var dAudioTexts = [];
+  sectionData.forEach(s => (s.questions||[]).forEach(q => { if (q.type==='listen' && q.audio_text) dAudioTexts.push(q.audio_text); }));
+  dAudioTexts = [...new Set(dAudioTexts)];
+  var dAudioUrl = quizData.audio_url || '';
+  var subData = quizData.subtitles || [];
+  if (dAudioTexts.length > 0 || subData.length > 0) {
+    let h = '<div class="section-card dialogue-card" id="dialogueCard">';
+    h += '<div class="section-title"><span class="icon">🎧</span> Dialogue — сначала послушай</div>';
+    h += '<div class="section-audio">';
+    if (dAudioUrl) {
+      h += '<audio id="dialogAudio" controls preload="auto" style="width:100%;border-radius:10px;margin-bottom:6px;">';
+      h += '<source src="' + dAudioUrl + '" type="audio/mpeg">';
+      h += '</audio>';
+      h += '<div style="margin-top:8px;display:flex;justify-content:center;gap:8px;align-items:center;">';
+      h += '<span style="font-size:12px;color:var(--text-dim);">Скорость:</span>';
+      h += '<button class="speed-btn" data-speed="0.5" onclick="setAudioSpeed(0.5,this)">🐢 0.5x</button>';
+      h += '<button class="speed-btn" data-speed="0.75" onclick="setAudioSpeed(0.75,this)">0.75x</button>';
+      h += '<button class="speed-btn active" data-speed="1" onclick="setAudioSpeed(1,this)">1x</button>';
+      h += '</div>';
+    } else {
+      h += '<button class="speak-btn" id="dialogueSpeak" data-audio-b64="' + btoa(unescape(encodeURIComponent(JSON.stringify(dAudioTexts)))) + '" onclick="speakSection(this)">🔊</button>';
+    }
+    h += '<div style="font-size:12px;color:var(--text-dim);margin-top:6px;">Послушай и прочитай диалог — вопросы ниже по нему</div>';
+    // Copy button (copies the whole dialogue text to clipboard)
+    h += '<div style="margin-top:10px;display:flex;justify-content:center;">';
+    h += '<button class="speed-btn" style="padding:10px 18px;font-size:14px;" id="copyDialogueBtn" onclick="copyDialogue(this)">📋 Скопировать текст диалога</button>';
+    h += '</div>';
+    // Subtitles / transcript (expandable)
+    if (subData.length > 0) {
+      h += '<div class="subtitles">';
+      h += '<span class="sub-toggle" onclick="toggleSubs(this)">📝 Текст диалога (нажми, чтобы показать/скрыть)</span>';
+      h += '<div class="sub-body" style="display:none;">';
+      subData.forEach(function(sl) {
+        h += '<div class="sub-line">';
+        h += '<div class="sub-speaker">' + esc(sl.speaker) + '</div>';
+        h += '<div class="sub-hanzi">' + esc(sl.text) + '</div>';
+        h += '</div>';
+      });
+      h += '</div>';
+      h += '</div>';
+    }
+    h += '</div>';
+    h += '</div>';
+    c.insertAdjacentHTML('beforeend', h);
+  }
   sectionData.forEach(sec => {
     let h = '<div class="section-card" id="section_' + sec.id + '">';
     h += '<div class="section-title"><span class="icon">' + (sec.icon||'📝') + '</span>' + esc(sec.title) + '</div>';
     if (sec.theory) h += '<div class="theory">' + fmtTheory(sec.theory) + '</div>';
     if (sec.instruction) h += '<div style="font-size:14px;color:var(--text-dim);margin-bottom:14px;">' + esc(sec.instruction) + '</div>';
-    // Section-level audio: use pre-generated MP3 if available, else TTS fallback
+    // Listening section: compact replay button instead of the big audio block
     var secAudioTexts = [...new Set((sec.questions||[]).filter(q=>q.type==='listen'&&q.audio_text).map(q=>q.audio_text))];
-    var secAudioUrl = quizData.audio_url || '';
     if (secAudioTexts.length > 0) {
       h += '<div class="section-audio">';
-      if (secAudioUrl) {
-        h += '<audio id="dialogAudio" controls preload="auto" style="width:100%;border-radius:10px;margin-bottom:6px;">';
-        h += '<source src="' + secAudioUrl + '" type="audio/mpeg">';
-        h += '</audio>';
-        h += '<div style="margin-top:8px;display:flex;justify-content:center;gap:8px;align-items:center;">';
-        h += '<span style="font-size:12px;color:var(--text-dim);">Скорость:</span>';
-        h += '<button class="speed-btn" data-speed="0.5" onclick="setAudioSpeed(0.5,this)">🐢 0.5x</button>';
-        h += '<button class="speed-btn" data-speed="0.75" onclick="setAudioSpeed(0.75,this)">0.75x</button>';
-        h += '<button class="speed-btn active" data-speed="1" onclick="setAudioSpeed(1,this)">1x</button>';
-        h += '</div>';
-      } else {
-        h += '<button class="speak-btn" data-audio-b64="' + btoa(unescape(encodeURIComponent(JSON.stringify(secAudioTexts)))) + '" onclick="speakSection(this)">🔊</button>';
-      }
-      h += '<div style="font-size:12px;color:var(--text-dim);margin-top:6px;">Нажми Play, чтобы послушать диалог</div>';
-      // Subtitles / transcript (like Chinese lessons)
-      var subData = quizData.subtitles || [];
-      if (subData.length > 0) {
-        h += '<div class="subtitles">';
-        h += '<span class="sub-toggle" onclick="toggleSubs(this)">📝 Текст диалога (нажми, чтобы показать/скрыть)</span>';
-        h += '<div class="sub-body" style="display:none;">';
-        subData.forEach(function(sl) {
-          h += '<div class="sub-line">';
-          h += '<div class="sub-speaker">' + esc(sl.speaker) + '</div>';
-          h += '<div class="sub-hanzi">' + esc(sl.text) + '</div>';
-          h += '</div>';
-        });
-        h += '</div>';
-        h += '</div>';
-      }
+      h += '<button class="speed-btn" style="padding:10px 18px;font-size:14px;" onclick="replayDialogue()">▶ Прослушать диалог ещё раз</button>';
       h += '</div>';
     }
     (sec.questions||[]).forEach(q => {
@@ -165,6 +182,44 @@ function renderAll() {
     });
     h += '</div>'; c.insertAdjacentHTML('beforeend', h);
   });
+}
+
+function copyDialogue(btn) {
+  var subData = quizData.subtitles || [];
+  var text = subData.map(function(sl) { return sl.speaker + ': ' + sl.text; }).join('\n');
+  if (!text) {
+    var t = [];
+    sectionData.forEach(s => (s.questions||[]).forEach(q => { if (q.type==='listen' && q.audio_text) t.push(q.audio_text); }));
+    text = t.join('\n');
+  }
+  function done(ok) {
+    var old = '📋 Скопировать текст диалога';
+    btn.textContent = ok ? '✓ Скопировано' : '✗ Не удалось скопировать';
+    setTimeout(function() { btn.textContent = old; }, 2200);
+  }
+  function fallbackCopy(txt) {
+    var ta = document.createElement('textarea'); ta.value = txt;
+    ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.focus(); ta.select();
+    var ok = false; try { ok = document.execCommand('copy'); } catch(e) {}
+    document.body.removeChild(ta); return ok;
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(function() { done(true); }, function() {
+      done(fallbackCopy(text));
+    });
+  } else {
+    done(fallbackCopy(text));
+  }
+}
+
+function replayDialogue() {
+  var card = document.getElementById('dialogueCard');
+  if (card) card.scrollIntoView({behavior:'smooth', block:'center'});
+  var a = document.getElementById('dialogAudio');
+  if (a) { a.currentTime = 0; a.play(); return; }
+  var btn = document.getElementById('dialogueSpeak');
+  if (btn) speakSection(btn);
 }
 
 function speakSection(btn) {
