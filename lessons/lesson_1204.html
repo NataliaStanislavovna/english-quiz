@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Food &amp; Cooking: Bake Sale, Sponges &amp; Measures + Passive &amp; Possessive Gerund (needs doing / my opening)</title>
+<style>
+:root {
+  --bg: #1a1a2e; --card: #16213e; --accent: #e94560; --accent-light: #ff6b81;
+  --correct: #2ed573; --wrong: #ff4757; --text: #eaeaea; --text-dim: #8892a4;
+  --border: #2a3a5e; --btn-radius: 12px;
+  --theory-bg: rgba(255,255,255,0.03); --theory-border: #3a4a6e;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; padding: 16px; -webkit-tap-highlight-color: transparent; }
+.container { max-width: 600px; margin: 0 auto; }
+.header { text-align: center; padding: 20px 0 16px; border-bottom: 1px solid var(--border); margin-bottom: 16px; }
+.header h1 { font-size: 22px; font-weight: 700; color: var(--accent-light); }
+.header .subtitle { font-size: 14px; color: var(--text-dim); margin-top: 4px; }
+.phrase-box { background: linear-gradient(135deg, rgba(233,69,96,0.12), rgba(255,107,129,0.08)); border: 1px solid rgba(233,69,96,0.3); border-radius: 12px; padding: 14px 16px; margin-bottom: 16px; text-align: center; }
+.phrase-box .label { font-size: 11px; color: var(--accent-light); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; }
+.phrase-box .phrase { font-size: 16px; font-weight: 600; font-style: italic; color: var(--text); }
+.phrase-box .translation { font-size: 13px; color: var(--text-dim); margin-top: 4px; }
+.progress-bar { width: 100%; height: 6px; background: var(--border); border-radius: 3px; margin-bottom: 16px; overflow: hidden; }
+.progress-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent-light)); border-radius: 3px; transition: width 0.4s ease; width: 0%; }
+.section-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 20px; margin-bottom: 16px; animation: fadeIn 0.3s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+.section-title { font-size: 16px; font-weight: 700; color: var(--text); margin-bottom: 12px; padding-bottom: 8px; border-bottom: 2px solid var(--accent); display: flex; align-items: center; gap: 8px; }
+.section-audio { text-align: center; margin-bottom: 14px; padding: 12px; background: rgba(233,69,96,0.08); border-radius: 10px; border: 1px solid rgba(233,69,96,0.2); }
+.section-title .icon { font-size: 20px; }
+.theory { background: var(--theory-bg); border-left: 3px solid var(--theory-border); border-radius: 0 8px 8px 0; padding: 12px 14px; margin-bottom: 16px; font-size: 14px; line-height: 1.7; color: var(--text-dim); }
+.theory strong { color: var(--text); font-weight: 600; }
+.question-block { margin-top: 14px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.06); }
+.question-number { font-size: 12px; font-weight: 600; color: var(--accent-light); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; }
+.sentence { font-size: 15px; line-height: 1.7; margin-bottom: 14px; padding: 12px; background: rgba(255,255,255,0.04); border-radius: 8px; }
+.speak-btn { background: rgba(233,69,96,0.15); border: 2px solid var(--accent); border-radius: 50%; width: 52px; height: 52px; font-size: 24px; color: var(--accent-light); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 12px; transition: all 0.2s ease; line-height: 1; }
+.speak-btn:active { transform: scale(0.92); }
+.speak-btn.speaking { animation: pulse 0.8s ease-in-out infinite; background: rgba(233,69,96,0.3); }
+@keyframes pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(233,69,96,0.4); } 50% { box-shadow: 0 0 0 10px rgba(233,69,96,0); } }
+.options { display: flex; flex-direction: column; gap: 8px; }
+.options.horizontal { flex-direction: row; justify-content: center; gap: 12px; }
+.option-btn { background: rgba(255,255,255,0.06); border: 2px solid var(--border); border-radius: var(--btn-radius); padding: 14px 20px; font-size: 15px; color: var(--text); cursor: pointer; transition: all 0.2s ease; text-align: center; min-height: 48px; display: flex; align-items: center; justify-content: center; user-select: none; -webkit-user-select: none; }
+.option-btn:active { transform: scale(0.97); }
+.option-btn.correct { background: rgba(46,213,115,0.15); border-color: var(--correct); color: var(--correct); font-weight: 600; }
+.option-btn.wrong { background: rgba(255,71,87,0.15); border-color: var(--wrong); color: var(--wrong); font-weight: 600; }
+.option-btn:disabled { cursor: default; opacity: 0.7; }
+.option-btn:disabled:active { transform: none; }
+.option-btn .letter { font-weight: 700; margin-right: 8px; color: var(--text-dim); }
+.option-btn.correct .letter { color: var(--correct); }
+.option-btn.wrong .letter { color: var(--wrong); }
+.tf-btn { flex: 1; max-width: 140px; padding: 18px 24px; font-size: 18px; font-weight: 700; letter-spacing: 1px; }
+.explanation { margin-top: 10px; padding: 10px 12px; background: rgba(46,213,115,0.08); border-left: 3px solid var(--correct); border-radius: 0 8px 8px 0; font-size: 13px; line-height: 1.6; color: var(--text-dim); display: none; }
+.explanation.visible { display: block; }
+.results { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 24px; text-align: center; animation: fadeIn 0.5s ease; }
+.results .score { font-size: 48px; font-weight: 800; margin: 16px 0; }
+.results .score .pct { font-size: 24px; color: var(--text-dim); }
+.results .score.excellent { color: var(--correct); }
+.results .score.good { color: var(--accent-light); }
+.results .score.needs-work { color: var(--wrong); }
+.results .message { font-size: 16px; color: var(--text-dim); margin-bottom: 20px; line-height: 1.5; }
+.results-detail { text-align: left; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border); }
+.results-detail h3 { font-size: 14px; color: var(--text-dim); margin-bottom: 12px; text-transform: uppercase; letter-spacing: 1px; }
+.result-item { padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.05); font-size: 14px; line-height: 1.5; }
+.result-item .ri-q { color: var(--text-dim); margin-bottom: 4px; }
+.result-item .ri-correct { color: var(--correct); font-weight: 600; }
+.result-item .ri-wrong { color: var(--wrong); font-weight: 600; text-decoration: line-through; margin-right: 8px; }
+.restart-btn { background: linear-gradient(135deg, var(--accent), var(--accent-light)); border: none; border-radius: var(--btn-radius); padding: 16px 40px; font-size: 16px; font-weight: 700; color: white; cursor: pointer; margin-top: 20px; transition: all 0.2s ease; }
+.restart-btn:active { transform: scale(0.97); }
+.hidden { display: none; }
+.speed-btn { background: rgba(255,255,255,0.08); border: 1px solid var(--border); border-radius: 20px; padding: 6px 14px; font-size: 13px; color: var(--text-dim); cursor: pointer; transition: all 0.2s ease; }
+.subtitles { background: rgba(255,255,255,0.04); border: 1px solid var(--border); border-radius: 10px; padding: 14px; margin-top: 10px; text-align: left; }
+.subtitles .sub-toggle { font-size: 12px; color: var(--accent-light); cursor: pointer; margin-bottom: 8px; display: block; }
+.subtitles .sub-line { margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid rgba(255,255,255,0.05); }
+.subtitles .sub-line:last-child { border-bottom: none; margin-bottom: 0; }
+.subtitles .sub-speaker { font-size: 11px; color: var(--accent-light); text-transform: uppercase; margin-bottom: 2px; }
+.subtitles .sub-hanzi { font-size: 16px; color: var(--text); line-height: 1.6; }
+.speed-btn:active { transform: scale(0.95); }
+.speed-btn.active { background: rgba(233,69,96,0.2); border-color: var(--accent); color: var(--accent-light); font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header"><h1>Food &amp; Cooking: Bake Sale, Sponges &amp; Measures + Passive &amp; Possessive Gerund (needs doing / my opening)</h1><div class="subtitle">2026-12-04</div></div>
+  <div class="phrase-box"><div class="label">💡 Фраза дня</div><div class="phrase">That&#x27;s how the cookie crumbles</div><div class="translation">That&#x27;s how the cookie crumbles — «Вот так и крошится печенье»: философское принятие мелкой неудачи со лёгкой усмешкой, «ничего не поделаешь», «таковы дела». Говорят, когда что-то пошло не так, но драматизировать незачем: осел бисквит, отменился пикник, сорвалась сделка. Логика простая: печенье по природе хрупкое, и если оно раскрошилось — это не катастрофа, а его характер. В диалоге Оскар узнаёт, что его провалившийся «плоский бисквит» в прошлом году продали фермеру как «традиционный плоский хлеб» — и вместо жалоб отвечает: That&#x27;s how the cookie crumbles, добавляя, что сегодня «это печенье поднимется». Близкие по духу: that&#x27;s life, it is what it is, you win some, you lose some.</div></div>
+  <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+  <div id="quizContent"></div>
+  <div class="results hidden" id="results">
+    <div style="font-size:14px;color:var(--text-dim);text-transform:uppercase;letter-spacing:1px;">Результат</div>
+    <div class="score" id="scoreDisplay"></div>
+    <div class="message" id="scoreMessage"></div>
+    <div class="results-detail" id="resultsDetail"></div>
+    <button class="restart-btn" onclick="restartQuiz()">Пройти ещё раз</button>
+  </div>
+</div>
+<script>
+const quizData = {"title": "Food & Cooking: Bake Sale, Sponges & Measures + Passive & Possessive Gerund (needs doing / my opening)", "subtitle": "2026-12-04", "date": "2026-12-04", "phrase_of_the_day": "That's how the cookie crumbles", "phrase_translation": "That's how the cookie crumbles — «Вот так и крошится печенье»: философское принятие мелкой неудачи со лёгкой усмешкой, «ничего не поделаешь», «таковы дела». Говорят, когда что-то пошло не так, но драматизировать незачем: осел бисквит, отменился пикник, сорвалась сделка. Логика простая: печенье по природе хрупкое, и если оно раскрошилось — это не катастрофа, а его характер. В диалоге Оскар узнаёт, что его провалившийся «плоский бисквит» в прошлом году продали фермеру как «традиционный плоский хлеб» — и вместо жалоб отвечает: That's how the cookie crumbles, добавляя, что сегодня «это печенье поднимется». Близкие по духу: that's life, it is what it is, you win some, you lose some.", "audio_url": "https://nataliastanislavovna.github.io/english-quiz/lessons/audio_1204.mp3", "sections": [{"id": "s1", "title": "Vocabulary — Food & Cooking: Bake Sale, Sponges & Measures", "icon": "📚", "theory": "", "instruction": "", "questions": [{"id": "v1", "type": "choice", "sentence": "The recipe says 'a heaped teaspoon of cocoa'. How much cocoa goes into the spoon?", "options": ["A full spoon, with a small mound of cocoa rising above the rim", "Half a spoon, with the cocoa pressed down firmly with a knife", "A spoon filled exactly to the rim and smoothed off with a knife", "Two spoons of cocoa, because heaped always means double the amount"], "correct": "A full spoon, with a small mound of cocoa rising above the rim", "explanation": "A heaped teaspoon (also called a heaped spoonful) is a full spoon with a small hill of the ingredient above the rim - you dip the spoon in and take it as it comes. The opposite is a level teaspoon: you fill the spoon and smooth it flat with the back of a knife. In baking the difference matters, because a proud little mountain of baking powder can flatten a whole sponge - exactly Oscar's problem in the dialogue. Why the other options are wrong: the option \"Half a spoon, with the cocoa pressed down firmly with a knife\" describes neither heaped nor level - that is a pressed spoon, a third thing; \"A spoon filled exactly to the rim and smoothed off with a knife\" is a level teaspoon, the opposite of heaped; \"Two spoons of cocoa, because heaped always means double the amount\" is a myth - heaped is one generous spoon, not two."}, {"id": "v2", "type": "choice", "sentence": "Oscar offers to bake 'a double batch of scones' for the bake sale. What does he mean?", "options": ["One complete set of ingredients, prepared twice, giving twice as many scones", "One set of scones baked twice as long, until the edges turn dark golden", "Scones rolled out two times, so that no leftover dough goes to waste", "A special scone recipe from his grandmother that uses double the butter"], "correct": "One complete set of ingredients, prepared twice, giving twice as many scones", "explanation": "A batch is one complete preparation of a recipe: everything you mix and bake in one go - a batch of cookies, a batch of scones. A double batch means you take the recipe twice: two eggs become four, one spoon of baking powder becomes two, and you get twice as many scones. If you want fewer, you bake half a batch. Why the other options are wrong: the option \"One set of scones baked twice as long, until the edges turn dark golden\" confuses a batch with baking time - a double batch is more scones, not more minutes in the oven; \"Scones rolled out two times\" is about re-rolling dough, not about quantity; \"A special scone recipe from his grandmother that uses double the butter\" describes one rich recipe, not the amount of scones."}, {"id": "v3", "type": "choice", "sentence": "On the bake sale poster, Ruby promises 'a classic Victoria sponge'. What will people buy?", "options": ["A light, soft cake made with eggs, flour, sugar and butter, with cream in the middle", "A small bread roll filled with warm soup, sold in a paper bag at the stall", "A rich chocolate tart with a hard biscuit base and a thick glossy topping", "A soft kitchen pad used for wiping flour off the worktop, sold as a joke"], "correct": "A light, soft cake made with eggs, flour, sugar and butter, with cream in the middle", "explanation": "In British English a sponge (or a sponge cake) is a light, airy cake made from eggs, flour, sugar and butter. A Victoria sponge is the classic version: two round layers with jam and cream in the middle. The name comes from the texture - soft and springy, like pressing a sponge with a finger. In the dialogue, Oscar's sponge chose a flatter lifestyle, which means it sadly collapsed. Why the other options are wrong: the option \"A small bread roll filled with warm soup\" is bread, not cake, and soup does not travel in rolls; \"A rich chocolate tart with a hard biscuit base\" is a tart, a different family of dessert; \"A soft kitchen pad used for wiping flour\" is the household object that shares the name - a trap for translators, not a bake sale item."}, {"id": "v4", "type": "choice", "sentence": "The last line of the recipe says 'Dust the top with icing sugar'. What should you do?", "options": ["Sprinkle a thin layer of fine white sugar over the top of the cake", "Press brown sugar gently into the sides with the back of a spoon", "Pour warm caramel over the cake and let it run down the edges", "Spread a thick layer of butter cream over the top with a knife"], "correct": "Sprinkle a thin layer of fine white sugar over the top of the cake", "explanation": "To dust here means to sprinkle a fine, light layer of a powder over food. Icing sugar (in American English: powdered sugar or confectioners' sugar) is sugar ground to a soft white powder, and dusting the top of a cake with it is the classic finish - often through a little sieve, so the layer stays thin and even. You can also dust a worktop with flour, like Ruby in the dialogue. Why the other options are wrong: the option \"Press brown sugar gently into the sides\" is not dusting - dusting is light and from above, never pressed; \"Pour warm caramel over the cake\" is glazing, a much heavier and wetter operation; \"Spread a thick layer of butter cream\" is frosting the cake - a useful step, but a different one, with a different tool."}]}, {"id": "s2", "title": "Grammar — Passive & Possessive Gerund (needs doing / my opening)", "icon": "📖", "theory": "", "instruction": "", "questions": [{"id": "g1", "type": "choice", "sentence": "Complete: 'This baking tin is rusty. It ___ before we use it.'", "options": ["needs cleaning", "needs to clean", "need cleaning", "needs cleaned"], "correct": "needs cleaning", "explanation": "After need, the gerund has a passive meaning: It needs cleaning means somebody should clean it - the tin does not clean anything itself. The same pattern works with want and deserve: the oven wants cleaning, the recipe deserves printing. There is a full alternative with the same meaning: needs to be cleaned. But needs to clean says the tin itself would do the cleaning, and rusty tins rarely volunteer. Why the other options are wrong: the option \"needs to clean\" gives the tin an impossible job - cleaning something else; \"need cleaning\" breaks agreement, because it takes a verb with -s; \"needs cleaned\" drops the gerund and sounds wrong to most speakers - say needs cleaning or needs to be cleaned."}, {"id": "g2", "type": "choice", "sentence": "The kitchen is hot and Ruby wants to open the window herself. Which question asks exactly for that permission?", "options": ["Do you mind my opening the window for a bit?", "Do you mind opening the window for a bit?", "Do you mind to opening the window for a bit?", "Do you mind I opening the window for a bit?"], "correct": "Do you mind my opening the window for a bit?", "explanation": "My opening is the possessive plus gerund: my says WHO does the opening, and the gerund names the action. Do you mind my opening the window? asks permission for your own action. In relaxed speech you may hear Do you mind me opening the window?, which is fine informally, but the my version is the one for careful and exam English. Why the other options are wrong: the option \"Do you mind opening the window for a bit?\" is a correct sentence with a different job - it asks OSCAR to open the window, because that gerund belongs to the listener; \"Do you mind to opening\" is not English - mind takes the gerund directly, never to plus gerund; \"Do you mind I opening\" puts a subject pronoun in front of a gerund, which English does not allow."}, {"id": "g3", "type": "choice", "sentence": "Ruby says 'The butter needs softening'. What does the gerund 'softening' tell you?", "options": ["Somebody should soften the butter - the gerund has a passive meaning here", "The butter will soften by itself, because the gerund is active here", "The butter was softened earlier, so the gerund points to the past", "The butter is softening right now on the warm windowsill"], "correct": "Somebody should soften the butter - the gerund has a passive meaning here", "explanation": "In the pattern need plus gerund, the gerund receives the action instead of doing it: the butter needs softening means somebody should soften the butter. It is a passive idea in an active-looking form. Compare the two shapes with the same meaning: the butter needs softening = the butter needs to be softened. The pattern loves kitchens and workshops: the windows need washing, the knives need sharpening. Why the other options are wrong: the option \"The butter will soften by itself\" turns the butter into the performer, but butter does not take orders - the job belongs to a warm room; \"was softened earlier\" is a finished past action, while needs points to a job still waiting; \"is softening right now\" describes a process in progress, and here nothing has started yet."}, {"id": "g4", "type": "choice", "sentence": "Complete: 'Oscar is proud of his kitchen. He can't stand ___ about it.'", "options": ["being teased", "be teased", "teasing", "been teased"], "correct": "being teased", "explanation": "The gerund can take a passive form: being plus the third form of the verb. He can't stand being teased about it means he hates it when other people tease HIM about his kitchen. Oscar receives the teasing - he is the object, not the performer. Compare the active gerund with the same verb: He can't stand teasing his sister (he does the teasing - and enjoys nothing about it). Why the other options are wrong: the option \"teasing\" is the active gerund, and it changes the story - it would mean that Oscar teases other people about his kitchen; \"be teased\" is a bare infinitive, and after can't stand the natural pattern is the gerund; \"been teased\" is a participle without being, and it cannot follow stand."}]}, {"id": "s3", "title": "Practical English — At the Bake Sale & in the Kitchen", "icon": "💬", "theory": "", "instruction": "", "questions": [{"id": "p1", "type": "choice", "sentence": "You are at a charity bake sale. Which line buys you a slice and makes the baker happy?", "options": ["Could I have a slice of the lemon sponge, please? It looks wonderful.", "Give me a piece of that lemon thing, if it is not too dry inside.", "How much is the lemon cake? I hope it was baked this century.", "I will take the lemon cake, unless you have something cheaper."], "correct": "Could I have a slice of the lemon sponge, please? It looks wonderful.", "explanation": "A good line at a stall does three small things: a polite request (Could I have..., please), a clear item, and a warm word about the baking (It looks wonderful). The baker is usually a volunteer who got up at six in the morning, so a compliment costs nothing and pays double. Other good lines: I will take two of the scones, please - they smell amazing; Is the sponge homemade? It is beautiful. Why the other options are wrong: the option \"Give me a piece of that lemon thing\" - Give me is too blunt for a stall, and lemon thing sounds like an insult to the lemon; \"I hope it was baked this century\" makes a joke about food safety - funny among friends, rude to a stranger with an oven; \"unless you have something cheaper\" turns a charity sale into a market haggle, and charity stalls do not haggle."}, {"id": "p2", "type": "choice", "sentence": "The recipe says 'Let the cake cool before frosting'. You want to know how long to wait. What do you ask?", "options": ["Roughly how long should the cake cool before the frosting goes on?", "When exactly do you plan to stop standing there doing nothing?", "Is there a law that cakes must be cold, or is that just a myth?", "How many degrees cold does the cake have to be for the frosting?"], "correct": "Roughly how long should the cake cool before the frosting goes on?", "explanation": "When a recipe or a cook gives an instruction, the natural move is a short, friendly question about the practical part - the time. Roughly softens the question: you are not demanding a laboratory answer, just a working number. Repeating the step, before the frosting goes on, shows you listened. Other useful lines: Should we wait ten minutes or longer? Does it have to be completely cold? Why the other options are wrong: the option \"When exactly do you plan to stop standing there doing nothing?\" treats the waiting as laziness, but waiting is a real step in the recipe - and the line sounds like an attack; \"Is there a law that cakes must be cold\" is teasing, not asking, and it gets you no number; \"How many degrees cold does the cake have to be\" asks for a thermometer reading, which no home recipe will ever give you."}]}, {"id": "s4", "title": "Challenge", "icon": "✏️", "theory": "", "instruction": "", "questions": [{"id": "c1", "type": "choice", "sentence": "Which sentence is completely correct and means that somebody should open the window and soften the butter?", "options": ["The kitchen is stuffy; the window wants opening, and the butter needs softening.", "The kitchen is stuffy; the window wants to open, and the butter needs to soften.", "The kitchen is stuffy; the window wants open, and the butter needs soft.", "The kitchen is stuffy; the window wants to opening, and the butter needs softened."], "correct": "The kitchen is stuffy; the window wants opening, and the butter needs softening.", "explanation": "This is the passive-gerund pattern twice in one sentence. Need plus gerund you know well: the butter needs softening means somebody should soften it. Want works the same way in British English: the window wants opening means somebody should open it - you will hear it in shops and kitchens (your coat wants washing). The meaning is passive even though the form looks active. Why the other options are wrong: the option \"the window wants to open, and the butter needs to soften\" gives the window and the butter impossible ambitions - windows do not open by decision, and butter does not soften itself on command; \"the window wants open, and the butter needs soft\" drops the gerund and leaves broken English; \"the window wants to opening, and the butter needs softened\" mixes a wrong to with a participle without being, so neither half works."}, {"id": "c2", "type": "choice", "sentence": "Oscar hears that his flat sponge was once sold as 'traditional flatbread' and says: 'That's how the cookie crumbles.' What does he mean?", "options": ["You calmly accept a small failure, because such things simply happen", "You promise that the pastry will work out perfectly next time", "You blame the shop for selling you broken biscuits again", "You suggest crumbling cookies over the cake as a decoration"], "correct": "You calmly accept a small failure, because such things simply happen", "explanation": "That's how the cookie crumbles means that is life, nothing to be done about it - said calmly, with a small smile, about a failure that is too small for drama. Cookies are fragile: if one crumbles, that is their nature, not a tragedy. Oscar has just heard that his failed sponge became a farmer's flatbread, and instead of complaining he accepts it - and then adds his own promise that today this cookie rises. Why the other options are wrong: the option \"You promise that the pastry will work out perfectly next time\" - the idiom accepts the past, it does not guarantee the future, though Oscar adds his own promise separately; \"You blame the shop for selling broken biscuits\" turns the idiom into a complaint, but there is no blame in it; \"You suggest crumbling cookies over the cake as a decoration\" takes the picture literally - the idiom never tells you to cook anything."}]}, {"id": "s5", "title": "Listening Comprehension", "icon": "🎧", "theory": "", "instruction": "Listen to the audio, then answer the questions below.", "questions": [{"id": "l1", "type": "listen", "sentence": "Listen to the dialogue. Why does Oscar say his sponge 'chose a flatter lifestyle'?", "options": ["The cake collapsed in the oven, and he is joking about the disaster", "The cake was baked in a flat bread tin borrowed from a farmer", "The cake was pressed flat on purpose to fit into a cake box", "The cake is a modern flatbread recipe that Oscar wanted to try"], "correct": "The cake collapsed in the oven, and he is joking about the disaster", "explanation": "At the start Ruby asks Did your sponge collapse again?, and Oscar answers that it did not collapse - it chose a flatter, more modern lifestyle, and connoisseurs will understand. This is Oscar's humour: the cake failed and came out flat, and he presents the failure as a style choice. Ruby's reply confirms the truth: the animal shelter needs money, not installation art. Why the other options are wrong: the option \"baked in a flat bread tin borrowed from a farmer\" mixes up two jokes - the farmer appears later in the dialogue, and he bought the flat sponge, he did not lend a tin; \"pressed flat on purpose to fit into a cake box\" - nobody mentions a box, and Oscar never plans flatness, it simply happens to him; \"a modern flatbread recipe that Oscar wanted to try\" - flatbread is Lily's sales story for the failed sponge, not a recipe Oscar chose.", "audio_text": "Ruby(F): Morning, Oscar. I brought everything for the bake sale. Flour, eggs, butter, and a new apron that says \"Kiss the Cook\".\nOscar(M): The apron stays in the bag. The last visitor to this kitchen still has nightmares.\nRuby(F): Did your sponge collapse again?\nOscar(M): It did not collapse. It chose a flatter, more modern lifestyle. Connoisseurs will understand.\nRuby(F): The animal shelter needs money, Oscar, not installation art. First things first — this oven needs cleaning.\nOscar(M): Cleaning? I was going to say the oven has character. That burnt spot is a memory.\nRuby(F): It is a health inspection waiting to happen. Right, the recipe. Two hundred grams of flour and a level teaspoon of baking powder.\nOscar(M): Level? In my kitchen, a teaspoon of baking powder is a proud little mountain.\nRuby(F): That is exactly why your sponges choose a flatter lifestyle. Today we measure like scientists. Where is your measuring jug?\nOscar(M): I use the big blue mug. It has known butter since the dawn of time.\nRuby(F): Wonderful. Do you mind my opening the window? The butter needs softening, and the air in here needs clearing.\nOscar(M): Not at all. Excuse my asking, but why does the recipe sound so serious about letting the cake cool first?\nRuby(F): Because warm cake plus frosting equals a landslide. Meanwhile, we line the tin and dust the worktop with flour.\nOscar(M): New oven gloves? They are shaped like lobsters.\nRuby(F): They are a gift from Lily, and Lily is running the bake sale. She will be checking the gloves, believe me.\nOscar(M): Fine. Sponge in the oven for twenty-five minutes, timer on. Any other disasters I should know about in advance?\nRuby(F): One small thing. Last year Lily sold your flat sponge to a farmer as traditional flatbread. He ordered more.\nOscar(M): That's how the cookie crumbles. But today, Ruby, this cookie rises."}, {"id": "l2", "type": "listen", "sentence": "Listen to the dialogue. What does Ruby say about frosting a warm cake?", "options": ["Warm cake plus frosting equals a landslide, so the cake must cool first", "Warm cake takes frosting best, or the cream will not stick to the top", "The frosting needs ten minutes in the fridge before anyone spreads it", "Warm cake may be frosted if the oven gloves are close by"], "correct": "Warm cake plus frosting equals a landslide, so the cake must cool first", "explanation": "Oscar asks why the recipe is so serious about letting the cake cool first, and Ruby answers in one line: because warm cake plus frosting equals a landslide. A landslide is ground and snow sliding down a hillside - a perfect picture for soft frosting sliding off a warm cake. That is why the recipe step says let the cake cool, and why Ruby uses the waiting time for other jobs: meanwhile, we line the tin and dust the worktop with flour. Why the other options are wrong: the option \"Warm cake takes frosting best\" says the opposite of Ruby's kitchen physics; \"The frosting needs ten minutes in the fridge\" - the fridge is never mentioned, and the waiting applies to the cake, not to the frosting; \"if the oven gloves are close by\" - the lobster-shaped gloves are a gift from Lily and a running joke, not a safety condition for frosting.", "audio_text": "Ruby(F): Morning, Oscar. I brought everything for the bake sale. Flour, eggs, butter, and a new apron that says \"Kiss the Cook\".\nOscar(M): The apron stays in the bag. The last visitor to this kitchen still has nightmares.\nRuby(F): Did your sponge collapse again?\nOscar(M): It did not collapse. It chose a flatter, more modern lifestyle. Connoisseurs will understand.\nRuby(F): The animal shelter needs money, Oscar, not installation art. First things first — this oven needs cleaning.\nOscar(M): Cleaning? I was going to say the oven has character. That burnt spot is a memory.\nRuby(F): It is a health inspection waiting to happen. Right, the recipe. Two hundred grams of flour and a level teaspoon of baking powder.\nOscar(M): Level? In my kitchen, a teaspoon of baking powder is a proud little mountain.\nRuby(F): That is exactly why your sponges choose a flatter lifestyle. Today we measure like scientists. Where is your measuring jug?\nOscar(M): I use the big blue mug. It has known butter since the dawn of time.\nRuby(F): Wonderful. Do you mind my opening the window? The butter needs softening, and the air in here needs clearing.\nOscar(M): Not at all. Excuse my asking, but why does the recipe sound so serious about letting the cake cool first?\nRuby(F): Because warm cake plus frosting equals a landslide. Meanwhile, we line the tin and dust the worktop with flour.\nOscar(M): New oven gloves? They are shaped like lobsters.\nRuby(F): They are a gift from Lily, and Lily is running the bake sale. She will be checking the gloves, believe me.\nOscar(M): Fine. Sponge in the oven for twenty-five minutes, timer on. Any other disasters I should know about in advance?\nRuby(F): One small thing. Last year Lily sold your flat sponge to a farmer as traditional flatbread. He ordered more.\nOscar(M): That's how the cookie crumbles. But today, Ruby, this cookie rises."}]}], "subtitles": [{"speaker": "Ruby", "text": "Morning, Oscar. I brought everything for the bake sale. Flour, eggs, butter, and a new apron that says \"Kiss the Cook\"."}, {"speaker": "Oscar", "text": "The apron stays in the bag. The last visitor to this kitchen still has nightmares."}, {"speaker": "Ruby", "text": "Did your sponge collapse again?"}, {"speaker": "Oscar", "text": "It did not collapse. It chose a flatter, more modern lifestyle. Connoisseurs will understand."}, {"speaker": "Ruby", "text": "The animal shelter needs money, Oscar, not installation art. First things first — this oven needs cleaning."}, {"speaker": "Oscar", "text": "Cleaning? I was going to say the oven has character. That burnt spot is a memory."}, {"speaker": "Ruby", "text": "It is a health inspection waiting to happen. Right, the recipe. Two hundred grams of flour and a level teaspoon of baking powder."}, {"speaker": "Oscar", "text": "Level? In my kitchen, a teaspoon of baking powder is a proud little mountain."}, {"speaker": "Ruby", "text": "That is exactly why your sponges choose a flatter lifestyle. Today we measure like scientists. Where is your measuring jug?"}, {"speaker": "Oscar", "text": "I use the big blue mug. It has known butter since the dawn of time."}, {"speaker": "Ruby", "text": "Wonderful. Do you mind my opening the window? The butter needs softening, and the air in here needs clearing."}, {"speaker": "Oscar", "text": "Not at all. Excuse my asking, but why does the recipe sound so serious about letting the cake cool first?"}, {"speaker": "Ruby", "text": "Because warm cake plus frosting equals a landslide. Meanwhile, we line the tin and dust the worktop with flour."}, {"speaker": "Oscar", "text": "New oven gloves? They are shaped like lobsters."}, {"speaker": "Ruby", "text": "They are a gift from Lily, and Lily is running the bake sale. She will be checking the gloves, believe me."}, {"speaker": "Oscar", "text": "Fine. Sponge in the oven for twenty-five minutes, timer on. Any other disasters I should know about in advance?"}, {"speaker": "Ruby", "text": "One small thing. Last year Lily sold your flat sponge to a farmer as traditional flatbread. He ordered more."}, {"speaker": "Oscar", "text": "That's how the cookie crumbles. But today, Ruby, this cookie rises."}]};
+let answered = 0, totalQuestions = 0, answers = {}, sectionData = [];
+
+function init() {
+  sectionData = quizData.sections || quizData;
+  sectionData.forEach(s => {
+    if (!answers[s.id]) answers[s.id] = {};
+    (s.questions || []).forEach(q => { totalQuestions++; answers[s.id][q.id] = null; });
+  });
+  renderAll(); updateProgress();
+  // Fix: after audio ends, reset so it can be replayed
+  var audioEl = document.getElementById('dialogAudio');
+  if (audioEl) {
+    audioEl.addEventListener('ended', function() {
+      this.currentTime = 0;
+      this.pause();
+    });
+  }
+}
+
+function renderAll() {
+  const c = document.getElementById('quizContent'); c.innerHTML = ''; let gq = 0;
+  // Dialogue card at the TOP (before all questions)
+  var dAudioTexts = [];
+  sectionData.forEach(s => (s.questions||[]).forEach(q => { if (q.type==='listen' && q.audio_text) dAudioTexts.push(q.audio_text); }));
+  dAudioTexts = [...new Set(dAudioTexts)];
+  var dAudioUrl = quizData.audio_url || '';
+  var subData = quizData.subtitles || [];
+  if (dAudioTexts.length > 0 || subData.length > 0) {
+    let h = '<div class="section-card dialogue-card" id="dialogueCard">';
+    h += '<div class="section-title"><span class="icon">🎧</span> Dialogue — сначала послушай</div>';
+    h += '<div class="section-audio">';
+    if (dAudioUrl) {
+      h += '<audio id="dialogAudio" controls preload="auto" style="width:100%;border-radius:10px;margin-bottom:6px;">';
+      h += '<source src="' + dAudioUrl + '" type="audio/mpeg">';
+      h += '</audio>';
+      h += '<div style="margin-top:8px;display:flex;justify-content:center;gap:8px;align-items:center;">';
+      h += '<span style="font-size:12px;color:var(--text-dim);">Скорость:</span>';
+      h += '<button class="speed-btn" data-speed="0.5" onclick="setAudioSpeed(0.5,this)">🐢 0.5x</button>';
+      h += '<button class="speed-btn" data-speed="0.75" onclick="setAudioSpeed(0.75,this)">0.75x</button>';
+      h += '<button class="speed-btn active" data-speed="1" onclick="setAudioSpeed(1,this)">1x</button>';
+      h += '</div>';
+    } else {
+      h += '<button class="speak-btn" id="dialogueSpeak" data-audio-b64="' + btoa(unescape(encodeURIComponent(JSON.stringify(dAudioTexts)))) + '" onclick="speakSection(this)">🔊</button>';
+    }
+    h += '<div style="font-size:12px;color:var(--text-dim);margin-top:6px;">Послушай и прочитай диалог — вопросы ниже по нему</div>';
+    // Copy button (copies the whole dialogue text to clipboard)
+    h += '<div style="margin-top:10px;display:flex;justify-content:center;">';
+    h += '<button class="speed-btn" style="padding:10px 18px;font-size:14px;" id="copyDialogueBtn" onclick="copyDialogue(this)">📋 Скопировать текст диалога</button>';
+    h += '</div>';
+    // Subtitles / transcript (expandable)
+    if (subData.length > 0) {
+      h += '<div class="subtitles">';
+      h += '<span class="sub-toggle" onclick="toggleSubs(this)">📝 Текст диалога (нажми, чтобы показать/скрыть)</span>';
+      h += '<div class="sub-body" style="display:none;">';
+      subData.forEach(function(sl) {
+        h += '<div class="sub-line">';
+        h += '<div class="sub-speaker">' + esc(sl.speaker) + '</div>';
+        h += '<div class="sub-hanzi">' + esc(sl.text) + '</div>';
+        h += '</div>';
+      });
+      h += '</div>';
+      h += '</div>';
+    }
+    h += '</div>';
+    h += '</div>';
+    c.insertAdjacentHTML('beforeend', h);
+  }
+  sectionData.forEach(sec => {
+    let h = '<div class="section-card" id="section_' + sec.id + '">';
+    h += '<div class="section-title"><span class="icon">' + (sec.icon||'📝') + '</span>' + esc(sec.title) + '</div>';
+    if (sec.theory) h += '<div class="theory">' + fmtTheory(sec.theory) + '</div>';
+    if (sec.instruction) h += '<div style="font-size:14px;color:var(--text-dim);margin-bottom:14px;">' + esc(sec.instruction) + '</div>';
+    // Listening section: compact replay button instead of the big audio block
+    var secAudioTexts = [...new Set((sec.questions||[]).filter(q=>q.type==='listen'&&q.audio_text).map(q=>q.audio_text))];
+    if (secAudioTexts.length > 0) {
+      h += '<div class="section-audio">';
+      h += '<button class="speed-btn" style="padding:10px 18px;font-size:14px;" onclick="replayDialogue()">▶ Прослушать диалог ещё раз</button>';
+      h += '</div>';
+    }
+    (sec.questions||[]).forEach(q => {
+      gq++; h += '<div class="question-block"><div class="question-number">Вопрос ' + gq + '</div>';
+      if (q.sentence) h += '<div class="sentence">' + fmtSent(q.sentence, sec.id, q.id, q.type) + '</div>';
+      h += renderOpts(sec.id, q);
+      if (q.explanation) h += '<div class="explanation" id="exp_'+sec.id+'_'+q.id+'">' + esc(q.explanation) + '</div>';
+      h += '</div>';
+    });
+    h += '</div>'; c.insertAdjacentHTML('beforeend', h);
+  });
+}
+
+function copyDialogue(btn) {
+  var subData = quizData.subtitles || [];
+  var text = subData.map(function(sl) { return sl.speaker + ': ' + sl.text; }).join('\n');
+  if (!text) {
+    var t = [];
+    sectionData.forEach(s => (s.questions||[]).forEach(q => { if (q.type==='listen' && q.audio_text) t.push(q.audio_text); }));
+    text = t.join('\n');
+  }
+  function done(ok) {
+    var old = '📋 Скопировать текст диалога';
+    btn.textContent = ok ? '✓ Скопировано' : '✗ Не удалось скопировать';
+    setTimeout(function() { btn.textContent = old; }, 2200);
+  }
+  function fallbackCopy(txt) {
+    var ta = document.createElement('textarea'); ta.value = txt;
+    ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.focus(); ta.select();
+    var ok = false; try { ok = document.execCommand('copy'); } catch(e) {}
+    document.body.removeChild(ta); return ok;
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(function() { done(true); }, function() {
+      done(fallbackCopy(text));
+    });
+  } else {
+    done(fallbackCopy(text));
+  }
+}
+
+function replayDialogue() {
+  var card = document.getElementById('dialogueCard');
+  if (card) card.scrollIntoView({behavior:'smooth', block:'center'});
+  var a = document.getElementById('dialogAudio');
+  if (a) { a.currentTime = 0; a.play(); return; }
+  var btn = document.getElementById('dialogueSpeak');
+  if (btn) speakSection(btn);
+}
+
+function speakSection(btn) {
+  const texts = JSON.parse(decodeURIComponent(escape(atob(btn.dataset.audioB64))));
+  if (window.speechSynthesis) window.speechSynthesis.cancel();
+  document.querySelectorAll('.speak-btn').forEach(b => b.classList.remove('speaking'));
+  if (!btn || texts.length === 0) return; btn.classList.add('speaking');
+  const v = window.speechSynthesis.getVoices();
+  const voice = v.find(x=>x.lang.startsWith('en')&&/female/i.test(x.name)) || v.find(x=>x.lang.startsWith('en-')) || v.find(x=>x.lang.startsWith('en'));
+  let idx = 0;
+  function next() {
+    if (idx >= texts.length) { btn.classList.remove('speaking'); return; }
+    const u = new SpeechSynthesisUtterance(texts[idx]); u.lang='en-US'; u.rate=0.85;
+    if (voice) u.voice = voice;
+    u.onend = () => { idx++; setTimeout(next, 400); };
+    u.onerror = () => { btn.classList.remove('speaking'); };
+    window.speechSynthesis.speak(u);
+  }
+  next();
+}
+function speak(btn) {
+  const text = btn.dataset.audioText;
+  if (window.speechSynthesis) window.speechSynthesis.cancel();
+  document.querySelectorAll('.speak-btn').forEach(b => b.classList.remove('speaking'));
+  if (!btn) return; btn.classList.add('speaking');
+  const u = new SpeechSynthesisUtterance(text); u.lang='en-US'; u.rate=0.85;
+  const v = window.speechSynthesis.getVoices();
+  const ev = v.find(x=>x.lang.startsWith('en')&&/female/i.test(x.name)) || v.find(x=>x.lang.startsWith('en-')) || v.find(x=>x.lang.startsWith('en'));
+  if (ev) u.voice = ev;
+  u.onend = () => btn.classList.remove('speaking');
+  u.onerror = () => btn.classList.remove('speaking');
+  window.speechSynthesis.speak(u);
+}
+
+if (window.speechSynthesis) { window.speechSynthesis.getVoices(); if (window.speechSynthesis.onvoiceschanged!==undefined) { window.speechSynthesis.onvoiceschanged = function(){}; } }
+
+function fmtTheory(t) { return esc(t).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\n/g,'<br>'); }
+function fmtSent(s,sid,qid,type) { if(!s) return ''; if(type==='choice'||type==='listen') { let bi=0; return esc(s).replace(/___+/g, function() { return '<span class="blank" id="blank_'+sid+'_'+qid+'_'+(bi++)+'">___</span>'; }); } return esc(s); }
+
+function renderOpts(sid, q) {
+  const L='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  if (q.type==='tf') return '<div class="options horizontal"><button class="option-btn tf-btn" data-sec="'+sid+'" data-q="'+q.id+'" data-val="T" onclick="sel(this)">✓ True</button><button class="option-btn tf-btn" data-sec="'+sid+'" data-q="'+q.id+'" data-val="F" onclick="sel(this)">✗ False</button></div>';
+  if (q.type==='choice'||q.type==='listen') {
+    let h='<div class="options">';
+    var _opts = (q.options||[]).slice();
+    for (var _i=_opts.length-1; _i>0; _i--) { var _j=Math.floor(Math.random()*(_i+1)); var _t=_opts[_i]; _opts[_i]=_opts[_j]; _opts[_j]=_t; }
+    _opts.forEach((o,i) => { h+='<button class="option-btn" data-sec="'+sid+'" data-q="'+q.id+'" data-val="'+esc(o)+'" onclick="sel(this)"><span class="letter">'+L[i]+'</span>'+esc(o)+'</button>'; });
+    return h+'</div>';
+  }
+  return '';
+}
+
+function sel(btn) {
+  const sid=btn.dataset.sec, qid=btn.dataset.q, val=btn.dataset.val;
+  if(answers[sid][qid]!==null) return;
+  answers[sid][qid]=val; answered++;
+  const sec=sectionData.find(s=>s.id===sid), q=sec.questions.find(x=>x.id==qid);
+  const corr=String(q.correct), ok=val===corr;
+  btn.parentElement.querySelectorAll('.option-btn').forEach(s => {
+    s.disabled=true; if(s.dataset.val===corr) s.classList.add('correct'); if(s===btn&&!ok) s.classList.add('wrong');
+  });
+  const blanks=document.querySelectorAll('[id^="blank_'+sid+'_'+qid+'"]');
+  if(blanks.length) {
+    const parts=corr.split(/\s*\.\.\.\s*/).filter(w=>w.trim());
+    if(parts.length>1 && blanks.length>1) {
+      blanks.forEach((b,bi)=> { if(parts[bi]) { b.textContent=parts[bi]; b.classList.add(ok?'filled':'wrong-fill'); } });
+    } else {
+      blanks[0].textContent=corr.replace(/\s*\.\.\.\s*/g,' ');
+      blanks[0].classList.add(ok?'filled':'wrong-fill');
+      for(let bi=1;bi<blanks.length;bi++) { blanks[bi].textContent=''; blanks[bi].classList.add(ok?'filled':'wrong-fill'); }
+    }
+  }
+  const ex=document.getElementById('exp_'+sid+'_'+qid); if(ex) ex.classList.add('visible');
+  updateProgress();
+  if(answered>=totalQuestions) setTimeout(showRes, 800);
+}
+
+function updateProgress() { document.getElementById('progressFill').style.width = (totalQuestions>0?(answered/totalQuestions*100):0)+'%'; }
+
+function showRes() {
+  document.getElementById('quizContent').classList.add('hidden');
+  document.getElementById('results').classList.remove('hidden');
+  let ok=0, d='';
+  sectionData.forEach(sec => {
+    sec.questions.forEach(q => {
+      const ua=answers[sec.id][q.id], cs=String(q.correct), isOK=ua===cs; if(isOK) ok++;
+      d+='<div class="result-item"><div class="ri-q">'+esc(sec.title)+' — '+q.id+'</div>';
+      if(q.sentence) d+='<div>'+esc(q.sentence.replace(/___+/g,cs))+'</div>';
+      else if(q.options) d+='<div>'+esc(q.options.join(' / '))+'</div>';
+      if(!isOK&&ua!==null) d+='<div><span class="ri-wrong">'+esc(ua)+'</span> <span class="ri-correct">'+esc(cs)+'</span></div>';
+      if(isOK) d+='<div><span class="ri-correct">✓ '+esc(cs)+'</span></div>';
+      if(q.explanation) d+='<div style="color:var(--text-dim);font-size:12px;margin-top:4px;">'+esc(q.explanation)+'</div>';
+      d+='</div>';
+    });
+  });
+  const p=Math.round(ok/totalQuestions*100), el=document.getElementById('scoreDisplay');
+  el.innerHTML=ok+'/'+totalQuestions+' <span class="pct">('+p+'%)</span>';
+  el.className='score '+(p>=90?'excellent':p>=60?'good':'needs-work');
+  let m=''; if(p>=90) m='🎉 Отлично!'; else if(p>=70) m='👍 Хороший результат!'; else if(p>=50) m='📚 Стоит повторить.'; else m='💪 Попробуй ещё раз!';
+  document.getElementById('scoreMessage').textContent=m;
+  document.getElementById('resultsDetail').innerHTML='<h3>Подробно</h3>'+d;
+}
+
+function restartQuiz() {
+  answered=0; if(window.speechSynthesis) window.speechSynthesis.cancel();
+  Object.keys(answers).forEach(k=>Object.keys(answers[k]).forEach(qk=>answers[k][qk]=null));
+  document.getElementById('quizContent').classList.remove('hidden');
+  document.getElementById('results').classList.add('hidden');
+  renderAll(); updateProgress(); window.scrollTo(0,0);
+  // Re-attach audio ended handler after re-render
+  var audioEl = document.getElementById('dialogAudio');
+  if (audioEl) {
+    audioEl.addEventListener('ended', function() {
+      this.currentTime = 0;
+      this.pause();
+    });
+  }
+}
+
+function setAudioSpeed(speed, btn) {
+  const audio = document.getElementById('dialogAudio');
+  if (audio) audio.playbackRate = speed;
+  document.querySelectorAll('.speed-btn').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+}
+
+function esc(s) { if(!s) return ''; const d=document.createElement('div'); d.textContent=s; return d.innerHTML; }
+function toggleSubs(el) { var body = el.parentElement.querySelector('.sub-body'); if (body) body.style.display = body.style.display === 'none' ? 'block' : 'none'; }
+init();
+</script>
+</body>
+</html>
