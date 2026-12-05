@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Health &amp; Body: At the Doctor&#x27;s + be to / was to (Arrangements and Instructions)</title>
+<style>
+:root {
+  --bg: #1a1a2e; --card: #16213e; --accent: #e94560; --accent-light: #ff6b81;
+  --correct: #2ed573; --wrong: #ff4757; --text: #eaeaea; --text-dim: #8892a4;
+  --border: #2a3a5e; --btn-radius: 12px;
+  --theory-bg: rgba(255,255,255,0.03); --theory-border: #3a4a6e;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; padding: 16px; -webkit-tap-highlight-color: transparent; }
+.container { max-width: 600px; margin: 0 auto; }
+.header { text-align: center; padding: 20px 0 16px; border-bottom: 1px solid var(--border); margin-bottom: 16px; }
+.header h1 { font-size: 22px; font-weight: 700; color: var(--accent-light); }
+.header .subtitle { font-size: 14px; color: var(--text-dim); margin-top: 4px; }
+.phrase-box { background: linear-gradient(135deg, rgba(233,69,96,0.12), rgba(255,107,129,0.08)); border: 1px solid rgba(233,69,96,0.3); border-radius: 12px; padding: 14px 16px; margin-bottom: 16px; text-align: center; }
+.phrase-box .label { font-size: 11px; color: var(--accent-light); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; }
+.phrase-box .phrase { font-size: 16px; font-weight: 600; font-style: italic; color: var(--text); }
+.phrase-box .translation { font-size: 13px; color: var(--text-dim); margin-top: 4px; }
+.progress-bar { width: 100%; height: 6px; background: var(--border); border-radius: 3px; margin-bottom: 16px; overflow: hidden; }
+.progress-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent-light)); border-radius: 3px; transition: width 0.4s ease; width: 0%; }
+.section-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 20px; margin-bottom: 16px; animation: fadeIn 0.3s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+.section-title { font-size: 16px; font-weight: 700; color: var(--text); margin-bottom: 12px; padding-bottom: 8px; border-bottom: 2px solid var(--accent); display: flex; align-items: center; gap: 8px; }
+.section-audio { text-align: center; margin-bottom: 14px; padding: 12px; background: rgba(233,69,96,0.08); border-radius: 10px; border: 1px solid rgba(233,69,96,0.2); }
+.section-title .icon { font-size: 20px; }
+.theory { background: var(--theory-bg); border-left: 3px solid var(--theory-border); border-radius: 0 8px 8px 0; padding: 12px 14px; margin-bottom: 16px; font-size: 14px; line-height: 1.7; color: var(--text-dim); }
+.theory strong { color: var(--text); font-weight: 600; }
+.question-block { margin-top: 14px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.06); }
+.question-number { font-size: 12px; font-weight: 600; color: var(--accent-light); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; }
+.sentence { font-size: 15px; line-height: 1.7; margin-bottom: 14px; padding: 12px; background: rgba(255,255,255,0.04); border-radius: 8px; }
+.speak-btn { background: rgba(233,69,96,0.15); border: 2px solid var(--accent); border-radius: 50%; width: 52px; height: 52px; font-size: 24px; color: var(--accent-light); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 12px; transition: all 0.2s ease; line-height: 1; }
+.speak-btn:active { transform: scale(0.92); }
+.speak-btn.speaking { animation: pulse 0.8s ease-in-out infinite; background: rgba(233,69,96,0.3); }
+@keyframes pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(233,69,96,0.4); } 50% { box-shadow: 0 0 0 10px rgba(233,69,96,0); } }
+.options { display: flex; flex-direction: column; gap: 8px; }
+.options.horizontal { flex-direction: row; justify-content: center; gap: 12px; }
+.option-btn { background: rgba(255,255,255,0.06); border: 2px solid var(--border); border-radius: var(--btn-radius); padding: 14px 20px; font-size: 15px; color: var(--text); cursor: pointer; transition: all 0.2s ease; text-align: center; min-height: 48px; display: flex; align-items: center; justify-content: center; user-select: none; -webkit-user-select: none; }
+.option-btn:active { transform: scale(0.97); }
+.option-btn.correct { background: rgba(46,213,115,0.15); border-color: var(--correct); color: var(--correct); font-weight: 600; }
+.option-btn.wrong { background: rgba(255,71,87,0.15); border-color: var(--wrong); color: var(--wrong); font-weight: 600; }
+.option-btn:disabled { cursor: default; opacity: 0.7; }
+.option-btn:disabled:active { transform: none; }
+.option-btn .letter { font-weight: 700; margin-right: 8px; color: var(--text-dim); }
+.option-btn.correct .letter { color: var(--correct); }
+.option-btn.wrong .letter { color: var(--wrong); }
+.tf-btn { flex: 1; max-width: 140px; padding: 18px 24px; font-size: 18px; font-weight: 700; letter-spacing: 1px; }
+.explanation { margin-top: 10px; padding: 10px 12px; background: rgba(46,213,115,0.08); border-left: 3px solid var(--correct); border-radius: 0 8px 8px 0; font-size: 13px; line-height: 1.6; color: var(--text-dim); display: none; }
+.explanation.visible { display: block; }
+.results { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 24px; text-align: center; animation: fadeIn 0.5s ease; }
+.results .score { font-size: 48px; font-weight: 800; margin: 16px 0; }
+.results .score .pct { font-size: 24px; color: var(--text-dim); }
+.results .score.excellent { color: var(--correct); }
+.results .score.good { color: var(--accent-light); }
+.results .score.needs-work { color: var(--wrong); }
+.results .message { font-size: 16px; color: var(--text-dim); margin-bottom: 20px; line-height: 1.5; }
+.results-detail { text-align: left; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border); }
+.results-detail h3 { font-size: 14px; color: var(--text-dim); margin-bottom: 12px; text-transform: uppercase; letter-spacing: 1px; }
+.result-item { padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.05); font-size: 14px; line-height: 1.5; }
+.result-item .ri-q { color: var(--text-dim); margin-bottom: 4px; }
+.result-item .ri-correct { color: var(--correct); font-weight: 600; }
+.result-item .ri-wrong { color: var(--wrong); font-weight: 600; text-decoration: line-through; margin-right: 8px; }
+.restart-btn { background: linear-gradient(135deg, var(--accent), var(--accent-light)); border: none; border-radius: var(--btn-radius); padding: 16px 40px; font-size: 16px; font-weight: 700; color: white; cursor: pointer; margin-top: 20px; transition: all 0.2s ease; }
+.restart-btn:active { transform: scale(0.97); }
+.hidden { display: none; }
+.speed-btn { background: rgba(255,255,255,0.08); border: 1px solid var(--border); border-radius: 20px; padding: 6px 14px; font-size: 13px; color: var(--text-dim); cursor: pointer; transition: all 0.2s ease; }
+.subtitles { background: rgba(255,255,255,0.04); border: 1px solid var(--border); border-radius: 10px; padding: 14px; margin-top: 10px; text-align: left; }
+.subtitles .sub-toggle { font-size: 12px; color: var(--accent-light); cursor: pointer; margin-bottom: 8px; display: block; }
+.subtitles .sub-line { margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid rgba(255,255,255,0.05); }
+.subtitles .sub-line:last-child { border-bottom: none; margin-bottom: 0; }
+.subtitles .sub-speaker { font-size: 11px; color: var(--accent-light); text-transform: uppercase; margin-bottom: 2px; }
+.subtitles .sub-hanzi { font-size: 16px; color: var(--text); line-height: 1.6; }
+.speed-btn:active { transform: scale(0.95); }
+.speed-btn.active { background: rgba(233,69,96,0.2); border-color: var(--accent); color: var(--accent-light); font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header"><h1>Health &amp; Body: At the Doctor&#x27;s + be to / was to (Arrangements and Instructions)</h1><div class="subtitle">2026-12-05</div></div>
+  <div class="phrase-box"><div class="label">💡 Фраза дня</div><div class="phrase">On the mend</div><div class="translation">On the mend — «на пути к выздоровлению». Говорят о человеке или части тела, когда болезнь уже пошла на спад: самое тяжёлое позади, но здоровье ещё не вернулось целиком. «How is your father? — He&#x27;s on the mend» — «Как там твой папа? — Он на поправке». Mend само по себе — «чинить, латать» (залатать дыру, починить носок): будто тело — это порванная вещь, которую жизнь аккуратно зашивает. В диалоге доктор Томас обещает Ханне: неделя супа и сна — и «you will be on the mend». Похожее: on the road to recovery, over the worst, fighting fit (уже полностью здоров).</div></div>
+  <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+  <div id="quizContent"></div>
+  <div class="results hidden" id="results">
+    <div style="font-size:14px;color:var(--text-dim);text-transform:uppercase;letter-spacing:1px;">Результат</div>
+    <div class="score" id="scoreDisplay"></div>
+    <div class="message" id="scoreMessage"></div>
+    <div class="results-detail" id="resultsDetail"></div>
+    <button class="restart-btn" onclick="restartQuiz()">Пройти ещё раз</button>
+  </div>
+</div>
+<script>
+const quizData = {"title": "Health & Body: At the Doctor's + be to / was to (Arrangements and Instructions)", "subtitle": "2026-12-05", "date": "2026-12-05", "phrase_of_the_day": "On the mend", "phrase_translation": "On the mend — «на пути к выздоровлению». Говорят о человеке или части тела, когда болезнь уже пошла на спад: самое тяжёлое позади, но здоровье ещё не вернулось целиком. «How is your father? — He's on the mend» — «Как там твой папа? — Он на поправке». Mend само по себе — «чинить, латать» (залатать дыру, починить носок): будто тело — это порванная вещь, которую жизнь аккуратно зашивает. В диалоге доктор Томас обещает Ханне: неделя супа и сна — и «you will be on the mend». Похожее: on the road to recovery, over the worst, fighting fit (уже полностью здоров).", "audio_url": "https://nataliastanislavovna.github.io/english-quiz/lessons/audio_1205.mp3", "sections": [{"id": "s1", "title": "Vocabulary — Health & Body: At the Doctor's", "icon": "📚", "theory": "", "instruction": "", "questions": [{"id": "v1", "type": "choice", "sentence": "In British English, Hannah has an appointment at the surgery at nine. Where is she going?", "options": ["To the doctor's office, where a GP sees patients during surgery hours", "To an operating room, where surgeons perform operations on patients", "To the chemist's, where pharmacists dispense medicine and give advice", "To a hospital canteen, where medical staff eat lunch between shifts"], "correct": "To the doctor's office, where a GP sees patients during surgery hours", "explanation": "In British English, a surgery is the room or small clinic where a GP (a general practitioner, your family doctor) sees patients. You book an appointment at the surgery, and the doctor keeps surgery hours. Do not confuse the two other meanings: to have surgery (American English) means to have an operation, and surgery can also mean the operating room itself in American English. So a British appointment at the surgery involves a stethoscope, not a scalpel. Why the other options are wrong: the option \"To an operating room, where surgeons perform operations on patients\" is the American meaning - Hannah's flu does not need a theatre and bright lights; \"To the chemist's, where pharmacists dispense medicine\" is the pharmacy, the next stop after the doctor, not the doctor himself; \"To a hospital canteen, where medical staff eat lunch\" mixes up surgery with a canteen - no one diagnoses flu next to the soup."}, {"id": "v2", "type": "choice", "sentence": "Thomas writes Hannah a sick note for her employer. What is a sick note?", "options": ["A doctor's paper confirming that she is ill and cannot work", "A short message reminding her to take her tablets on time", "A prescription she can take to the chemist for her medicine", "A written warning about ignoring her symptoms for too long"], "correct": "A doctor's paper confirming that she is ill and cannot work", "explanation": "A sick note is an official paper from a doctor which says you are ill and need time off work. In Britain an employer can ask for one, usually after a week of absence; the doctor states how long you need. Hannah's boss believes flu is a state of mind, so a sick note is exactly the paper she needs. Why the other options are wrong: the option \"A short message reminding her to take her tablets on time\" is more like a reminder or a label on the box - a sick note is for the employer, not the patient; \"A prescription she can take to the chemist\" is a different document: it names the medicine; \"A written warning about ignoring her symptoms\" would be an odd document from a doctor - the note protects your job, it does not scold you."}, {"id": "v3", "type": "choice", "sentence": "Hannah says: 'I think I'm coming down with something.' What does she mean?", "options": ["She is starting to get an illness, and the first signs have appeared", "She is recovering from an illness which is almost over for her", "She is falling down the stairs because of a sudden dizzy spell", "She is allergic to something in the waiting room, such as dust"], "correct": "She is starting to get an illness, and the first signs have appeared", "explanation": "To come down with something means to be at the beginning of an illness - the sore throat, the temperature, the tiredness. You come down with a cold, with flu, with a virus. The something is honest: often you do not yet know what exactly is attacking you, as in Hannah's line. The phrase always points to the start, never to the end of an illness. Why the other options are wrong: the option \"She is recovering from an illness which is almost over\" is the opposite direction - that is being on the mend; \"She is falling down the stairs because of a sudden dizzy spell\" takes the word down physically - the phrase is about illness, not gravity; \"She is allergic to something in the waiting room\" would be reacting to something, not coming down with something, and allergies are not caught like colds."}, {"id": "v4", "type": "choice", "sentence": "Thomas says: 'A course of antibiotics would only upset your stomach.' What is a course?", "options": ["The complete series of tablets you take over several days", "One single powerful tablet taken at the first sign of illness", "A special strict diet that patients follow while they are ill", "An injection given by a nurse at the clinic every morning"], "correct": "The complete series of tablets you take over several days", "explanation": "A course of medicine is the complete series of doses, from the first tablet to the last, taken over a set number of days. With antibiotics the word matters: you must finish the whole course, even when you feel better, or the bacteria can survive and come back stronger. Thomas refuses a course here for a different reason - a course would be useless against a virus. Why the other options are wrong: the option \"One single powerful tablet taken at the first sign of illness\" - a single tablet is not a course; a course is many doses over days; \"A special strict diet that patients follow\" - that would be a diet or a regime, not a course of tablets; \"An injection given by a nurse every morning\" - injections can form a course too, but Thomas is talking about tablets, and the defining idea is the full series, not the way it enters the body."}]}, {"id": "s2", "title": "Grammar — be to / was to (Arrangements and Instructions)", "icon": "📖", "theory": "", "instruction": "", "questions": [{"id": "g1", "type": "choice", "sentence": "The notice at the clinic says: 'Patients are to arrive ten minutes before their appointment.' What does 'are to' express?", "options": ["An official instruction that the clinic expects patients to follow", "A neutral prediction that patients will probably arrive early", "A possibility that some patients might arrive late sometimes", "A description of what patients actually did last Monday"], "correct": "An official instruction that the clinic expects patients to follow", "explanation": "Be to do something expresses an official arrangement or instruction - what an authority expects: patients are to arrive, visitors are to report to reception, staff are to wear a badge. You meet it in notices, rules, doctors' orders and news reports. It is stronger than should and less personal than must: the instruction comes from the organisation, not from the speaker's feelings. That is why it fits the doctor's surgery: Thomas tells Hannah 'You are to stay in bed until Thursday', and the clinic's notice tells patients when to arrive. Why the other options are wrong: the option \"A neutral prediction that patients will probably arrive early\" - a prediction would be 'patients will arrive', with plain will; \"A possibility that some patients might arrive late\" would use might or may, which do not tell anyone what to do; \"A description of what patients actually did last Monday\" - the past is not described by 'are to arrive'; you would say patients arrived or patients were to arrive (in a report about the past)."}, {"id": "g2", "type": "choice", "sentence": "Which sentence says that the nurse's visit was planned for Monday but did NOT happen?", "options": ["The nurse was to have visited you on Monday, but she was moved to another clinic.", "The nurse was visiting you on Monday, so she brought all her equipment with her.", "The nurse is to visit you on Monday, and the clinic has confirmed the exact time.", "The nurse often visited you on Monday when she still worked at this clinic."], "correct": "The nurse was to have visited you on Monday, but she was moved to another clinic.", "explanation": "Was to have done is the pattern for a plan that was arranged but never happened: was to have visited means the visit was on the schedule, and then reality interfered - she was moved to another clinic. The perfect infinitive (to have plus the third form) adds this note of a plan undone. Thomas uses it in the dialogue: the lab was to have sent the results yesterday, but their machine broke down. A close cousin without the perfect form, was to visit, describes a past arrangement in history or reports, without stressing the failure. Why the other options are wrong: the option \"The nurse was visiting you on Monday, so she brought all her equipment\" - the Past Continuous describes an action in progress, and nothing here failed; \"The nurse is to visit you on Monday, and the clinic has confirmed the exact time\" - is to points to a future arrangement still standing, not a cancelled plan; \"The nurse often visited you on Monday\" is a past habit, with no arrangement and no cancellation."}, {"id": "g3", "type": "choice", "sentence": "Thomas tells Hannah: 'You are not to check your symptoms at two in the morning.' How strong is this?", "options": ["A firm instruction, close in strength to 'you must not', from someone in authority", "A gentle suggestion that she may accept or politely ignore this week", "A neutral prediction about her future habits and her plans for the night", "A polite question about what she usually does at that hour"], "correct": "A firm instruction, close in strength to 'you must not', from someone in authority", "explanation": "The negative of be to - are not to do - works as a strong, official prohibition: you are not to check, you are not to lift anything heavy, staff are not to smoke on the premises. In strength it sits next to must not, but it sounds less emotional and more like a rule or an order from a doctor, a teacher or an institution. Thomas is not sharing a preference about search engines; he is giving an instruction, with the doctor's authority behind it. Why the other options are wrong: the option \"A gentle suggestion that she may accept or politely ignore\" - suggestions sound like should or could, and nobody obeys them at two in the morning; \"A neutral prediction about her future habits\" would be 'you will not check' or 'you do not usually check'; \"A polite question about what she usually does\" - the sentence has no question mark and no question word; it tells, it does not ask."}, {"id": "g4", "type": "choice", "sentence": "Complete the patient's formal question: '___ I to collect the blood test results here, or at the chemist's?'", "options": ["Am", "Is", "Are", "Do"], "correct": "Am", "explanation": "Be to has a question form, and it is useful in polite, formal questions about arrangements: Where am I to collect the results? Am I to wait here? The subject comes first, am I, then to plus the verb. It asks what the arrangement is - which place the plan assigns to you. It sounds official and slightly formal, perfect for a reception desk, a clinic or a letter. Why the other options are wrong: the option \"Is\" agrees with a third person (is he to wait?), but the subject here is I; \"Are\" fits we or you (are we to wait?), not I; \"Do\" does not belong in this pattern at all - 'Do I to collect' is broken English, because be to builds questions with the verb to be, not with do."}]}, {"id": "s3", "title": "Practical English — At the Doctor's", "icon": "💬", "theory": "", "instruction": "", "questions": [{"id": "p1", "type": "choice", "sentence": "You feel ill and the doctor asks what is wrong. Which line describes your symptoms clearly and usefully?", "options": ["I have a sore throat and a temperature, and I felt dizzy on the stairs this morning.", "I am completely destroyed and my whole body has simply stopped working at all.", "I read online that I have three rare tropical diseases at exactly the same time.", "Something is wrong with me somewhere, but you are the doctor, so you tell me."], "correct": "I have a sore throat and a temperature, and I felt dizzy on the stairs this morning.", "explanation": "A good line for a doctor names the symptoms, adds where and when they appeared, and stays factual: a sore throat, a temperature, dizzy on the stairs this morning. Concrete details help the diagnosis - dizzy on the stairs says more than a hundred dramatic words. Compare Hannah's own opening in the dialogue: sore throat, a temperature, dizzy on the stairs - and Thomas knows what to look for. Why the other options are wrong: the option \"I am completely destroyed and my whole body has simply stopped working\" is dramatic, not informative - no symptom is actually named; \"I read online that I have three rare tropical diseases\" - the internet is not a diagnosis, and Dr Google, as Thomas says, is not on the medical register; \"Something is wrong with me, but you are the doctor, so you tell me\" turns the visit into a guessing game - the doctor can examine you, but your symptoms are the map."}, {"id": "p2", "type": "choice", "sentence": "You need an official paper for your employer. How do you ask the doctor politely?", "options": ["Could I have a sick note for the week, please?", "Write me a paper that says I am too ill to work.", "My boss wants proof, so give me something official.", "How much does a sick note cost at this clinic?"], "correct": "Could I have a sick note for the week, please?", "explanation": "Could I have..., please is the standard polite request in British English: could makes it gentle, the item is named exactly, and please closes it warmly. To the doctor you can add the purpose: Could I have a sick note for the week, please? My employer asks for one. The doctor will happily write it - it is part of the job. Why the other options are wrong: the option \"Write me a paper that says I am too ill to work\" is a command without a question or a please - grammatically possible, socially cold; \"My boss wants proof, so give me something official\" treats the doctor as an office that owes you a stamp, and 'something official' is vague; \"How much does a sick note cost at this clinic\" - on the state system a sick note is not a product on sale, and starting with money, before the doctor even agrees, sounds mistrustful."}]}, {"id": "s4", "title": "Challenge", "icon": "✏️", "theory": "", "instruction": "", "questions": [{"id": "c1", "type": "choice", "sentence": "Which pair of sentences is completely correct?", "options": ["You are not to lift anything heavy. Where am I to collect the results?", "You not are to lift anything heavy. Where I am to collect the results?", "You are to not lift anything heavy. Where do I am to collect the results?", "You are not lift anything heavy. Where am I to collecting the results?"], "correct": "You are not to lift anything heavy. Where am I to collect the results?", "explanation": "Two patterns, both from the clinic. First, the prohibition: you are not to lift anything heavy - be, then not, then to plus the verb; the not goes after are. Second, the formal question: where am I to collect the results - the subject I comes between am and to, and the verb after to stays in its base form, collect. Doctors, notices and official letters build their sentences exactly like this. Why the other options are wrong: the option \"You not are to lift anything heavy. Where I am to collect the results?\" puts not in front of are and turns the question into a statement with a question mark; \"You are to not lift anything heavy. Where do I am to collect the results?\" pushes not in front of the verb and then adds a forbidden do to a be-question; \"You are not lift anything heavy. Where am I to collecting the results?\" drops to from the instruction and puts an -ing form after to in the question - after to in this pattern only the base form lives."}, {"id": "c2", "type": "choice", "sentence": "Thomas finishes with: 'A week of soup and sleep, and you will be on the mend.' What does he mean?", "options": ["Hannah will be recovering, and the illness will be going away", "Hannah will be asked to mend her ways and eat more soup daily", "Hannah will be moved to a hospital ward for further treatment", "Hannah will be immune to flu for the rest of the winter season"], "correct": "Hannah will be recovering, and the illness will be going away", "explanation": "On the mend means recovering, on the way back to health: the worst is over, but you are not fully fit yet. The verb to mend means to repair - you mend clothes and fences - so the body is pictured as something being quietly stitched back together. It is the standard friendly answer to How is he? - He is on the mend. Thomas promises Hannah exactly this: after a week of soup and sleep, the flu will be retreating. Why the other options are wrong: the option \"Hannah will be asked to mend her ways and eat more soup\" - to mend your ways is a real idiom, but it means to improve your behaviour, and the soup here is medicine, not a moral lecture; \"Hannah will be moved to a hospital ward\" - on the mend means recovering at home or anywhere; it points away from hospitals; \"Hannah will be immune to flu for the rest of the winter\" - immunity is a different promise; on the mend describes one recovery in progress, not a season-long shield."}]}, {"id": "s5", "title": "Listening Comprehension", "icon": "🎧", "theory": "", "instruction": "Listen to the audio, then answer the questions below.", "questions": [{"id": "l1", "type": "listen", "sentence": "Listen to the dialogue. Why does Thomas refuse to prescribe antibiotics for Hannah?", "options": ["Antibiotics fight bacteria, and her flu is caused by a virus", "Antibiotics are out of stock at the clinic until Friday morning", "Hannah is allergic to antibiotics and would get a serious rash", "Antibiotics are kept only for patients who are much older"], "correct": "Antibiotics fight bacteria, and her flu is caused by a virus", "explanation": "Hannah asks about antibiotics, and Thomas says no: antibiotics fight bacteria, not viruses. Flu is a virus, so a course of antibiotics would do nothing for the illness and would only upset her stomach. This is real medical English: antibiotics fight bacteria, flu is a virus, the treatment is fluids, paracetamol and sleep. Why the other options are wrong: the option \"Antibiotics are out of stock at the clinic until Friday morning\" - nobody mentions stock; the refusal is about medicine, not supplies; \"Hannah is allergic to antibiotics and would get a serious rash\" - Hannah has no allergy in the dialogue; the rash Thomas mentions is a reason to call the clinic later, if the illness gets worse; \"Antibiotics are kept only for patients who are much older\" - age never enters the conversation; the rule Thomas follows is about bacteria versus viruses.", "audio_text": "Hannah(F): Good morning. I have an appointment at nine. Hannah Webber.\nThomas(M): Ah yes, come in, take a seat. The waiting room magazine did not scare you off, I hope.\nHannah(F): I read it cover to cover. Twice. Those celebrities have had three more babies since it was printed.\nThomas(M): Right. What brings you in today?\nHannah(F): I think I am coming down with something. A sore throat, a temperature, and I felt dizzy on the stairs this morning. The room went round like a carousel.\nThomas(M): Let us have a look. Say aah. Your throat is red, and your glands are swollen. Now the blood pressure and the pulse.\nHannah(F): Is it serious? I checked my symptoms online, and the internet says it could be a tropical disease.\nThomas(M): The internet also says the moon is made of cheese. Dr Google is not on our medical register. This is flu, plain and simple.\nHannah(F): So no antibiotics?\nThomas(M): No. Antibiotics fight bacteria, not viruses. A course of antibiotics would only upset your stomach. Fluids, paracetamol, sleep.\nHannah(F): And what about work? I have a presentation on Wednesday.\nThomas(M): You are to stay in bed until Thursday at least. And you are not to check your symptoms at two in the morning again.\nHannah(F): Could I have a sick note for the week, please? My boss believes flu is a state of mind.\nThomas(M): Here you are. One week, signed and dated. Your blood test results are to be ready by Friday. The lab was to have sent them yesterday, but their machine broke down.\nHannah(F): Anything else, doctor?\nThomas(M): Soup, sleep, and no heroics. If a rash appears or you feel worse, call us. Otherwise, a week of soup and sleep, and you will be on the mend.\nHannah(F): Thank you. So no tropical disease after all?\nThomas(M): Not unless you caught it from the magazine. That thing has travelled further than most of my patients."}, {"id": "l2", "type": "listen", "sentence": "Listen to the dialogue. What does Thomas say about the blood test results?", "options": ["The lab was to have sent them, but its machine broke down", "The results arrived that morning and are already on his desk", "The results will be posted to Hannah's home at the weekend", "Hannah must call the lab herself and collect them there"], "correct": "The lab was to have sent them, but its machine broke down", "explanation": "When Hannah's sick note is ready, Thomas adds: your blood test results are to be ready by Friday. The lab was to have sent them yesterday, but their machine broke down. Two patterns in two sentences: are to be ready means the arrangement says Friday, and was to have sent means the plan existed for yesterday - and failed, because the machine broke down. Why the other options are wrong: the option \"The results arrived that morning and are already on his desk\" - if they had, Thomas would hand them over, not promise them by Friday; \"The results will be posted to Hannah's home at the weekend\" - nothing in the dialogue mentions the post; \"Hannah must call the lab herself and collect them there\" - Thomas says the lab sends the results, and if anything goes wrong, she is to call the clinic, not the lab.", "audio_text": "Hannah(F): Good morning. I have an appointment at nine. Hannah Webber.\nThomas(M): Ah yes, come in, take a seat. The waiting room magazine did not scare you off, I hope.\nHannah(F): I read it cover to cover. Twice. Those celebrities have had three more babies since it was printed.\nThomas(M): Right. What brings you in today?\nHannah(F): I think I am coming down with something. A sore throat, a temperature, and I felt dizzy on the stairs this morning. The room went round like a carousel.\nThomas(M): Let us have a look. Say aah. Your throat is red, and your glands are swollen. Now the blood pressure and the pulse.\nHannah(F): Is it serious? I checked my symptoms online, and the internet says it could be a tropical disease.\nThomas(M): The internet also says the moon is made of cheese. Dr Google is not on our medical register. This is flu, plain and simple.\nHannah(F): So no antibiotics?\nThomas(M): No. Antibiotics fight bacteria, not viruses. A course of antibiotics would only upset your stomach. Fluids, paracetamol, sleep.\nHannah(F): And what about work? I have a presentation on Wednesday.\nThomas(M): You are to stay in bed until Thursday at least. And you are not to check your symptoms at two in the morning again.\nHannah(F): Could I have a sick note for the week, please? My boss believes flu is a state of mind.\nThomas(M): Here you are. One week, signed and dated. Your blood test results are to be ready by Friday. The lab was to have sent them yesterday, but their machine broke down.\nHannah(F): Anything else, doctor?\nThomas(M): Soup, sleep, and no heroics. If a rash appears or you feel worse, call us. Otherwise, a week of soup and sleep, and you will be on the mend.\nHannah(F): Thank you. So no tropical disease after all?\nThomas(M): Not unless you caught it from the magazine. That thing has travelled further than most of my patients."}]}], "subtitles": [{"speaker": "Hannah", "text": "Good morning. I have an appointment at nine. Hannah Webber."}, {"speaker": "Thomas", "text": "Ah yes, come in, take a seat. The waiting room magazine did not scare you off, I hope."}, {"speaker": "Hannah", "text": "I read it cover to cover. Twice. Those celebrities have had three more babies since it was printed."}, {"speaker": "Thomas", "text": "Right. What brings you in today?"}, {"speaker": "Hannah", "text": "I think I am coming down with something. A sore throat, a temperature, and I felt dizzy on the stairs this morning. The room went round like a carousel."}, {"speaker": "Thomas", "text": "Let us have a look. Say aah. Your throat is red, and your glands are swollen. Now the blood pressure and the pulse."}, {"speaker": "Hannah", "text": "Is it serious? I checked my symptoms online, and the internet says it could be a tropical disease."}, {"speaker": "Thomas", "text": "The internet also says the moon is made of cheese. Dr Google is not on our medical register. This is flu, plain and simple."}, {"speaker": "Hannah", "text": "So no antibiotics?"}, {"speaker": "Thomas", "text": "No. Antibiotics fight bacteria, not viruses. A course of antibiotics would only upset your stomach. Fluids, paracetamol, sleep."}, {"speaker": "Hannah", "text": "And what about work? I have a presentation on Wednesday."}, {"speaker": "Thomas", "text": "You are to stay in bed until Thursday at least. And you are not to check your symptoms at two in the morning again."}, {"speaker": "Hannah", "text": "Could I have a sick note for the week, please? My boss believes flu is a state of mind."}, {"speaker": "Thomas", "text": "Here you are. One week, signed and dated. Your blood test results are to be ready by Friday. The lab was to have sent them yesterday, but their machine broke down."}, {"speaker": "Hannah", "text": "Anything else, doctor?"}, {"speaker": "Thomas", "text": "Soup, sleep, and no heroics. If a rash appears or you feel worse, call us. Otherwise, a week of soup and sleep, and you will be on the mend."}, {"speaker": "Hannah", "text": "Thank you. So no tropical disease after all?"}, {"speaker": "Thomas", "text": "Not unless you caught it from the magazine. That thing has travelled further than most of my patients."}]};
+let answered = 0, totalQuestions = 0, answers = {}, sectionData = [];
+
+function init() {
+  sectionData = quizData.sections || quizData;
+  sectionData.forEach(s => {
+    if (!answers[s.id]) answers[s.id] = {};
+    (s.questions || []).forEach(q => { totalQuestions++; answers[s.id][q.id] = null; });
+  });
+  renderAll(); updateProgress();
+  // Fix: after audio ends, reset so it can be replayed
+  var audioEl = document.getElementById('dialogAudio');
+  if (audioEl) {
+    audioEl.addEventListener('ended', function() {
+      this.currentTime = 0;
+      this.pause();
+    });
+  }
+}
+
+function renderAll() {
+  const c = document.getElementById('quizContent'); c.innerHTML = ''; let gq = 0;
+  // Dialogue card at the TOP (before all questions)
+  var dAudioTexts = [];
+  sectionData.forEach(s => (s.questions||[]).forEach(q => { if (q.type==='listen' && q.audio_text) dAudioTexts.push(q.audio_text); }));
+  dAudioTexts = [...new Set(dAudioTexts)];
+  var dAudioUrl = quizData.audio_url || '';
+  var subData = quizData.subtitles || [];
+  if (dAudioTexts.length > 0 || subData.length > 0) {
+    let h = '<div class="section-card dialogue-card" id="dialogueCard">';
+    h += '<div class="section-title"><span class="icon">🎧</span> Dialogue — сначала послушай</div>';
+    h += '<div class="section-audio">';
+    if (dAudioUrl) {
+      h += '<audio id="dialogAudio" controls preload="auto" style="width:100%;border-radius:10px;margin-bottom:6px;">';
+      h += '<source src="' + dAudioUrl + '" type="audio/mpeg">';
+      h += '</audio>';
+      h += '<div style="margin-top:8px;display:flex;justify-content:center;gap:8px;align-items:center;">';
+      h += '<span style="font-size:12px;color:var(--text-dim);">Скорость:</span>';
+      h += '<button class="speed-btn" data-speed="0.5" onclick="setAudioSpeed(0.5,this)">🐢 0.5x</button>';
+      h += '<button class="speed-btn" data-speed="0.75" onclick="setAudioSpeed(0.75,this)">0.75x</button>';
+      h += '<button class="speed-btn active" data-speed="1" onclick="setAudioSpeed(1,this)">1x</button>';
+      h += '</div>';
+    } else {
+      h += '<button class="speak-btn" id="dialogueSpeak" data-audio-b64="' + btoa(unescape(encodeURIComponent(JSON.stringify(dAudioTexts)))) + '" onclick="speakSection(this)">🔊</button>';
+    }
+    h += '<div style="font-size:12px;color:var(--text-dim);margin-top:6px;">Послушай и прочитай диалог — вопросы ниже по нему</div>';
+    // Copy button (copies the whole dialogue text to clipboard)
+    h += '<div style="margin-top:10px;display:flex;justify-content:center;">';
+    h += '<button class="speed-btn" style="padding:10px 18px;font-size:14px;" id="copyDialogueBtn" onclick="copyDialogue(this)">📋 Скопировать текст диалога</button>';
+    h += '</div>';
+    // Subtitles / transcript (expandable)
+    if (subData.length > 0) {
+      h += '<div class="subtitles">';
+      h += '<span class="sub-toggle" onclick="toggleSubs(this)">📝 Текст диалога (нажми, чтобы показать/скрыть)</span>';
+      h += '<div class="sub-body" style="display:none;">';
+      subData.forEach(function(sl) {
+        h += '<div class="sub-line">';
+        h += '<div class="sub-speaker">' + esc(sl.speaker) + '</div>';
+        h += '<div class="sub-hanzi">' + esc(sl.text) + '</div>';
+        h += '</div>';
+      });
+      h += '</div>';
+      h += '</div>';
+    }
+    h += '</div>';
+    h += '</div>';
+    c.insertAdjacentHTML('beforeend', h);
+  }
+  sectionData.forEach(sec => {
+    let h = '<div class="section-card" id="section_' + sec.id + '">';
+    h += '<div class="section-title"><span class="icon">' + (sec.icon||'📝') + '</span>' + esc(sec.title) + '</div>';
+    if (sec.theory) h += '<div class="theory">' + fmtTheory(sec.theory) + '</div>';
+    if (sec.instruction) h += '<div style="font-size:14px;color:var(--text-dim);margin-bottom:14px;">' + esc(sec.instruction) + '</div>';
+    // Listening section: compact replay button instead of the big audio block
+    var secAudioTexts = [...new Set((sec.questions||[]).filter(q=>q.type==='listen'&&q.audio_text).map(q=>q.audio_text))];
+    if (secAudioTexts.length > 0) {
+      h += '<div class="section-audio">';
+      h += '<button class="speed-btn" style="padding:10px 18px;font-size:14px;" onclick="replayDialogue()">▶ Прослушать диалог ещё раз</button>';
+      h += '</div>';
+    }
+    (sec.questions||[]).forEach(q => {
+      gq++; h += '<div class="question-block"><div class="question-number">Вопрос ' + gq + '</div>';
+      if (q.sentence) h += '<div class="sentence">' + fmtSent(q.sentence, sec.id, q.id, q.type) + '</div>';
+      h += renderOpts(sec.id, q);
+      if (q.explanation) h += '<div class="explanation" id="exp_'+sec.id+'_'+q.id+'">' + esc(q.explanation) + '</div>';
+      h += '</div>';
+    });
+    h += '</div>'; c.insertAdjacentHTML('beforeend', h);
+  });
+}
+
+function copyDialogue(btn) {
+  var subData = quizData.subtitles || [];
+  var text = subData.map(function(sl) { return sl.speaker + ': ' + sl.text; }).join('\n');
+  if (!text) {
+    var t = [];
+    sectionData.forEach(s => (s.questions||[]).forEach(q => { if (q.type==='listen' && q.audio_text) t.push(q.audio_text); }));
+    text = t.join('\n');
+  }
+  function done(ok) {
+    var old = '📋 Скопировать текст диалога';
+    btn.textContent = ok ? '✓ Скопировано' : '✗ Не удалось скопировать';
+    setTimeout(function() { btn.textContent = old; }, 2200);
+  }
+  function fallbackCopy(txt) {
+    var ta = document.createElement('textarea'); ta.value = txt;
+    ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.focus(); ta.select();
+    var ok = false; try { ok = document.execCommand('copy'); } catch(e) {}
+    document.body.removeChild(ta); return ok;
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(function() { done(true); }, function() {
+      done(fallbackCopy(text));
+    });
+  } else {
+    done(fallbackCopy(text));
+  }
+}
+
+function replayDialogue() {
+  var card = document.getElementById('dialogueCard');
+  if (card) card.scrollIntoView({behavior:'smooth', block:'center'});
+  var a = document.getElementById('dialogAudio');
+  if (a) { a.currentTime = 0; a.play(); return; }
+  var btn = document.getElementById('dialogueSpeak');
+  if (btn) speakSection(btn);
+}
+
+function speakSection(btn) {
+  const texts = JSON.parse(decodeURIComponent(escape(atob(btn.dataset.audioB64))));
+  if (window.speechSynthesis) window.speechSynthesis.cancel();
+  document.querySelectorAll('.speak-btn').forEach(b => b.classList.remove('speaking'));
+  if (!btn || texts.length === 0) return; btn.classList.add('speaking');
+  const v = window.speechSynthesis.getVoices();
+  const voice = v.find(x=>x.lang.startsWith('en')&&/female/i.test(x.name)) || v.find(x=>x.lang.startsWith('en-')) || v.find(x=>x.lang.startsWith('en'));
+  let idx = 0;
+  function next() {
+    if (idx >= texts.length) { btn.classList.remove('speaking'); return; }
+    const u = new SpeechSynthesisUtterance(texts[idx]); u.lang='en-US'; u.rate=0.85;
+    if (voice) u.voice = voice;
+    u.onend = () => { idx++; setTimeout(next, 400); };
+    u.onerror = () => { btn.classList.remove('speaking'); };
+    window.speechSynthesis.speak(u);
+  }
+  next();
+}
+function speak(btn) {
+  const text = btn.dataset.audioText;
+  if (window.speechSynthesis) window.speechSynthesis.cancel();
+  document.querySelectorAll('.speak-btn').forEach(b => b.classList.remove('speaking'));
+  if (!btn) return; btn.classList.add('speaking');
+  const u = new SpeechSynthesisUtterance(text); u.lang='en-US'; u.rate=0.85;
+  const v = window.speechSynthesis.getVoices();
+  const ev = v.find(x=>x.lang.startsWith('en')&&/female/i.test(x.name)) || v.find(x=>x.lang.startsWith('en-')) || v.find(x=>x.lang.startsWith('en'));
+  if (ev) u.voice = ev;
+  u.onend = () => btn.classList.remove('speaking');
+  u.onerror = () => btn.classList.remove('speaking');
+  window.speechSynthesis.speak(u);
+}
+
+if (window.speechSynthesis) { window.speechSynthesis.getVoices(); if (window.speechSynthesis.onvoiceschanged!==undefined) { window.speechSynthesis.onvoiceschanged = function(){}; } }
+
+function fmtTheory(t) { return esc(t).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\n/g,'<br>'); }
+function fmtSent(s,sid,qid,type) { if(!s) return ''; if(type==='choice'||type==='listen') { let bi=0; return esc(s).replace(/___+/g, function() { return '<span class="blank" id="blank_'+sid+'_'+qid+'_'+(bi++)+'">___</span>'; }); } return esc(s); }
+
+function renderOpts(sid, q) {
+  const L='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  if (q.type==='tf') return '<div class="options horizontal"><button class="option-btn tf-btn" data-sec="'+sid+'" data-q="'+q.id+'" data-val="T" onclick="sel(this)">✓ True</button><button class="option-btn tf-btn" data-sec="'+sid+'" data-q="'+q.id+'" data-val="F" onclick="sel(this)">✗ False</button></div>';
+  if (q.type==='choice'||q.type==='listen') {
+    let h='<div class="options">';
+    var _opts = (q.options||[]).slice();
+    for (var _i=_opts.length-1; _i>0; _i--) { var _j=Math.floor(Math.random()*(_i+1)); var _t=_opts[_i]; _opts[_i]=_opts[_j]; _opts[_j]=_t; }
+    _opts.forEach((o,i) => { h+='<button class="option-btn" data-sec="'+sid+'" data-q="'+q.id+'" data-val="'+esc(o)+'" onclick="sel(this)"><span class="letter">'+L[i]+'</span>'+esc(o)+'</button>'; });
+    return h+'</div>';
+  }
+  return '';
+}
+
+function sel(btn) {
+  const sid=btn.dataset.sec, qid=btn.dataset.q, val=btn.dataset.val;
+  if(answers[sid][qid]!==null) return;
+  answers[sid][qid]=val; answered++;
+  const sec=sectionData.find(s=>s.id===sid), q=sec.questions.find(x=>x.id==qid);
+  const corr=String(q.correct), ok=val===corr;
+  btn.parentElement.querySelectorAll('.option-btn').forEach(s => {
+    s.disabled=true; if(s.dataset.val===corr) s.classList.add('correct'); if(s===btn&&!ok) s.classList.add('wrong');
+  });
+  const blanks=document.querySelectorAll('[id^="blank_'+sid+'_'+qid+'"]');
+  if(blanks.length) {
+    const parts=corr.split(/\s*\.\.\.\s*/).filter(w=>w.trim());
+    if(parts.length>1 && blanks.length>1) {
+      blanks.forEach((b,bi)=> { if(parts[bi]) { b.textContent=parts[bi]; b.classList.add(ok?'filled':'wrong-fill'); } });
+    } else {
+      blanks[0].textContent=corr.replace(/\s*\.\.\.\s*/g,' ');
+      blanks[0].classList.add(ok?'filled':'wrong-fill');
+      for(let bi=1;bi<blanks.length;bi++) { blanks[bi].textContent=''; blanks[bi].classList.add(ok?'filled':'wrong-fill'); }
+    }
+  }
+  const ex=document.getElementById('exp_'+sid+'_'+qid); if(ex) ex.classList.add('visible');
+  updateProgress();
+  if(answered>=totalQuestions) setTimeout(showRes, 800);
+}
+
+function updateProgress() { document.getElementById('progressFill').style.width = (totalQuestions>0?(answered/totalQuestions*100):0)+'%'; }
+
+function showRes() {
+  document.getElementById('quizContent').classList.add('hidden');
+  document.getElementById('results').classList.remove('hidden');
+  let ok=0, d='';
+  sectionData.forEach(sec => {
+    sec.questions.forEach(q => {
+      const ua=answers[sec.id][q.id], cs=String(q.correct), isOK=ua===cs; if(isOK) ok++;
+      d+='<div class="result-item"><div class="ri-q">'+esc(sec.title)+' — '+q.id+'</div>';
+      if(q.sentence) d+='<div>'+esc(q.sentence.replace(/___+/g,cs))+'</div>';
+      else if(q.options) d+='<div>'+esc(q.options.join(' / '))+'</div>';
+      if(!isOK&&ua!==null) d+='<div><span class="ri-wrong">'+esc(ua)+'</span> <span class="ri-correct">'+esc(cs)+'</span></div>';
+      if(isOK) d+='<div><span class="ri-correct">✓ '+esc(cs)+'</span></div>';
+      if(q.explanation) d+='<div style="color:var(--text-dim);font-size:12px;margin-top:4px;">'+esc(q.explanation)+'</div>';
+      d+='</div>';
+    });
+  });
+  const p=Math.round(ok/totalQuestions*100), el=document.getElementById('scoreDisplay');
+  el.innerHTML=ok+'/'+totalQuestions+' <span class="pct">('+p+'%)</span>';
+  el.className='score '+(p>=90?'excellent':p>=60?'good':'needs-work');
+  let m=''; if(p>=90) m='🎉 Отлично!'; else if(p>=70) m='👍 Хороший результат!'; else if(p>=50) m='📚 Стоит повторить.'; else m='💪 Попробуй ещё раз!';
+  document.getElementById('scoreMessage').textContent=m;
+  document.getElementById('resultsDetail').innerHTML='<h3>Подробно</h3>'+d;
+}
+
+function restartQuiz() {
+  answered=0; if(window.speechSynthesis) window.speechSynthesis.cancel();
+  Object.keys(answers).forEach(k=>Object.keys(answers[k]).forEach(qk=>answers[k][qk]=null));
+  document.getElementById('quizContent').classList.remove('hidden');
+  document.getElementById('results').classList.add('hidden');
+  renderAll(); updateProgress(); window.scrollTo(0,0);
+  // Re-attach audio ended handler after re-render
+  var audioEl = document.getElementById('dialogAudio');
+  if (audioEl) {
+    audioEl.addEventListener('ended', function() {
+      this.currentTime = 0;
+      this.pause();
+    });
+  }
+}
+
+function setAudioSpeed(speed, btn) {
+  const audio = document.getElementById('dialogAudio');
+  if (audio) audio.playbackRate = speed;
+  document.querySelectorAll('.speed-btn').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+}
+
+function esc(s) { if(!s) return ''; const d=document.createElement('div'); d.textContent=s; return d.innerHTML; }
+function toggleSubs(el) { var body = el.parentElement.querySelector('.sub-body'); if (body) body.style.display = body.style.display === 'none' ? 'block' : 'none'; }
+init();
+</script>
+</body>
+</html>
