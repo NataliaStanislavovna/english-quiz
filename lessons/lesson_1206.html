@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Transport &amp; Commuting: Advance Tickets, Railcards &amp; Delay Repay + Adjective Order</title>
+<style>
+:root {
+  --bg: #1a1a2e; --card: #16213e; --accent: #e94560; --accent-light: #ff6b81;
+  --correct: #2ed573; --wrong: #ff4757; --text: #eaeaea; --text-dim: #8892a4;
+  --border: #2a3a5e; --btn-radius: 12px;
+  --theory-bg: rgba(255,255,255,0.03); --theory-border: #3a4a6e;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; padding: 16px; -webkit-tap-highlight-color: transparent; }
+.container { max-width: 600px; margin: 0 auto; }
+.header { text-align: center; padding: 20px 0 16px; border-bottom: 1px solid var(--border); margin-bottom: 16px; }
+.header h1 { font-size: 22px; font-weight: 700; color: var(--accent-light); }
+.header .subtitle { font-size: 14px; color: var(--text-dim); margin-top: 4px; }
+.phrase-box { background: linear-gradient(135deg, rgba(233,69,96,0.12), rgba(255,107,129,0.08)); border: 1px solid rgba(233,69,96,0.3); border-radius: 12px; padding: 14px 16px; margin-bottom: 16px; text-align: center; }
+.phrase-box .label { font-size: 11px; color: var(--accent-light); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; }
+.phrase-box .phrase { font-size: 16px; font-weight: 600; font-style: italic; color: var(--text); }
+.phrase-box .translation { font-size: 13px; color: var(--text-dim); margin-top: 4px; }
+.progress-bar { width: 100%; height: 6px; background: var(--border); border-radius: 3px; margin-bottom: 16px; overflow: hidden; }
+.progress-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent-light)); border-radius: 3px; transition: width 0.4s ease; width: 0%; }
+.section-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 20px; margin-bottom: 16px; animation: fadeIn 0.3s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+.section-title { font-size: 16px; font-weight: 700; color: var(--text); margin-bottom: 12px; padding-bottom: 8px; border-bottom: 2px solid var(--accent); display: flex; align-items: center; gap: 8px; }
+.section-audio { text-align: center; margin-bottom: 14px; padding: 12px; background: rgba(233,69,96,0.08); border-radius: 10px; border: 1px solid rgba(233,69,96,0.2); }
+.section-title .icon { font-size: 20px; }
+.theory { background: var(--theory-bg); border-left: 3px solid var(--theory-border); border-radius: 0 8px 8px 0; padding: 12px 14px; margin-bottom: 16px; font-size: 14px; line-height: 1.7; color: var(--text-dim); }
+.theory strong { color: var(--text); font-weight: 600; }
+.question-block { margin-top: 14px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.06); }
+.question-number { font-size: 12px; font-weight: 600; color: var(--accent-light); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; }
+.sentence { font-size: 15px; line-height: 1.7; margin-bottom: 14px; padding: 12px; background: rgba(255,255,255,0.04); border-radius: 8px; }
+.speak-btn { background: rgba(233,69,96,0.15); border: 2px solid var(--accent); border-radius: 50%; width: 52px; height: 52px; font-size: 24px; color: var(--accent-light); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 12px; transition: all 0.2s ease; line-height: 1; }
+.speak-btn:active { transform: scale(0.92); }
+.speak-btn.speaking { animation: pulse 0.8s ease-in-out infinite; background: rgba(233,69,96,0.3); }
+@keyframes pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(233,69,96,0.4); } 50% { box-shadow: 0 0 0 10px rgba(233,69,96,0); } }
+.options { display: flex; flex-direction: column; gap: 8px; }
+.options.horizontal { flex-direction: row; justify-content: center; gap: 12px; }
+.option-btn { background: rgba(255,255,255,0.06); border: 2px solid var(--border); border-radius: var(--btn-radius); padding: 14px 20px; font-size: 15px; color: var(--text); cursor: pointer; transition: all 0.2s ease; text-align: center; min-height: 48px; display: flex; align-items: center; justify-content: center; user-select: none; -webkit-user-select: none; }
+.option-btn:active { transform: scale(0.97); }
+.option-btn.correct { background: rgba(46,213,115,0.15); border-color: var(--correct); color: var(--correct); font-weight: 600; }
+.option-btn.wrong { background: rgba(255,71,87,0.15); border-color: var(--wrong); color: var(--wrong); font-weight: 600; }
+.option-btn:disabled { cursor: default; opacity: 0.7; }
+.option-btn:disabled:active { transform: none; }
+.option-btn .letter { font-weight: 700; margin-right: 8px; color: var(--text-dim); }
+.option-btn.correct .letter { color: var(--correct); }
+.option-btn.wrong .letter { color: var(--wrong); }
+.tf-btn { flex: 1; max-width: 140px; padding: 18px 24px; font-size: 18px; font-weight: 700; letter-spacing: 1px; }
+.explanation { margin-top: 10px; padding: 10px 12px; background: rgba(46,213,115,0.08); border-left: 3px solid var(--correct); border-radius: 0 8px 8px 0; font-size: 13px; line-height: 1.6; color: var(--text-dim); display: none; }
+.explanation.visible { display: block; }
+.results { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 24px; text-align: center; animation: fadeIn 0.5s ease; }
+.results .score { font-size: 48px; font-weight: 800; margin: 16px 0; }
+.results .score .pct { font-size: 24px; color: var(--text-dim); }
+.results .score.excellent { color: var(--correct); }
+.results .score.good { color: var(--accent-light); }
+.results .score.needs-work { color: var(--wrong); }
+.results .message { font-size: 16px; color: var(--text-dim); margin-bottom: 20px; line-height: 1.5; }
+.results-detail { text-align: left; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border); }
+.results-detail h3 { font-size: 14px; color: var(--text-dim); margin-bottom: 12px; text-transform: uppercase; letter-spacing: 1px; }
+.result-item { padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.05); font-size: 14px; line-height: 1.5; }
+.result-item .ri-q { color: var(--text-dim); margin-bottom: 4px; }
+.result-item .ri-correct { color: var(--correct); font-weight: 600; }
+.result-item .ri-wrong { color: var(--wrong); font-weight: 600; text-decoration: line-through; margin-right: 8px; }
+.restart-btn { background: linear-gradient(135deg, var(--accent), var(--accent-light)); border: none; border-radius: var(--btn-radius); padding: 16px 40px; font-size: 16px; font-weight: 700; color: white; cursor: pointer; margin-top: 20px; transition: all 0.2s ease; }
+.restart-btn:active { transform: scale(0.97); }
+.hidden { display: none; }
+.speed-btn { background: rgba(255,255,255,0.08); border: 1px solid var(--border); border-radius: 20px; padding: 6px 14px; font-size: 13px; color: var(--text-dim); cursor: pointer; transition: all 0.2s ease; }
+.subtitles { background: rgba(255,255,255,0.04); border: 1px solid var(--border); border-radius: 10px; padding: 14px; margin-top: 10px; text-align: left; }
+.subtitles .sub-toggle { font-size: 12px; color: var(--accent-light); cursor: pointer; margin-bottom: 8px; display: block; }
+.subtitles .sub-line { margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid rgba(255,255,255,0.05); }
+.subtitles .sub-line:last-child { border-bottom: none; margin-bottom: 0; }
+.subtitles .sub-speaker { font-size: 11px; color: var(--accent-light); text-transform: uppercase; margin-bottom: 2px; }
+.subtitles .sub-hanzi { font-size: 16px; color: var(--text); line-height: 1.6; }
+.speed-btn:active { transform: scale(0.95); }
+.speed-btn.active { background: rgba(233,69,96,0.2); border-color: var(--accent); color: var(--accent-light); font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header"><h1>Transport &amp; Commuting: Advance Tickets, Railcards &amp; Delay Repay + Adjective Order</h1><div class="subtitle">2026-12-06</div></div>
+  <div class="phrase-box"><div class="label">💡 Фраза дня</div><div class="phrase">The end of the line</div><div class="translation">The end of the line - «конечная станция; конец пути». Буквально - последняя станция маршрута: рельсы кончились, поезд дальше не идёт, все выходят (в диалоге Чарли так описывает Эшфорд: «Everyone gets off, and the train goes to sleep»). Идиома переносит это на всё на свете: последняя точка, дальше помощи нет. «Their marriage finally reached the end of the line» - «Их брак в конце концов дошёл до своей конечной». Американский вариант - the end of the road. Похожее: the last stop; to hit a dead end - «упереться в тупик» (про улицы - уже было в уроке о городе). Родня по смыслу: that ship has sailed (поезд ушёл - момент упущен), the last straw (последняя капля - про терпение, не про маршрут).</div></div>
+  <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+  <div id="quizContent"></div>
+  <div class="results hidden" id="results">
+    <div style="font-size:14px;color:var(--text-dim);text-transform:uppercase;letter-spacing:1px;">Результат</div>
+    <div class="score" id="scoreDisplay"></div>
+    <div class="message" id="scoreMessage"></div>
+    <div class="results-detail" id="resultsDetail"></div>
+    <button class="restart-btn" onclick="restartQuiz()">Пройти ещё раз</button>
+  </div>
+</div>
+<script>
+const quizData = {"title": "Transport & Commuting: Advance Tickets, Railcards & Delay Repay + Adjective Order", "subtitle": "2026-12-06", "date": "2026-12-06", "phrase_of_the_day": "The end of the line", "phrase_translation": "The end of the line - «конечная станция; конец пути». Буквально - последняя станция маршрута: рельсы кончились, поезд дальше не идёт, все выходят (в диалоге Чарли так описывает Эшфорд: «Everyone gets off, and the train goes to sleep»). Идиома переносит это на всё на свете: последняя точка, дальше помощи нет. «Their marriage finally reached the end of the line» - «Их брак в конце концов дошёл до своей конечной». Американский вариант - the end of the road. Похожее: the last stop; to hit a dead end - «упереться в тупик» (про улицы - уже было в уроке о городе). Родня по смыслу: that ship has sailed (поезд ушёл - момент упущен), the last straw (последняя капля - про терпение, не про маршрут).", "audio_url": "https://nataliastanislavovna.github.io/english-quiz/lessons/audio_1206.mp3", "sections": [{"id": "s1", "title": "Vocabulary — Transport & Commuting", "icon": "📚", "theory": "", "instruction": "", "questions": [{"id": "v1", "type": "choice", "sentence": "Ivy sees a nine-pound ticket in the app. What is an advance ticket?", "options": ["A cheaper ticket bought early, valid only on the train printed on it", "A flexible ticket that lets you use any train you like on the same day", "A ticket for the driver's cab, with a free tour of the station included", "A yearly pass for unlimited travel between two named stations"], "correct": "A cheaper ticket bought early, valid only on the train printed on it", "explanation": "An advance ticket is the cheap fare you buy ahead of time. The price is low because it is tied to one exact train: the ticket shows the date and the departure, and you must travel on that train. Miss it, and the ticket is dead - you buy a new one. Charlie jokes that the ticket is married to one train. Why the other options are wrong: the option \"A flexible ticket that lets you use any train you like on the same day\" describes an anytime ticket, which costs more exactly because it is free to change trains; \"A ticket for the driver's cab, with a free tour of the station included\" is a joke - no railway sells cab tours; \"A yearly pass for unlimited travel between two named stations\" describes a season ticket, like the one Ivy's brother has for work."}, {"id": "v2", "type": "choice", "sentence": "What does Charlie say a railcard does?", "options": ["It takes a third off most fares, and advance tickets are included", "It guarantees you a reserved seat on every busy morning train", "It lets you skip the queue and go straight to the ticket window", "It refunds the full price whenever a journey is delayed or cancelled"], "correct": "It takes a third off most fares, and advance tickets are included", "explanation": "A railcard is a discount card you buy once, usually for a year. It takes a third off most fares, and, as Charlie says, advance tickets are included - one or two long trips usually pay the card back. Why the other options are wrong: the option \"It guarantees you a reserved seat on every busy morning train\" - a railcard saves money, it does not reserve seats; \"It lets you skip the queue and go straight to the ticket window\" - there is no queue-jumping power, the queue stays democratic; \"It refunds the full price whenever a journey is delayed or cancelled\" - that is Delay Repay, a separate thing you claim online after the journey."}, {"id": "v3", "type": "choice", "sentence": "What does Charlie explain about Delay Repay?", "options": ["If the train is fifteen minutes late or more, you claim compensation online", "You get a free breakfast in the buffet car for every five-minute delay", "The conductor hands out cash to every passenger before the train stops", "It is a loyalty card that makes your next advance ticket half price"], "correct": "If the train is fifteen minutes late or more, you claim compensation online", "explanation": "Delay Repay is the compensation scheme on British railways. If your train is fifteen minutes late or more, you go to the website and claim: half the fare for fifteen minutes, more for longer delays, and the full fare for an hour or more. Charlie sums it up with a smile - buy your grandmother flowers with it. Why the other options are wrong: the option \"You get a free breakfast in the buffet car for every five-minute delay\" - compensation is money, not sandwiches, and five minutes does not count; \"The conductor hands out cash to every passenger before the train stops\" - nobody walks the carriage with banknotes, you claim online and get paid later; \"It is a loyalty card that makes your next advance ticket half price\" - Delay Repay returns money for a delay, it does not discount future tickets."}, {"id": "v4", "type": "choice", "sentence": "Ivy's brother has a season ticket. What is a season ticket?", "options": ["A pass for unlimited travel on a route for a week, a month or a year", "A single paper ticket valid for exactly one long return journey", "A discount card for students that works only on weekend trains", "A special ticket that lets two people travel for a single fare"], "correct": "A pass for unlimited travel on a route for a week, a month or a year", "explanation": "A season ticket is one pass for unlimited travel between two stations for a fixed period - a week, a month or a year. Commuters buy them because daily return tickets cost more in total. Ivy's brother travels to work every day, so a season ticket is the economical choice. Why the other options are wrong: the option \"A single paper ticket valid for exactly one long return journey\" - one journey is the opposite of a season ticket, which is many journeys; \"A discount card for students that works only on weekend trains\" - a railcard is the discount card, and it works all week; \"A special ticket that lets two people travel for a single fare\" - a season ticket belongs to one named traveller and cannot be shared."}]}, {"id": "s2", "title": "Grammar — Adjective Order", "icon": "📖", "theory": "", "instruction": "", "questions": [{"id": "g1", "type": "choice", "sentence": "Complete the sentence with the correct order of adjectives: Ivy carried ___ to the train.", "options": ["a beautiful big old blue leather suitcase", "a beautiful old big leather blue suitcase", "a blue big old beautiful leather suitcase", "a leather beautiful old big blue suitcase"], "correct": "a beautiful big old blue leather suitcase", "explanation": "English puts adjectives in a fixed order: opinion first, then size, then age, then colour, then material, and the noun at the end. Beautiful is Ivy's opinion, big is size, old is age, blue is colour, leather is the material - so a beautiful big old blue leather suitcase. Any other order sounds wrong to a native ear, even when every word is fine. Why the other options are wrong: the option \"a beautiful old big leather blue suitcase\" swaps size and age and pushes colour behind the material; \"a blue big old beautiful leather suitcase\" puts colour first and the opinion in the middle - opinions open the chain; \"a leather beautiful old big blue suitcase\" opens with the material, which must sit closest to the noun."}, {"id": "g2", "type": "choice", "sentence": "Which phrase puts the adjectives in the natural English order?", "options": ["a lovely little old wooden box", "a wooden lovely little old box", "a little wooden lovely old box", "an old wooden little lovely box"], "correct": "a lovely little old wooden box", "explanation": "The same fixed order in a smaller chain: lovely is an opinion, little is size, old is age, wooden is the material. So a lovely little old wooden box - and the material stands right before the noun, because it is the most permanent fact about the box. Why the other options are wrong: the option \"a wooden lovely little old box\" puts the material first, far from its noun; \"a little wooden lovely old box\" drops the opinion into the middle - opinions come before everything; \"an old wooden little lovely box\" starts with age and ends with the opinion, reversing two rules at once."}, {"id": "g3", "type": "choice", "sentence": "Complete the sentence: Ivy's brother travels to work in ___.", "options": ["a fast new German train", "a German fast new train", "a new German fast train", "a fast German new train"], "correct": "a fast new German train", "explanation": "When a describing word comes together with age and origin, English says the description first, then how new, then where from: a fast new German train. Fast tells you what the train is like, new tells you its age, German tells you its origin. Why the other options are wrong: the option \"a German fast new train\" opens with the origin, which belongs after the age; \"a new German fast train\" puts the age before the description - the description comes earlier; \"a fast German new train\" pushes the origin between the description and the age, and origin always follows age."}, {"id": "g4", "type": "choice", "sentence": "Grandmother's house is near the station, so Ivy only packs ___.", "options": ["an old brown overnight bag", "an overnight old brown bag", "a brown old overnight bag", "an old overnight brown bag"], "correct": "an old brown overnight bag", "explanation": "A word like overnight works as a purpose word: it says what the bag is for. Purpose words stand last, directly next to the noun, and nothing may come between them and the noun. Age and colour come earlier: an old brown overnight bag. Why the other options are wrong: the option \"an overnight old brown bag\" pulls the purpose word away from its noun; \"a brown old overnight bag\" puts colour before age - age comes first; \"an old overnight brown bag\" slips colour between age and the purpose word, but the purpose word must touch the noun."}]}, {"id": "s3", "title": "Practical English — At the Ticket Office", "icon": "💬", "theory": "", "instruction": "", "questions": [{"id": "p1", "type": "choice", "sentence": "You are at the ticket office and want the cheap ticket for a specific train. What do you say?", "options": ["Could I have an advance single to Ashford on the nine forty, please?", "Give me the cheapest thing you have got to Ashford, and be quick about it.", "I want to travel today, or maybe tomorrow, or some other day this week.", "Why is this ticket so expensive? Your app told me it was nine pounds."], "correct": "Could I have an advance single to Ashford on the nine forty, please?", "explanation": "The polite buyer names three things: what (an advance single), where (to Ashford) and which train (on the nine forty), then closes with please. Could I have..., please is the standard polite form at a ticket counter. Why the other options are wrong: the option \"Give me the cheapest thing you have got to Ashford, and be quick about it.\" is a command - no question, no please, no train; \"I want to travel today, or maybe tomorrow, or some other day this week.\" gives no exact train, and an advance ticket needs one; \"Why is this ticket so expensive? Your app told me it was nine pounds.\" starts with an argument - the app was showing the advance price, and the clerk cannot sell it without the train."}, {"id": "p2", "type": "choice", "sentence": "Your train was thirty minutes late, and you want your money back. What do you ask at the counter?", "options": ["My train was half an hour late - could you tell me how I claim Delay Repay?", "I demand a third of my money back right now, in cash, plus an apology.", "Is the train late on purpose, or do you enjoy watching people stand here?", "How late does a train have to be before you admit that it is late?"], "correct": "My train was half an hour late - could you tell me how I claim Delay Repay?", "explanation": "A good question states the fact first (my train was half an hour late), then asks politely how to act (could you tell me how I claim Delay Repay). It is polite, concrete and easy to answer. Why the other options are wrong: the option \"I demand a third of my money back right now, in cash, plus an apology.\" - the money is claimed online, not demanded in cash, and the clerk did not drive the train; \"Is the train late on purpose, or do you enjoy watching people stand here?\" attacks the person who can actually help you; \"How late does a train have to be before you admit that it is late?\" - the rule is public and simple, fifteen minutes, and this question sounds like an accusation, not a request."}]}, {"id": "s4", "title": "Challenge", "icon": "✏️", "theory": "", "instruction": "", "questions": [{"id": "c1", "type": "choice", "sentence": "Which pair of sentences is completely correct?", "options": ["She carried a beautiful big old blue leather suitcase. He bought a fast new German car.", "She carried a blue beautiful big leather old suitcase. He bought a new fast German car.", "She carried an old beautiful blue big leather suitcase. He bought a German fast new car.", "She carried a big blue beautiful old leather suitcase. He bought a fast German new car."], "correct": "She carried a beautiful big old blue leather suitcase. He bought a fast new German car.", "explanation": "Two rules in one test. First: opinion, size, age, colour, material - a beautiful big old blue leather suitcase. Second: description, age, origin - a fast new German car. Why the other options are wrong: the option \"She carried a blue beautiful big leather old suitcase. He bought a new fast German car.\" starts the suitcase with colour instead of the opinion and puts material before age, while in the car the age comes before the description; \"She carried an old beautiful blue big leather suitcase. He bought a German fast new car.\" opens with age and puts colour before size, while the car starts with the origin; \"She carried a big blue beautiful old leather suitcase. He bought a fast German new car.\" places size before the opinion and colour before age, and in the car the origin stands between the description and the age."}, {"id": "c2", "type": "choice", "sentence": "Charlie says: 'Ashford is the end of the line.' What does he mean?", "options": ["It is the final station - the train goes no further, and everyone gets off", "It is a dangerous station where passengers are not allowed to leave", "It is the busiest station on the route, with direct trains everywhere", "It is the last stop before the train crosses into a different country"], "correct": "It is the final station - the train goes no further, and everyone gets off", "explanation": "The end of the line is, first of all, a railway fact: the last station, where the train stops and everyone gets off - Ashford in the dialogue. As an idiom it means the final point of anything: the end of the road, the last possible stage. If a project is at the end of the line, no more money and no more help are coming. Why the other options are wrong: the option \"It is a dangerous station where passengers are not allowed to leave\" - Charlie says the opposite, everyone gets off there; \"It is the busiest station on the route, with direct trains everywhere\" - the end of the line is the quietest stop, because the tracks simply stop; \"It is the last stop before the train crosses into a different country\" - a border would be a crossing point, but at the end of the line there is nowhere further to go."}]}, {"id": "s5", "title": "Listening Comprehension", "icon": "🎧", "theory": "", "instruction": "Listen to the audio, then answer the questions below.", "questions": [{"id": "l1", "type": "listen", "sentence": "Listen to the dialogue. Why is the nine-pound advance ticket 'married to one train'?", "options": ["It is only valid on the train printed on it, the nine forty", "It can only be used by passengers who are married or travelling engaged", "It is valid on every train, as long as you always sit in first class", "It is valid for a whole month, but never on Fridays or bank holidays"], "correct": "It is only valid on the train printed on it, the nine forty", "explanation": "Charlie explains the nine-pound price: an advance ticket is only valid on the train printed on it - the nine forty. If Ivy misses it, the cheap ticket is dead and she needs a new one. He jokes that the ticket is married to one train. Why the other options are wrong: the option \"It can only be used by passengers who are married or travelling engaged\" takes the joke literally - married describes the ticket's loyalty to its train, not the passenger; \"It is valid on every train, as long as you always sit in first class\" - the flexible anytime ticket is the one for every train, and first class is never free; \"It is valid for a whole month, but never on Fridays or bank holidays\" - no month and no holiday rules are mentioned in the dialogue.", "audio_text": "Ivy(F): Good morning. I would like a ticket to Ashford, please. The app shows one for nine pounds.\nCharlie(M): Nine pounds? That will be an advance ticket. The magic words of rail travel - cheap, but married to one train.\nIvy(F): Married?\nCharlie(M): The ticket is only valid on the train printed on it. The nine forty. Miss that one, and the nine pounds becomes a memory.\nIvy(F): That sounds a bit strict. What if I just take the ten past ten instead?\nCharlie(M): Then you are travelling without a valid ticket. An anytime ticket costs thirty-one pounds, and that one is free to see other trains.\nIvy(F): I see. The nine forty it is. Can I use my railcard with it?\nCharlie(M): A railcard takes a third off most fares, and advance tickets are included. That is the whole point of a railcard - it pays for itself in about two trips.\nIvy(F): My brother says the same. He has a season ticket now, for work.\nCharlie(M): A season ticket, the season of the brave. Those commuters know every delay by its first name.\nIvy(F): Delays. Is it true you can get money back for them?\nCharlie(M): Delay Repay. If your train is fifteen minutes late or more, you claim compensation on the website. Half the fare for fifteen minutes, all of it for an hour.\nIvy(F): That is almost polite. One more thing - the nine forty has a buffet car, doesn't it? I planned to have breakfast on board.\nCharlie(M): Ah. The buffet car is now first class seats. There is a trolley with tea and sandwiches. It comes round right after you have just fallen asleep.\nIvy(F): Wonderful. And is Ashford far?\nCharlie(M): It is the end of the line, so you cannot miss it. Everyone gets off, and the train goes to sleep.\nIvy(F): Perfect. My grandmother's house is right by the station. I will bring her suitcase.\nCharlie(M): The what?\nIvy(F): Her beautiful big old blue leather suitcase. It has survived four decades and two house moves.\nCharlie(M): Then it is tougher than most trains. With the railcard that is six pounds, platform three, and mind the trolley.\nIvy(F): Thank you. And if the train is late?\nCharlie(M): Claim Delay Repay and buy your grandmother flowers with it. That is what I call a compensation culture."}, {"id": "l2", "type": "listen", "sentence": "Listen to the dialogue. What does Charlie say about the buffet car?", "options": ["It became first class seats, and a trolley now serves tea and sandwiches", "It is closed for repairs, and the drinks trolley is being repaired too", "It opens only after the train has left the final station on the line", "It has moved next to the engine, where standard passengers cannot go"], "correct": "It became first class seats, and a trolley now serves tea and sandwiches", "explanation": "Ivy planned breakfast on board, but Charlie reports the sad news: the buffet car is now first class seats, and a trolley with tea and sandwiches comes round instead - usually right after you have just fallen asleep. Why the other options are wrong: the option \"It is closed for repairs, and the drinks trolley is being repaired too\" - nothing is under repair, the buffet car has simply become seats; \"It opens only after the train has left the final station on the line\" - it does not open at all, it no longer exists; \"It has moved next to the engine, where standard passengers cannot go\" - the buffet car did not move anywhere, it was converted.", "audio_text": "Ivy(F): Good morning. I would like a ticket to Ashford, please. The app shows one for nine pounds.\nCharlie(M): Nine pounds? That will be an advance ticket. The magic words of rail travel - cheap, but married to one train.\nIvy(F): Married?\nCharlie(M): The ticket is only valid on the train printed on it. The nine forty. Miss that one, and the nine pounds becomes a memory.\nIvy(F): That sounds a bit strict. What if I just take the ten past ten instead?\nCharlie(M): Then you are travelling without a valid ticket. An anytime ticket costs thirty-one pounds, and that one is free to see other trains.\nIvy(F): I see. The nine forty it is. Can I use my railcard with it?\nCharlie(M): A railcard takes a third off most fares, and advance tickets are included. That is the whole point of a railcard - it pays for itself in about two trips.\nIvy(F): My brother says the same. He has a season ticket now, for work.\nCharlie(M): A season ticket, the season of the brave. Those commuters know every delay by its first name.\nIvy(F): Delays. Is it true you can get money back for them?\nCharlie(M): Delay Repay. If your train is fifteen minutes late or more, you claim compensation on the website. Half the fare for fifteen minutes, all of it for an hour.\nIvy(F): That is almost polite. One more thing - the nine forty has a buffet car, doesn't it? I planned to have breakfast on board.\nCharlie(M): Ah. The buffet car is now first class seats. There is a trolley with tea and sandwiches. It comes round right after you have just fallen asleep.\nIvy(F): Wonderful. And is Ashford far?\nCharlie(M): It is the end of the line, so you cannot miss it. Everyone gets off, and the train goes to sleep.\nIvy(F): Perfect. My grandmother's house is right by the station. I will bring her suitcase.\nCharlie(M): The what?\nIvy(F): Her beautiful big old blue leather suitcase. It has survived four decades and two house moves.\nCharlie(M): Then it is tougher than most trains. With the railcard that is six pounds, platform three, and mind the trolley.\nIvy(F): Thank you. And if the train is late?\nCharlie(M): Claim Delay Repay and buy your grandmother flowers with it. That is what I call a compensation culture."}]}], "subtitles": [{"speaker": "Ivy", "text": "Good morning. I would like a ticket to Ashford, please. The app shows one for nine pounds."}, {"speaker": "Charlie", "text": "Nine pounds? That will be an advance ticket. The magic words of rail travel - cheap, but married to one train."}, {"speaker": "Ivy", "text": "Married?"}, {"speaker": "Charlie", "text": "The ticket is only valid on the train printed on it. The nine forty. Miss that one, and the nine pounds becomes a memory."}, {"speaker": "Ivy", "text": "That sounds a bit strict. What if I just take the ten past ten instead?"}, {"speaker": "Charlie", "text": "Then you are travelling without a valid ticket. An anytime ticket costs thirty-one pounds, and that one is free to see other trains."}, {"speaker": "Ivy", "text": "I see. The nine forty it is. Can I use my railcard with it?"}, {"speaker": "Charlie", "text": "A railcard takes a third off most fares, and advance tickets are included. That is the whole point of a railcard - it pays for itself in about two trips."}, {"speaker": "Ivy", "text": "My brother says the same. He has a season ticket now, for work."}, {"speaker": "Charlie", "text": "A season ticket, the season of the brave. Those commuters know every delay by its first name."}, {"speaker": "Ivy", "text": "Delays. Is it true you can get money back for them?"}, {"speaker": "Charlie", "text": "Delay Repay. If your train is fifteen minutes late or more, you claim compensation on the website. Half the fare for fifteen minutes, all of it for an hour."}, {"speaker": "Ivy", "text": "That is almost polite. One more thing - the nine forty has a buffet car, doesn't it? I planned to have breakfast on board."}, {"speaker": "Charlie", "text": "Ah. The buffet car is now first class seats. There is a trolley with tea and sandwiches. It comes round right after you have just fallen asleep."}, {"speaker": "Ivy", "text": "Wonderful. And is Ashford far?"}, {"speaker": "Charlie", "text": "It is the end of the line, so you cannot miss it. Everyone gets off, and the train goes to sleep."}, {"speaker": "Ivy", "text": "Perfect. My grandmother's house is right by the station. I will bring her suitcase."}, {"speaker": "Charlie", "text": "The what?"}, {"speaker": "Ivy", "text": "Her beautiful big old blue leather suitcase. It has survived four decades and two house moves."}, {"speaker": "Charlie", "text": "Then it is tougher than most trains. With the railcard that is six pounds, platform three, and mind the trolley."}, {"speaker": "Ivy", "text": "Thank you. And if the train is late?"}, {"speaker": "Charlie", "text": "Claim Delay Repay and buy your grandmother flowers with it. That is what I call a compensation culture."}]};
+let answered = 0, totalQuestions = 0, answers = {}, sectionData = [];
+
+function init() {
+  sectionData = quizData.sections || quizData;
+  sectionData.forEach(s => {
+    if (!answers[s.id]) answers[s.id] = {};
+    (s.questions || []).forEach(q => { totalQuestions++; answers[s.id][q.id] = null; });
+  });
+  renderAll(); updateProgress();
+  // Fix: after audio ends, reset so it can be replayed
+  var audioEl = document.getElementById('dialogAudio');
+  if (audioEl) {
+    audioEl.addEventListener('ended', function() {
+      this.currentTime = 0;
+      this.pause();
+    });
+  }
+}
+
+function renderAll() {
+  const c = document.getElementById('quizContent'); c.innerHTML = ''; let gq = 0;
+  // Dialogue card at the TOP (before all questions)
+  var dAudioTexts = [];
+  sectionData.forEach(s => (s.questions||[]).forEach(q => { if (q.type==='listen' && q.audio_text) dAudioTexts.push(q.audio_text); }));
+  dAudioTexts = [...new Set(dAudioTexts)];
+  var dAudioUrl = quizData.audio_url || '';
+  var subData = quizData.subtitles || [];
+  if (dAudioTexts.length > 0 || subData.length > 0) {
+    let h = '<div class="section-card dialogue-card" id="dialogueCard">';
+    h += '<div class="section-title"><span class="icon">🎧</span> Dialogue — сначала послушай</div>';
+    h += '<div class="section-audio">';
+    if (dAudioUrl) {
+      h += '<audio id="dialogAudio" controls preload="auto" style="width:100%;border-radius:10px;margin-bottom:6px;">';
+      h += '<source src="' + dAudioUrl + '" type="audio/mpeg">';
+      h += '</audio>';
+      h += '<div style="margin-top:8px;display:flex;justify-content:center;gap:8px;align-items:center;">';
+      h += '<span style="font-size:12px;color:var(--text-dim);">Скорость:</span>';
+      h += '<button class="speed-btn" data-speed="0.5" onclick="setAudioSpeed(0.5,this)">🐢 0.5x</button>';
+      h += '<button class="speed-btn" data-speed="0.75" onclick="setAudioSpeed(0.75,this)">0.75x</button>';
+      h += '<button class="speed-btn active" data-speed="1" onclick="setAudioSpeed(1,this)">1x</button>';
+      h += '</div>';
+    } else {
+      h += '<button class="speak-btn" id="dialogueSpeak" data-audio-b64="' + btoa(unescape(encodeURIComponent(JSON.stringify(dAudioTexts)))) + '" onclick="speakSection(this)">🔊</button>';
+    }
+    h += '<div style="font-size:12px;color:var(--text-dim);margin-top:6px;">Послушай и прочитай диалог — вопросы ниже по нему</div>';
+    // Copy button (copies the whole dialogue text to clipboard)
+    h += '<div style="margin-top:10px;display:flex;justify-content:center;">';
+    h += '<button class="speed-btn" style="padding:10px 18px;font-size:14px;" id="copyDialogueBtn" onclick="copyDialogue(this)">📋 Скопировать текст диалога</button>';
+    h += '</div>';
+    // Subtitles / transcript (expandable)
+    if (subData.length > 0) {
+      h += '<div class="subtitles">';
+      h += '<span class="sub-toggle" onclick="toggleSubs(this)">📝 Текст диалога (нажми, чтобы показать/скрыть)</span>';
+      h += '<div class="sub-body" style="display:none;">';
+      subData.forEach(function(sl) {
+        h += '<div class="sub-line">';
+        h += '<div class="sub-speaker">' + esc(sl.speaker) + '</div>';
+        h += '<div class="sub-hanzi">' + esc(sl.text) + '</div>';
+        h += '</div>';
+      });
+      h += '</div>';
+      h += '</div>';
+    }
+    h += '</div>';
+    h += '</div>';
+    c.insertAdjacentHTML('beforeend', h);
+  }
+  sectionData.forEach(sec => {
+    let h = '<div class="section-card" id="section_' + sec.id + '">';
+    h += '<div class="section-title"><span class="icon">' + (sec.icon||'📝') + '</span>' + esc(sec.title) + '</div>';
+    if (sec.theory) h += '<div class="theory">' + fmtTheory(sec.theory) + '</div>';
+    if (sec.instruction) h += '<div style="font-size:14px;color:var(--text-dim);margin-bottom:14px;">' + esc(sec.instruction) + '</div>';
+    // Listening section: compact replay button instead of the big audio block
+    var secAudioTexts = [...new Set((sec.questions||[]).filter(q=>q.type==='listen'&&q.audio_text).map(q=>q.audio_text))];
+    if (secAudioTexts.length > 0) {
+      h += '<div class="section-audio">';
+      h += '<button class="speed-btn" style="padding:10px 18px;font-size:14px;" onclick="replayDialogue()">▶ Прослушать диалог ещё раз</button>';
+      h += '</div>';
+    }
+    (sec.questions||[]).forEach(q => {
+      gq++; h += '<div class="question-block"><div class="question-number">Вопрос ' + gq + '</div>';
+      if (q.sentence) h += '<div class="sentence">' + fmtSent(q.sentence, sec.id, q.id, q.type) + '</div>';
+      h += renderOpts(sec.id, q);
+      if (q.explanation) h += '<div class="explanation" id="exp_'+sec.id+'_'+q.id+'">' + esc(q.explanation) + '</div>';
+      h += '</div>';
+    });
+    h += '</div>'; c.insertAdjacentHTML('beforeend', h);
+  });
+}
+
+function copyDialogue(btn) {
+  var subData = quizData.subtitles || [];
+  var text = subData.map(function(sl) { return sl.speaker + ': ' + sl.text; }).join('\n');
+  if (!text) {
+    var t = [];
+    sectionData.forEach(s => (s.questions||[]).forEach(q => { if (q.type==='listen' && q.audio_text) t.push(q.audio_text); }));
+    text = t.join('\n');
+  }
+  function done(ok) {
+    var old = '📋 Скопировать текст диалога';
+    btn.textContent = ok ? '✓ Скопировано' : '✗ Не удалось скопировать';
+    setTimeout(function() { btn.textContent = old; }, 2200);
+  }
+  function fallbackCopy(txt) {
+    var ta = document.createElement('textarea'); ta.value = txt;
+    ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.focus(); ta.select();
+    var ok = false; try { ok = document.execCommand('copy'); } catch(e) {}
+    document.body.removeChild(ta); return ok;
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(function() { done(true); }, function() {
+      done(fallbackCopy(text));
+    });
+  } else {
+    done(fallbackCopy(text));
+  }
+}
+
+function replayDialogue() {
+  var card = document.getElementById('dialogueCard');
+  if (card) card.scrollIntoView({behavior:'smooth', block:'center'});
+  var a = document.getElementById('dialogAudio');
+  if (a) { a.currentTime = 0; a.play(); return; }
+  var btn = document.getElementById('dialogueSpeak');
+  if (btn) speakSection(btn);
+}
+
+function speakSection(btn) {
+  const texts = JSON.parse(decodeURIComponent(escape(atob(btn.dataset.audioB64))));
+  if (window.speechSynthesis) window.speechSynthesis.cancel();
+  document.querySelectorAll('.speak-btn').forEach(b => b.classList.remove('speaking'));
+  if (!btn || texts.length === 0) return; btn.classList.add('speaking');
+  const v = window.speechSynthesis.getVoices();
+  const voice = v.find(x=>x.lang.startsWith('en')&&/female/i.test(x.name)) || v.find(x=>x.lang.startsWith('en-')) || v.find(x=>x.lang.startsWith('en'));
+  let idx = 0;
+  function next() {
+    if (idx >= texts.length) { btn.classList.remove('speaking'); return; }
+    const u = new SpeechSynthesisUtterance(texts[idx]); u.lang='en-US'; u.rate=0.85;
+    if (voice) u.voice = voice;
+    u.onend = () => { idx++; setTimeout(next, 400); };
+    u.onerror = () => { btn.classList.remove('speaking'); };
+    window.speechSynthesis.speak(u);
+  }
+  next();
+}
+function speak(btn) {
+  const text = btn.dataset.audioText;
+  if (window.speechSynthesis) window.speechSynthesis.cancel();
+  document.querySelectorAll('.speak-btn').forEach(b => b.classList.remove('speaking'));
+  if (!btn) return; btn.classList.add('speaking');
+  const u = new SpeechSynthesisUtterance(text); u.lang='en-US'; u.rate=0.85;
+  const v = window.speechSynthesis.getVoices();
+  const ev = v.find(x=>x.lang.startsWith('en')&&/female/i.test(x.name)) || v.find(x=>x.lang.startsWith('en-')) || v.find(x=>x.lang.startsWith('en'));
+  if (ev) u.voice = ev;
+  u.onend = () => btn.classList.remove('speaking');
+  u.onerror = () => btn.classList.remove('speaking');
+  window.speechSynthesis.speak(u);
+}
+
+if (window.speechSynthesis) { window.speechSynthesis.getVoices(); if (window.speechSynthesis.onvoiceschanged!==undefined) { window.speechSynthesis.onvoiceschanged = function(){}; } }
+
+function fmtTheory(t) { return esc(t).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\n/g,'<br>'); }
+function fmtSent(s,sid,qid,type) { if(!s) return ''; if(type==='choice'||type==='listen') { let bi=0; return esc(s).replace(/___+/g, function() { return '<span class="blank" id="blank_'+sid+'_'+qid+'_'+(bi++)+'">___</span>'; }); } return esc(s); }
+
+function renderOpts(sid, q) {
+  const L='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  if (q.type==='tf') return '<div class="options horizontal"><button class="option-btn tf-btn" data-sec="'+sid+'" data-q="'+q.id+'" data-val="T" onclick="sel(this)">✓ True</button><button class="option-btn tf-btn" data-sec="'+sid+'" data-q="'+q.id+'" data-val="F" onclick="sel(this)">✗ False</button></div>';
+  if (q.type==='choice'||q.type==='listen') {
+    let h='<div class="options">';
+    var _opts = (q.options||[]).slice();
+    for (var _i=_opts.length-1; _i>0; _i--) { var _j=Math.floor(Math.random()*(_i+1)); var _t=_opts[_i]; _opts[_i]=_opts[_j]; _opts[_j]=_t; }
+    _opts.forEach((o,i) => { h+='<button class="option-btn" data-sec="'+sid+'" data-q="'+q.id+'" data-val="'+esc(o)+'" onclick="sel(this)"><span class="letter">'+L[i]+'</span>'+esc(o)+'</button>'; });
+    return h+'</div>';
+  }
+  return '';
+}
+
+function sel(btn) {
+  const sid=btn.dataset.sec, qid=btn.dataset.q, val=btn.dataset.val;
+  if(answers[sid][qid]!==null) return;
+  answers[sid][qid]=val; answered++;
+  const sec=sectionData.find(s=>s.id===sid), q=sec.questions.find(x=>x.id==qid);
+  const corr=String(q.correct), ok=val===corr;
+  btn.parentElement.querySelectorAll('.option-btn').forEach(s => {
+    s.disabled=true; if(s.dataset.val===corr) s.classList.add('correct'); if(s===btn&&!ok) s.classList.add('wrong');
+  });
+  const blanks=document.querySelectorAll('[id^="blank_'+sid+'_'+qid+'"]');
+  if(blanks.length) {
+    const parts=corr.split(/\s*\.\.\.\s*/).filter(w=>w.trim());
+    if(parts.length>1 && blanks.length>1) {
+      blanks.forEach((b,bi)=> { if(parts[bi]) { b.textContent=parts[bi]; b.classList.add(ok?'filled':'wrong-fill'); } });
+    } else {
+      blanks[0].textContent=corr.replace(/\s*\.\.\.\s*/g,' ');
+      blanks[0].classList.add(ok?'filled':'wrong-fill');
+      for(let bi=1;bi<blanks.length;bi++) { blanks[bi].textContent=''; blanks[bi].classList.add(ok?'filled':'wrong-fill'); }
+    }
+  }
+  const ex=document.getElementById('exp_'+sid+'_'+qid); if(ex) ex.classList.add('visible');
+  updateProgress();
+  if(answered>=totalQuestions) setTimeout(showRes, 800);
+}
+
+function updateProgress() { document.getElementById('progressFill').style.width = (totalQuestions>0?(answered/totalQuestions*100):0)+'%'; }
+
+function showRes() {
+  document.getElementById('quizContent').classList.add('hidden');
+  document.getElementById('results').classList.remove('hidden');
+  let ok=0, d='';
+  sectionData.forEach(sec => {
+    sec.questions.forEach(q => {
+      const ua=answers[sec.id][q.id], cs=String(q.correct), isOK=ua===cs; if(isOK) ok++;
+      d+='<div class="result-item"><div class="ri-q">'+esc(sec.title)+' — '+q.id+'</div>';
+      if(q.sentence) d+='<div>'+esc(q.sentence.replace(/___+/g,cs))+'</div>';
+      else if(q.options) d+='<div>'+esc(q.options.join(' / '))+'</div>';
+      if(!isOK&&ua!==null) d+='<div><span class="ri-wrong">'+esc(ua)+'</span> <span class="ri-correct">'+esc(cs)+'</span></div>';
+      if(isOK) d+='<div><span class="ri-correct">✓ '+esc(cs)+'</span></div>';
+      if(q.explanation) d+='<div style="color:var(--text-dim);font-size:12px;margin-top:4px;">'+esc(q.explanation)+'</div>';
+      d+='</div>';
+    });
+  });
+  const p=Math.round(ok/totalQuestions*100), el=document.getElementById('scoreDisplay');
+  el.innerHTML=ok+'/'+totalQuestions+' <span class="pct">('+p+'%)</span>';
+  el.className='score '+(p>=90?'excellent':p>=60?'good':'needs-work');
+  let m=''; if(p>=90) m='🎉 Отлично!'; else if(p>=70) m='👍 Хороший результат!'; else if(p>=50) m='📚 Стоит повторить.'; else m='💪 Попробуй ещё раз!';
+  document.getElementById('scoreMessage').textContent=m;
+  document.getElementById('resultsDetail').innerHTML='<h3>Подробно</h3>'+d;
+}
+
+function restartQuiz() {
+  answered=0; if(window.speechSynthesis) window.speechSynthesis.cancel();
+  Object.keys(answers).forEach(k=>Object.keys(answers[k]).forEach(qk=>answers[k][qk]=null));
+  document.getElementById('quizContent').classList.remove('hidden');
+  document.getElementById('results').classList.add('hidden');
+  renderAll(); updateProgress(); window.scrollTo(0,0);
+  // Re-attach audio ended handler after re-render
+  var audioEl = document.getElementById('dialogAudio');
+  if (audioEl) {
+    audioEl.addEventListener('ended', function() {
+      this.currentTime = 0;
+      this.pause();
+    });
+  }
+}
+
+function setAudioSpeed(speed, btn) {
+  const audio = document.getElementById('dialogAudio');
+  if (audio) audio.playbackRate = speed;
+  document.querySelectorAll('.speed-btn').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+}
+
+function esc(s) { if(!s) return ''; const d=document.createElement('div'); d.textContent=s; return d.innerHTML; }
+function toggleSubs(el) { var body = el.parentElement.querySelector('.sub-body'); if (body) body.style.display = body.style.display === 'none' ? 'block' : 'none'; }
+init();
+</script>
+</body>
+</html>
