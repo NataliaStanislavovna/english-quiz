@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Hobbies &amp; Free Time: Books, Genres &amp; the Book Club + Reflexive and Reciprocal Pronouns</title>
+<style>
+:root {
+  --bg: #1a1a2e; --card: #16213e; --accent: #e94560; --accent-light: #ff6b81;
+  --correct: #2ed573; --wrong: #ff4757; --text: #eaeaea; --text-dim: #8892a4;
+  --border: #2a3a5e; --btn-radius: 12px;
+  --theory-bg: rgba(255,255,255,0.03); --theory-border: #3a4a6e;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; padding: 16px; -webkit-tap-highlight-color: transparent; }
+.container { max-width: 600px; margin: 0 auto; }
+.header { text-align: center; padding: 20px 0 16px; border-bottom: 1px solid var(--border); margin-bottom: 16px; }
+.header h1 { font-size: 22px; font-weight: 700; color: var(--accent-light); }
+.header .subtitle { font-size: 14px; color: var(--text-dim); margin-top: 4px; }
+.phrase-box { background: linear-gradient(135deg, rgba(233,69,96,0.12), rgba(255,107,129,0.08)); border: 1px solid rgba(233,69,96,0.3); border-radius: 12px; padding: 14px 16px; margin-bottom: 16px; text-align: center; }
+.phrase-box .label { font-size: 11px; color: var(--accent-light); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; }
+.phrase-box .phrase { font-size: 16px; font-weight: 600; font-style: italic; color: var(--text); }
+.phrase-box .translation { font-size: 13px; color: var(--text-dim); margin-top: 4px; }
+.progress-bar { width: 100%; height: 6px; background: var(--border); border-radius: 3px; margin-bottom: 16px; overflow: hidden; }
+.progress-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent-light)); border-radius: 3px; transition: width 0.4s ease; width: 0%; }
+.section-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 20px; margin-bottom: 16px; animation: fadeIn 0.3s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+.section-title { font-size: 16px; font-weight: 700; color: var(--text); margin-bottom: 12px; padding-bottom: 8px; border-bottom: 2px solid var(--accent); display: flex; align-items: center; gap: 8px; }
+.section-audio { text-align: center; margin-bottom: 14px; padding: 12px; background: rgba(233,69,96,0.08); border-radius: 10px; border: 1px solid rgba(233,69,96,0.2); }
+.section-title .icon { font-size: 20px; }
+.theory { background: var(--theory-bg); border-left: 3px solid var(--theory-border); border-radius: 0 8px 8px 0; padding: 12px 14px; margin-bottom: 16px; font-size: 14px; line-height: 1.7; color: var(--text-dim); }
+.theory strong { color: var(--text); font-weight: 600; }
+.question-block { margin-top: 14px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.06); }
+.question-number { font-size: 12px; font-weight: 600; color: var(--accent-light); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; }
+.sentence { font-size: 15px; line-height: 1.7; margin-bottom: 14px; padding: 12px; background: rgba(255,255,255,0.04); border-radius: 8px; }
+.speak-btn { background: rgba(233,69,96,0.15); border: 2px solid var(--accent); border-radius: 50%; width: 52px; height: 52px; font-size: 24px; color: var(--accent-light); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 12px; transition: all 0.2s ease; line-height: 1; }
+.speak-btn:active { transform: scale(0.92); }
+.speak-btn.speaking { animation: pulse 0.8s ease-in-out infinite; background: rgba(233,69,96,0.3); }
+@keyframes pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(233,69,96,0.4); } 50% { box-shadow: 0 0 0 10px rgba(233,69,96,0); } }
+.options { display: flex; flex-direction: column; gap: 8px; }
+.options.horizontal { flex-direction: row; justify-content: center; gap: 12px; }
+.option-btn { background: rgba(255,255,255,0.06); border: 2px solid var(--border); border-radius: var(--btn-radius); padding: 14px 20px; font-size: 15px; color: var(--text); cursor: pointer; transition: all 0.2s ease; text-align: center; min-height: 48px; display: flex; align-items: center; justify-content: center; user-select: none; -webkit-user-select: none; }
+.option-btn:active { transform: scale(0.97); }
+.option-btn.correct { background: rgba(46,213,115,0.15); border-color: var(--correct); color: var(--correct); font-weight: 600; }
+.option-btn.wrong { background: rgba(255,71,87,0.15); border-color: var(--wrong); color: var(--wrong); font-weight: 600; }
+.option-btn:disabled { cursor: default; opacity: 0.7; }
+.option-btn:disabled:active { transform: none; }
+.option-btn .letter { font-weight: 700; margin-right: 8px; color: var(--text-dim); }
+.option-btn.correct .letter { color: var(--correct); }
+.option-btn.wrong .letter { color: var(--wrong); }
+.tf-btn { flex: 1; max-width: 140px; padding: 18px 24px; font-size: 18px; font-weight: 700; letter-spacing: 1px; }
+.explanation { margin-top: 10px; padding: 10px 12px; background: rgba(46,213,115,0.08); border-left: 3px solid var(--correct); border-radius: 0 8px 8px 0; font-size: 13px; line-height: 1.6; color: var(--text-dim); display: none; }
+.explanation.visible { display: block; }
+.results { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 24px; text-align: center; animation: fadeIn 0.5s ease; }
+.results .score { font-size: 48px; font-weight: 800; margin: 16px 0; }
+.results .score .pct { font-size: 24px; color: var(--text-dim); }
+.results .score.excellent { color: var(--correct); }
+.results .score.good { color: var(--accent-light); }
+.results .score.needs-work { color: var(--wrong); }
+.results .message { font-size: 16px; color: var(--text-dim); margin-bottom: 20px; line-height: 1.5; }
+.results-detail { text-align: left; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border); }
+.results-detail h3 { font-size: 14px; color: var(--text-dim); margin-bottom: 12px; text-transform: uppercase; letter-spacing: 1px; }
+.result-item { padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.05); font-size: 14px; line-height: 1.5; }
+.result-item .ri-q { color: var(--text-dim); margin-bottom: 4px; }
+.result-item .ri-correct { color: var(--correct); font-weight: 600; }
+.result-item .ri-wrong { color: var(--wrong); font-weight: 600; text-decoration: line-through; margin-right: 8px; }
+.restart-btn { background: linear-gradient(135deg, var(--accent), var(--accent-light)); border: none; border-radius: var(--btn-radius); padding: 16px 40px; font-size: 16px; font-weight: 700; color: white; cursor: pointer; margin-top: 20px; transition: all 0.2s ease; }
+.restart-btn:active { transform: scale(0.97); }
+.hidden { display: none; }
+.speed-btn { background: rgba(255,255,255,0.08); border: 1px solid var(--border); border-radius: 20px; padding: 6px 14px; font-size: 13px; color: var(--text-dim); cursor: pointer; transition: all 0.2s ease; }
+.subtitles { background: rgba(255,255,255,0.04); border: 1px solid var(--border); border-radius: 10px; padding: 14px; margin-top: 10px; text-align: left; }
+.subtitles .sub-toggle { font-size: 12px; color: var(--accent-light); cursor: pointer; margin-bottom: 8px; display: block; }
+.subtitles .sub-line { margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid rgba(255,255,255,0.05); }
+.subtitles .sub-line:last-child { border-bottom: none; margin-bottom: 0; }
+.subtitles .sub-speaker { font-size: 11px; color: var(--accent-light); text-transform: uppercase; margin-bottom: 2px; }
+.subtitles .sub-hanzi { font-size: 16px; color: var(--text); line-height: 1.6; }
+.speed-btn:active { transform: scale(0.95); }
+.speed-btn.active { background: rgba(233,69,96,0.2); border-color: var(--accent); color: var(--accent-light); font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header"><h1>Hobbies &amp; Free Time: Books, Genres &amp; the Book Club + Reflexive and Reciprocal Pronouns</h1><div class="subtitle">2026-12-07</div></div>
+  <div class="phrase-box"><div class="label">💡 Фраза дня</div><div class="phrase">Read between the lines</div><div class="translation">Read between the lines - «читать между строк». Смысл не сказан прямо, а спрятан между слов: писатель никогда не пишет «она его простила», но по одной короткой фразе в письме это ясно. В диалоге Амелия говорит про финальную главу романа о маяке: правда там ни разу не произносится вслух - «you have to read between the lines». Идиома работает везде, где есть недосказанность: в письмах, в чужих разговорах, в договорах мелким шрифтом. «She said she was fine, but reading between the lines, she was exhausted» - «Она сказала, что всё в порядке, но, если читать между строк, она была измотана». Антоним - to take something at face value - «принимать слова по их прямому значению». Родня по смыслу: to see the hidden meaning, to catch the subtext.</div></div>
+  <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+  <div id="quizContent"></div>
+  <div class="results hidden" id="results">
+    <div style="font-size:14px;color:var(--text-dim);text-transform:uppercase;letter-spacing:1px;">Результат</div>
+    <div class="score" id="scoreDisplay"></div>
+    <div class="message" id="scoreMessage"></div>
+    <div class="results-detail" id="resultsDetail"></div>
+    <button class="restart-btn" onclick="restartQuiz()">Пройти ещё раз</button>
+  </div>
+</div>
+<script>
+const quizData = {"title": "Hobbies & Free Time: Books, Genres & the Book Club + Reflexive and Reciprocal Pronouns", "subtitle": "2026-12-07", "date": "2026-12-07", "phrase_of_the_day": "Read between the lines", "phrase_translation": "Read between the lines - «читать между строк». Смысл не сказан прямо, а спрятан между слов: писатель никогда не пишет «она его простила», но по одной короткой фразе в письме это ясно. В диалоге Амелия говорит про финальную главу романа о маяке: правда там ни разу не произносится вслух - «you have to read between the lines». Идиома работает везде, где есть недосказанность: в письмах, в чужих разговорах, в договорах мелким шрифтом. «She said she was fine, but reading between the lines, she was exhausted» - «Она сказала, что всё в порядке, но, если читать между строк, она была измотана». Антоним - to take something at face value - «принимать слова по их прямому значению». Родня по смыслу: to see the hidden meaning, to catch the subtext.", "audio_url": "https://nataliastanislavovna.github.io/english-quiz/lessons/audio_1207.mp3", "sections": [{"id": "s1", "title": "Vocabulary — Books & Reading", "icon": "📚", "theory": "", "instruction": "", "questions": [{"id": "v1", "type": "choice", "sentence": "Thomas bought the novel because of the blurb. What is a blurb?", "options": ["A short description of the book printed on the back cover", "A list of all the books the author has published so far", "A warning inside the book about copying and copyright rules", "A page at the end where the author thanks her editors"], "correct": "A short description of the book printed on the back cover", "explanation": "A blurb is the short text on the back cover of a book. It tells you what the book is about, usually in exciting words, because its only job is to make you buy the book. Thomas says the blurb promised a twist nobody could see coming. Why the other options are wrong: the option \"A list of all the books the author has published so far\" is a list of the author's other works, not a description of this book; \"A warning inside the book about copying and copyright rules\" is legal small print - nobody buys a book because of it; \"A page at the end where the author thanks her editors\" is the acknowledgements page, which you read after the book, not before it."}, {"id": "v2", "type": "choice", "sentence": "The club has a rule about spoilers. What is a spoiler?", "options": ["A detail that reveals the ending or the big plot twists", "A person who reads the last page first and tells everyone", "A reader who gives the book a very low mark online", "A review that praises the book far too much to be trusted"], "correct": "A detail that reveals the ending or the big plot twists", "explanation": "A spoiler is a detail that gives away the ending or a big twist. Once you hear it, the surprise is gone - that is why the club has a no-spoiler rule, and why Henry is still in trouble. Why the other options are wrong: the option \"A person who reads the last page first and tells everyone\" describes a person, but a spoiler is the detail itself, not the person who tells it; \"A reader who gives the book a very low mark online\" is a negative review, and no plot is revealed there; \"A review that praises the book far too much to be trusted\" is a too-positive review - unfair, maybe, but it does not ruin the ending."}, {"id": "v3", "type": "choice", "sentence": "Amelia reads the hardback at home and keeps the paperback for the bath. What is the difference?", "options": ["The hardback has a stiff cover and costs more; the paperback has a soft cover", "The hardback is a shorter version with small print; the paperback is the full text", "The hardback is printed in another country; the paperback is printed locally", "The hardback is signed by the author; the paperback is always left unsigned"], "correct": "The hardback has a stiff cover and costs more; the paperback has a soft cover", "explanation": "A hardback is the edition with a stiff, hard cover - it lasts longer and costs more. A paperback has a soft, bendable cover and is cheaper and lighter. Amelia takes the paperback into the bath because it is easier to replace if it falls in. Why the other options are wrong: the option \"The hardback is a shorter version with small print; the paperback is the full text\" - the text is the same in both editions; \"The hardback is printed in another country; the paperback is printed locally\" - both can be printed anywhere, the difference is only the cover; \"The hardback is signed by the author; the paperback is always left unsigned\" - a signature depends on the author's pen, not on the cover."}, {"id": "v4", "type": "choice", "sentence": "Next month the club might read a memoir. What is a memoir?", "options": ["A book of one person's memories of their own life and career", "A crime novel based on a real case, told by the detective", "A reference book full of facts, dates and useful numbers", "A collection of short poems about nature and the seasons"], "correct": "A book of one person's memories of their own life and career", "explanation": "A memoir is a true book of memories written by the person who lived them - their life, their work, or one part of it. The comedian's stories about his grandmother are exactly that. Why the other options are wrong: the option \"A crime novel based on a real case, told by the detective\" is fiction based on facts, not the writer's own remembered life; \"A reference book full of facts, dates and useful numbers\" is written for looking things up, not remembering; \"A collection of short poems about nature and the seasons\" is poetry - imagined art, not remembered life."}]}, {"id": "s2", "title": "Grammar — Reflexive Pronouns", "icon": "📖", "theory": "", "instruction": "", "questions": [{"id": "g1", "type": "choice", "sentence": "Complete the sentence: Zoe read the whole novel ___ in one weekend, without any help from the reviews.", "options": ["by herself", "on herself", "with herself", "by her own"], "correct": "by herself", "explanation": "By herself means alone and without help - Zoe read the whole novel on her own. The pattern is by + reflexive pronoun. Why the other options are wrong: the option \"on herself\" does not exist as a pattern in English; \"with herself\" would mean Zoe was in company with her own person, which says nothing useful; \"by her own\" is half-finished - English says on her own or by herself, but never by her own."}, {"id": "g2", "type": "choice", "sentence": "Which sentence is correct?", "options": ["After an hour Thomas relaxed and enjoyed himself.", "After an hour Thomas relaxed and enjoyed him.", "After an hour Thomas relaxed and enjoyed his.", "After an hour Thomas relaxed and enjoyed oneself."], "correct": "After an hour Thomas relaxed and enjoyed himself.", "explanation": "Enjoy needs a reflexive pronoun when the subject and the object are the same person. Thomas relaxed and had a good time - he enjoyed himself. Why the other options are wrong: the option \"After an hour Thomas relaxed and enjoyed him.\" - him points at some other man, and Thomas was not enjoying a stranger; \"After an hour Thomas relaxed and enjoyed his.\" - his is possessive and needs a noun after it, like his evening; \"After an hour Thomas relaxed and enjoyed oneself.\" - oneself does not match Thomas, the matching form is himself."}, {"id": "g3", "type": "choice", "sentence": "Complete the sentence: The keeper and his wife ___ for twenty years.", "options": ["wrote letters to each other", "wrote letters to themselves", "wrote letters to them", "wrote letters to theirselves"], "correct": "wrote letters to each other", "explanation": "Each other means that the action goes both ways - the keeper wrote to the wife, and the wife wrote to the keeper. Two people, two directions, one pronoun. Why the other options are wrong: the option \"wrote letters to themselves\" would mean each of them wrote letters to their own self - a strange and lonely marriage; \"wrote letters to them\" - them points at other people who are not part of the exchange; \"wrote letters to theirselves\" - theirselves is not a word in English, only themselves exists."}, {"id": "g4", "type": "choice", "sentence": "Thomas says: 'I was nervous on the way here, but now ___.' Complete the sentence.", "options": ["I feel much better, thank you", "I feel me much better, thank you", "I feel myself much better, thank you", "I feel mineself better, thank you"], "correct": "I feel much better, thank you", "explanation": "Feel describes a state, not an action, so it takes no reflexive pronoun - I feel much better is the complete sentence. Why the other options are wrong: the option \"I feel me much better, thank you\" - me is an object pronoun, and feel has no object here; \"I feel myself much better, thank you\" is the classic trap - it sounds like touching yourself to check that you exist; \"I feel mineself better, thank you\" - mineself is not an English word, the only possible form is myself, and even myself is wrong after feel."}]}, {"id": "s3", "title": "Practical English — At the Book Club", "icon": "💬", "theory": "", "instruction": "", "questions": [{"id": "p1", "type": "choice", "sentence": "You love reading and want to join a book club. What do you say to the organiser?", "options": ["I love reading, and I am looking for people to discuss books with. Could I sit in on a meeting?", "I have read more books than everyone else in this city, so you are lucky to have me.", "Your book club sounds a little boring, but I have nothing better to do on Thursday evenings.", "Send me the full list of everything your club has read, and I will decide if it is good."], "correct": "I love reading, and I am looking for people to discuss books with. Could I sit in on a meeting?", "explanation": "A polite request names two things - your love of books and a soft question about the next meeting. Could I sit in on a meeting? means could I attend one meeting and see how the club works. Why the other options are wrong: the option \"I have read more books than everyone else in this city, so you are lucky to have me.\" boasts instead of asking; \"Your book club sounds a little boring, but I have nothing better to do on Thursday evenings.\" insults the club before joining it; \"Send me the full list of everything your club has read, and I will decide if it is good.\" - you may love reading, but nobody sends homework to a club they hope to join."}, {"id": "p2", "type": "choice", "sentence": "A friend starts talking about a novel you have not finished yet. What do you say?", "options": ["Please don't spoil the ending for me - I am only halfway through, and I want to be surprised.", "Go ahead and tell me how the novel ends, and please do not spare me any of the details.", "I stopped reading at page ten, so there is honestly nothing left for you to ruin.", "If anyone mentions the plot tonight, I will report the whole club to the librarian."], "correct": "Please don't spoil the ending for me - I am only halfway through, and I want to be surprised.", "explanation": "Say what you want to protect - the ending - and where you are - halfway through. Please don't spoil the ending for me is friendly, and I want to be surprised explains why. Why the other options are wrong: the option \"Go ahead and tell me how the novel ends, and please do not spare me any of the details.\" asks for the opposite of what a careful reader wants; \"I stopped reading at page ten, so there is honestly nothing left for you to ruin.\" closes the conversation and protects nothing; \"If anyone mentions the plot tonight, I will report the whole club to the librarian.\" - a threat, even a funny one, is not the polite way to guard a plot."}]}, {"id": "s4", "title": "Challenge", "icon": "✏️", "theory": "", "instruction": "", "questions": [{"id": "c1", "type": "choice", "sentence": "Which sentence uses the pronouns correctly?", "options": ["We introduced ourselves, and the author herself answered our questions.", "We introduced us, and the author herself answered our questions.", "We introduced ourself, and the author herself answered our questions.", "We introduced ourselves, and the author herselves answered our questions."], "correct": "We introduced ourselves, and the author herself answered our questions.", "explanation": "Two rules in one sentence. We introduced ourselves - the subject and the object are the same people, so the pronoun is ourselves. The author herself answered - herself adds emphasis, and it matches the author, a woman. Why the other options are wrong: the option \"We introduced us, and the author herself answered our questions.\" - us is a plain object pronoun, not a reflexive one; \"We introduced ourself, and the author herself answered our questions.\" - ourself does not exist, the form for we is ourselves; \"We introduced ourselves, and the author herselves answered our questions.\" - herselves is not a word, herself is never plural."}, {"id": "c2", "type": "choice", "sentence": "What does it mean to read between the lines?", "options": ["To find a hidden meaning that the words do not state directly", "To read the last lines of a page first and the top lines afterwards", "To check every sentence twice before you decide to believe it", "To skip the boring paragraphs and read only the exciting chapters"], "correct": "To find a hidden meaning that the words do not state directly", "explanation": "To read between the lines means to find the meaning that is not written directly - the message hiding under the words. The keeper and his wife never say the truth out loud, but their letters show it, and the reader has to read between the lines. Why the other options are wrong: the option \"To read the last lines of a page first and the top lines afterwards\" takes the phrase as a strange reading order; \"To check every sentence twice before you decide to believe it\" - that is careful reading, not hidden meaning; \"To skip the boring paragraphs and read only the exciting chapters\" - that is fast, lazy reading, and the lines keep their secrets."}]}, {"id": "s5", "title": "Listening Comprehension", "icon": "🎧", "theory": "", "instruction": "Listen to the audio, then answer the questions below.", "questions": [{"id": "l1", "type": "listen", "sentence": "Listen to the dialogue. Why do the club members still tease Henry?", "options": ["He once revealed the ending of a thriller and broke the club's no-spoiler rule", "He once fell asleep during a meeting and snored through the whole discussion", "He once brought a book he had written himself and tried to sell it to members", "He once borrowed every hardback in the club and returned them all damaged"], "correct": "He once revealed the ending of a thriller and broke the club's no-spoiler rule", "explanation": "Amelia warns Thomas about the club's one rule - no spoilers. Henry revealed the ending of a thriller once, in twenty nineteen, and the club has never let him forget it. That is why they tease him, and why he sits by the door. Why the other options are wrong: the option \"He once fell asleep during a meeting and snored through the whole discussion\" - nobody snores in this dialogue; \"He once brought a book he had written himself and tried to sell it to members\" - Henry is a spoiler offender, not a salesman; \"He once borrowed every hardback in the club and returned them all damaged\" - the dialogue never mentions borrowed or damaged books.", "audio_text": "Amelia(F): Welcome, welcome! You must be Thomas. Zoe has told us all about you. Well, she has told us that you exist.\nThomas(M): That sounds exactly like Zoe. I was nervous on the way here, but I feel much better now.\nAmelia(F): Good. Sit anywhere and help yourself to the biscuits. The coffee lives on the table by the window.\nThomas(M): Thank you. I read this month's book in three days. By myself, on the bus, at midnight. There was nobody to talk to about it.\nAmelia(F): Then you have come to the right living room. What convinced you to buy it - the blurb on the back?\nThomas(M): The blurb promised a twist nobody could see coming. I saw it coming around page thirty.\nAmelia(F): Never trust a blurb. They are written by the publisher's most enthusiastic cousin. But the novel itself, now. What did it do to you?\nThomas(M): I got completely lost in the lighthouse chapters. The keeper and his wife write letters to each other for twenty years, and not once do they say the truth out loud.\nAmelia(F): Which is the whole point, of course. One rule before we begin, Thomas. No spoilers. Henry revealed the ending of a thriller once, in twenty nineteen, and we have never let him forget it.\nThomas(M): Understood. I take it Henry sits far away from me.\nAmelia(F): He sits by the door. It is safer for everyone. Have you tried the audiobook as well?\nThomas(M): Half of it, on the bus. The narrator gives the villain a voice like a disappointed teacher. I nearly missed my stop twice.\nAmelia(F): I read the hardback at home and keep the paperback for the bath. A book has to know its place in life.\nThomas(M): Very organised. I only have the paperback, and after your bath stories mine already looks like the lighthouse - damp and mysterious.\nAmelia(F): Careful, or the members will elect you secretary on the spot. Last spring Nora Fell herself joined our video call and answered our questions for a whole hour.\nThomas(M): The author herself? I would have prepared much better questions.\nAmelia(F): We all believe that about ourselves. Now, the vote for next month. A historical novel, or the memoir by that comedian?\nThomas(M): The memoir. His stories about his grandmother are funnier than most crime novels.\nAmelia(F): Then it is settled. And one last tip. The truth in the final chapter is never said directly - you have to read between the lines.\nThomas(M): I did read it twice. All the clues were there, hiding in perfectly ordinary sentences."}, {"id": "l2", "type": "listen", "sentence": "Listen to the dialogue. What does Amelia say about the last chapter of the novel?", "options": ["The truth is never said directly - you have to read between the lines", "It was cut by the publisher because the print version was too long", "It will be added later as a free extra for the audiobook listeners", "It belongs to a different novel and was printed there by mistake"], "correct": "The truth is never said directly - you have to read between the lines", "explanation": "Amelia says the truth in the final chapter is never said directly, and you have to read between the lines. Thomas agrees - he read it twice, and the clues were hiding in perfectly ordinary sentences. Why the other options are wrong: the option \"It was cut by the publisher because the print version was too long\" - nothing was cut, the clues are there on purpose; \"It will be added later as a free extra for the audiobook listeners\" - the chapter is not going anywhere, it is already in the book; \"It belongs to a different novel and was printed there by mistake\" - no printing mistake is mentioned; the hidden meaning is the author's plan.", "audio_text": "Amelia(F): Welcome, welcome! You must be Thomas. Zoe has told us all about you. Well, she has told us that you exist.\nThomas(M): That sounds exactly like Zoe. I was nervous on the way here, but I feel much better now.\nAmelia(F): Good. Sit anywhere and help yourself to the biscuits. The coffee lives on the table by the window.\nThomas(M): Thank you. I read this month's book in three days. By myself, on the bus, at midnight. There was nobody to talk to about it.\nAmelia(F): Then you have come to the right living room. What convinced you to buy it - the blurb on the back?\nThomas(M): The blurb promised a twist nobody could see coming. I saw it coming around page thirty.\nAmelia(F): Never trust a blurb. They are written by the publisher's most enthusiastic cousin. But the novel itself, now. What did it do to you?\nThomas(M): I got completely lost in the lighthouse chapters. The keeper and his wife write letters to each other for twenty years, and not once do they say the truth out loud.\nAmelia(F): Which is the whole point, of course. One rule before we begin, Thomas. No spoilers. Henry revealed the ending of a thriller once, in twenty nineteen, and we have never let him forget it.\nThomas(M): Understood. I take it Henry sits far away from me.\nAmelia(F): He sits by the door. It is safer for everyone. Have you tried the audiobook as well?\nThomas(M): Half of it, on the bus. The narrator gives the villain a voice like a disappointed teacher. I nearly missed my stop twice.\nAmelia(F): I read the hardback at home and keep the paperback for the bath. A book has to know its place in life.\nThomas(M): Very organised. I only have the paperback, and after your bath stories mine already looks like the lighthouse - damp and mysterious.\nAmelia(F): Careful, or the members will elect you secretary on the spot. Last spring Nora Fell herself joined our video call and answered our questions for a whole hour.\nThomas(M): The author herself? I would have prepared much better questions.\nAmelia(F): We all believe that about ourselves. Now, the vote for next month. A historical novel, or the memoir by that comedian?\nThomas(M): The memoir. His stories about his grandmother are funnier than most crime novels.\nAmelia(F): Then it is settled. And one last tip. The truth in the final chapter is never said directly - you have to read between the lines.\nThomas(M): I did read it twice. All the clues were there, hiding in perfectly ordinary sentences."}]}], "subtitles": [{"speaker": "Amelia", "text": "Welcome, welcome! You must be Thomas. Zoe has told us all about you. Well, she has told us that you exist."}, {"speaker": "Thomas", "text": "That sounds exactly like Zoe. I was nervous on the way here, but I feel much better now."}, {"speaker": "Amelia", "text": "Good. Sit anywhere and help yourself to the biscuits. The coffee lives on the table by the window."}, {"speaker": "Thomas", "text": "Thank you. I read this month's book in three days. By myself, on the bus, at midnight. There was nobody to talk to about it."}, {"speaker": "Amelia", "text": "Then you have come to the right living room. What convinced you to buy it - the blurb on the back?"}, {"speaker": "Thomas", "text": "The blurb promised a twist nobody could see coming. I saw it coming around page thirty."}, {"speaker": "Amelia", "text": "Never trust a blurb. They are written by the publisher's most enthusiastic cousin. But the novel itself, now. What did it do to you?"}, {"speaker": "Thomas", "text": "I got completely lost in the lighthouse chapters. The keeper and his wife write letters to each other for twenty years, and not once do they say the truth out loud."}, {"speaker": "Amelia", "text": "Which is the whole point, of course. One rule before we begin, Thomas. No spoilers. Henry revealed the ending of a thriller once, in twenty nineteen, and we have never let him forget it."}, {"speaker": "Thomas", "text": "Understood. I take it Henry sits far away from me."}, {"speaker": "Amelia", "text": "He sits by the door. It is safer for everyone. Have you tried the audiobook as well?"}, {"speaker": "Thomas", "text": "Half of it, on the bus. The narrator gives the villain a voice like a disappointed teacher. I nearly missed my stop twice."}, {"speaker": "Amelia", "text": "I read the hardback at home and keep the paperback for the bath. A book has to know its place in life."}, {"speaker": "Thomas", "text": "Very organised. I only have the paperback, and after your bath stories mine already looks like the lighthouse - damp and mysterious."}, {"speaker": "Amelia", "text": "Careful, or the members will elect you secretary on the spot. Last spring Nora Fell herself joined our video call and answered our questions for a whole hour."}, {"speaker": "Thomas", "text": "The author herself? I would have prepared much better questions."}, {"speaker": "Amelia", "text": "We all believe that about ourselves. Now, the vote for next month. A historical novel, or the memoir by that comedian?"}, {"speaker": "Thomas", "text": "The memoir. His stories about his grandmother are funnier than most crime novels."}, {"speaker": "Amelia", "text": "Then it is settled. And one last tip. The truth in the final chapter is never said directly - you have to read between the lines."}, {"speaker": "Thomas", "text": "I did read it twice. All the clues were there, hiding in perfectly ordinary sentences."}]};
+let answered = 0, totalQuestions = 0, answers = {}, sectionData = [];
+
+function init() {
+  sectionData = quizData.sections || quizData;
+  sectionData.forEach(s => {
+    if (!answers[s.id]) answers[s.id] = {};
+    (s.questions || []).forEach(q => { totalQuestions++; answers[s.id][q.id] = null; });
+  });
+  renderAll(); updateProgress();
+  // Fix: after audio ends, reset so it can be replayed
+  var audioEl = document.getElementById('dialogAudio');
+  if (audioEl) {
+    audioEl.addEventListener('ended', function() {
+      this.currentTime = 0;
+      this.pause();
+    });
+  }
+}
+
+function renderAll() {
+  const c = document.getElementById('quizContent'); c.innerHTML = ''; let gq = 0;
+  // Dialogue card at the TOP (before all questions)
+  var dAudioTexts = [];
+  sectionData.forEach(s => (s.questions||[]).forEach(q => { if (q.type==='listen' && q.audio_text) dAudioTexts.push(q.audio_text); }));
+  dAudioTexts = [...new Set(dAudioTexts)];
+  var dAudioUrl = quizData.audio_url || '';
+  var subData = quizData.subtitles || [];
+  if (dAudioTexts.length > 0 || subData.length > 0) {
+    let h = '<div class="section-card dialogue-card" id="dialogueCard">';
+    h += '<div class="section-title"><span class="icon">🎧</span> Dialogue — сначала послушай</div>';
+    h += '<div class="section-audio">';
+    if (dAudioUrl) {
+      h += '<audio id="dialogAudio" controls preload="auto" style="width:100%;border-radius:10px;margin-bottom:6px;">';
+      h += '<source src="' + dAudioUrl + '" type="audio/mpeg">';
+      h += '</audio>';
+      h += '<div style="margin-top:8px;display:flex;justify-content:center;gap:8px;align-items:center;">';
+      h += '<span style="font-size:12px;color:var(--text-dim);">Скорость:</span>';
+      h += '<button class="speed-btn" data-speed="0.5" onclick="setAudioSpeed(0.5,this)">🐢 0.5x</button>';
+      h += '<button class="speed-btn" data-speed="0.75" onclick="setAudioSpeed(0.75,this)">0.75x</button>';
+      h += '<button class="speed-btn active" data-speed="1" onclick="setAudioSpeed(1,this)">1x</button>';
+      h += '</div>';
+    } else {
+      h += '<button class="speak-btn" id="dialogueSpeak" data-audio-b64="' + btoa(unescape(encodeURIComponent(JSON.stringify(dAudioTexts)))) + '" onclick="speakSection(this)">🔊</button>';
+    }
+    h += '<div style="font-size:12px;color:var(--text-dim);margin-top:6px;">Послушай и прочитай диалог — вопросы ниже по нему</div>';
+    // Copy button (copies the whole dialogue text to clipboard)
+    h += '<div style="margin-top:10px;display:flex;justify-content:center;">';
+    h += '<button class="speed-btn" style="padding:10px 18px;font-size:14px;" id="copyDialogueBtn" onclick="copyDialogue(this)">📋 Скопировать текст диалога</button>';
+    h += '</div>';
+    // Subtitles / transcript (expandable)
+    if (subData.length > 0) {
+      h += '<div class="subtitles">';
+      h += '<span class="sub-toggle" onclick="toggleSubs(this)">📝 Текст диалога (нажми, чтобы показать/скрыть)</span>';
+      h += '<div class="sub-body" style="display:none;">';
+      subData.forEach(function(sl) {
+        h += '<div class="sub-line">';
+        h += '<div class="sub-speaker">' + esc(sl.speaker) + '</div>';
+        h += '<div class="sub-hanzi">' + esc(sl.text) + '</div>';
+        h += '</div>';
+      });
+      h += '</div>';
+      h += '</div>';
+    }
+    h += '</div>';
+    h += '</div>';
+    c.insertAdjacentHTML('beforeend', h);
+  }
+  sectionData.forEach(sec => {
+    let h = '<div class="section-card" id="section_' + sec.id + '">';
+    h += '<div class="section-title"><span class="icon">' + (sec.icon||'📝') + '</span>' + esc(sec.title) + '</div>';
+    if (sec.theory) h += '<div class="theory">' + fmtTheory(sec.theory) + '</div>';
+    if (sec.instruction) h += '<div style="font-size:14px;color:var(--text-dim);margin-bottom:14px;">' + esc(sec.instruction) + '</div>';
+    // Listening section: compact replay button instead of the big audio block
+    var secAudioTexts = [...new Set((sec.questions||[]).filter(q=>q.type==='listen'&&q.audio_text).map(q=>q.audio_text))];
+    if (secAudioTexts.length > 0) {
+      h += '<div class="section-audio">';
+      h += '<button class="speed-btn" style="padding:10px 18px;font-size:14px;" onclick="replayDialogue()">▶ Прослушать диалог ещё раз</button>';
+      h += '</div>';
+    }
+    (sec.questions||[]).forEach(q => {
+      gq++; h += '<div class="question-block"><div class="question-number">Вопрос ' + gq + '</div>';
+      if (q.sentence) h += '<div class="sentence">' + fmtSent(q.sentence, sec.id, q.id, q.type) + '</div>';
+      h += renderOpts(sec.id, q);
+      if (q.explanation) h += '<div class="explanation" id="exp_'+sec.id+'_'+q.id+'">' + esc(q.explanation) + '</div>';
+      h += '</div>';
+    });
+    h += '</div>'; c.insertAdjacentHTML('beforeend', h);
+  });
+}
+
+function copyDialogue(btn) {
+  var subData = quizData.subtitles || [];
+  var text = subData.map(function(sl) { return sl.speaker + ': ' + sl.text; }).join('\n');
+  if (!text) {
+    var t = [];
+    sectionData.forEach(s => (s.questions||[]).forEach(q => { if (q.type==='listen' && q.audio_text) t.push(q.audio_text); }));
+    text = t.join('\n');
+  }
+  function done(ok) {
+    var old = '📋 Скопировать текст диалога';
+    btn.textContent = ok ? '✓ Скопировано' : '✗ Не удалось скопировать';
+    setTimeout(function() { btn.textContent = old; }, 2200);
+  }
+  function fallbackCopy(txt) {
+    var ta = document.createElement('textarea'); ta.value = txt;
+    ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.focus(); ta.select();
+    var ok = false; try { ok = document.execCommand('copy'); } catch(e) {}
+    document.body.removeChild(ta); return ok;
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(function() { done(true); }, function() {
+      done(fallbackCopy(text));
+    });
+  } else {
+    done(fallbackCopy(text));
+  }
+}
+
+function replayDialogue() {
+  var card = document.getElementById('dialogueCard');
+  if (card) card.scrollIntoView({behavior:'smooth', block:'center'});
+  var a = document.getElementById('dialogAudio');
+  if (a) { a.currentTime = 0; a.play(); return; }
+  var btn = document.getElementById('dialogueSpeak');
+  if (btn) speakSection(btn);
+}
+
+function speakSection(btn) {
+  const texts = JSON.parse(decodeURIComponent(escape(atob(btn.dataset.audioB64))));
+  if (window.speechSynthesis) window.speechSynthesis.cancel();
+  document.querySelectorAll('.speak-btn').forEach(b => b.classList.remove('speaking'));
+  if (!btn || texts.length === 0) return; btn.classList.add('speaking');
+  const v = window.speechSynthesis.getVoices();
+  const voice = v.find(x=>x.lang.startsWith('en')&&/female/i.test(x.name)) || v.find(x=>x.lang.startsWith('en-')) || v.find(x=>x.lang.startsWith('en'));
+  let idx = 0;
+  function next() {
+    if (idx >= texts.length) { btn.classList.remove('speaking'); return; }
+    const u = new SpeechSynthesisUtterance(texts[idx]); u.lang='en-US'; u.rate=0.85;
+    if (voice) u.voice = voice;
+    u.onend = () => { idx++; setTimeout(next, 400); };
+    u.onerror = () => { btn.classList.remove('speaking'); };
+    window.speechSynthesis.speak(u);
+  }
+  next();
+}
+function speak(btn) {
+  const text = btn.dataset.audioText;
+  if (window.speechSynthesis) window.speechSynthesis.cancel();
+  document.querySelectorAll('.speak-btn').forEach(b => b.classList.remove('speaking'));
+  if (!btn) return; btn.classList.add('speaking');
+  const u = new SpeechSynthesisUtterance(text); u.lang='en-US'; u.rate=0.85;
+  const v = window.speechSynthesis.getVoices();
+  const ev = v.find(x=>x.lang.startsWith('en')&&/female/i.test(x.name)) || v.find(x=>x.lang.startsWith('en-')) || v.find(x=>x.lang.startsWith('en'));
+  if (ev) u.voice = ev;
+  u.onend = () => btn.classList.remove('speaking');
+  u.onerror = () => btn.classList.remove('speaking');
+  window.speechSynthesis.speak(u);
+}
+
+if (window.speechSynthesis) { window.speechSynthesis.getVoices(); if (window.speechSynthesis.onvoiceschanged!==undefined) { window.speechSynthesis.onvoiceschanged = function(){}; } }
+
+function fmtTheory(t) { return esc(t).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\n/g,'<br>'); }
+function fmtSent(s,sid,qid,type) { if(!s) return ''; if(type==='choice'||type==='listen') { let bi=0; return esc(s).replace(/___+/g, function() { return '<span class="blank" id="blank_'+sid+'_'+qid+'_'+(bi++)+'">___</span>'; }); } return esc(s); }
+
+function renderOpts(sid, q) {
+  const L='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  if (q.type==='tf') return '<div class="options horizontal"><button class="option-btn tf-btn" data-sec="'+sid+'" data-q="'+q.id+'" data-val="T" onclick="sel(this)">✓ True</button><button class="option-btn tf-btn" data-sec="'+sid+'" data-q="'+q.id+'" data-val="F" onclick="sel(this)">✗ False</button></div>';
+  if (q.type==='choice'||q.type==='listen') {
+    let h='<div class="options">';
+    var _opts = (q.options||[]).slice();
+    for (var _i=_opts.length-1; _i>0; _i--) { var _j=Math.floor(Math.random()*(_i+1)); var _t=_opts[_i]; _opts[_i]=_opts[_j]; _opts[_j]=_t; }
+    _opts.forEach((o,i) => { h+='<button class="option-btn" data-sec="'+sid+'" data-q="'+q.id+'" data-val="'+esc(o)+'" onclick="sel(this)"><span class="letter">'+L[i]+'</span>'+esc(o)+'</button>'; });
+    return h+'</div>';
+  }
+  return '';
+}
+
+function sel(btn) {
+  const sid=btn.dataset.sec, qid=btn.dataset.q, val=btn.dataset.val;
+  if(answers[sid][qid]!==null) return;
+  answers[sid][qid]=val; answered++;
+  const sec=sectionData.find(s=>s.id===sid), q=sec.questions.find(x=>x.id==qid);
+  const corr=String(q.correct), ok=val===corr;
+  btn.parentElement.querySelectorAll('.option-btn').forEach(s => {
+    s.disabled=true; if(s.dataset.val===corr) s.classList.add('correct'); if(s===btn&&!ok) s.classList.add('wrong');
+  });
+  const blanks=document.querySelectorAll('[id^="blank_'+sid+'_'+qid+'"]');
+  if(blanks.length) {
+    const parts=corr.split(/\s*\.\.\.\s*/).filter(w=>w.trim());
+    if(parts.length>1 && blanks.length>1) {
+      blanks.forEach((b,bi)=> { if(parts[bi]) { b.textContent=parts[bi]; b.classList.add(ok?'filled':'wrong-fill'); } });
+    } else {
+      blanks[0].textContent=corr.replace(/\s*\.\.\.\s*/g,' ');
+      blanks[0].classList.add(ok?'filled':'wrong-fill');
+      for(let bi=1;bi<blanks.length;bi++) { blanks[bi].textContent=''; blanks[bi].classList.add(ok?'filled':'wrong-fill'); }
+    }
+  }
+  const ex=document.getElementById('exp_'+sid+'_'+qid); if(ex) ex.classList.add('visible');
+  updateProgress();
+  if(answered>=totalQuestions) setTimeout(showRes, 800);
+}
+
+function updateProgress() { document.getElementById('progressFill').style.width = (totalQuestions>0?(answered/totalQuestions*100):0)+'%'; }
+
+function showRes() {
+  document.getElementById('quizContent').classList.add('hidden');
+  document.getElementById('results').classList.remove('hidden');
+  let ok=0, d='';
+  sectionData.forEach(sec => {
+    sec.questions.forEach(q => {
+      const ua=answers[sec.id][q.id], cs=String(q.correct), isOK=ua===cs; if(isOK) ok++;
+      d+='<div class="result-item"><div class="ri-q">'+esc(sec.title)+' — '+q.id+'</div>';
+      if(q.sentence) d+='<div>'+esc(q.sentence.replace(/___+/g,cs))+'</div>';
+      else if(q.options) d+='<div>'+esc(q.options.join(' / '))+'</div>';
+      if(!isOK&&ua!==null) d+='<div><span class="ri-wrong">'+esc(ua)+'</span> <span class="ri-correct">'+esc(cs)+'</span></div>';
+      if(isOK) d+='<div><span class="ri-correct">✓ '+esc(cs)+'</span></div>';
+      if(q.explanation) d+='<div style="color:var(--text-dim);font-size:12px;margin-top:4px;">'+esc(q.explanation)+'</div>';
+      d+='</div>';
+    });
+  });
+  const p=Math.round(ok/totalQuestions*100), el=document.getElementById('scoreDisplay');
+  el.innerHTML=ok+'/'+totalQuestions+' <span class="pct">('+p+'%)</span>';
+  el.className='score '+(p>=90?'excellent':p>=60?'good':'needs-work');
+  let m=''; if(p>=90) m='🎉 Отлично!'; else if(p>=70) m='👍 Хороший результат!'; else if(p>=50) m='📚 Стоит повторить.'; else m='💪 Попробуй ещё раз!';
+  document.getElementById('scoreMessage').textContent=m;
+  document.getElementById('resultsDetail').innerHTML='<h3>Подробно</h3>'+d;
+}
+
+function restartQuiz() {
+  answered=0; if(window.speechSynthesis) window.speechSynthesis.cancel();
+  Object.keys(answers).forEach(k=>Object.keys(answers[k]).forEach(qk=>answers[k][qk]=null));
+  document.getElementById('quizContent').classList.remove('hidden');
+  document.getElementById('results').classList.add('hidden');
+  renderAll(); updateProgress(); window.scrollTo(0,0);
+  // Re-attach audio ended handler after re-render
+  var audioEl = document.getElementById('dialogAudio');
+  if (audioEl) {
+    audioEl.addEventListener('ended', function() {
+      this.currentTime = 0;
+      this.pause();
+    });
+  }
+}
+
+function setAudioSpeed(speed, btn) {
+  const audio = document.getElementById('dialogAudio');
+  if (audio) audio.playbackRate = speed;
+  document.querySelectorAll('.speed-btn').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+}
+
+function esc(s) { if(!s) return ''; const d=document.createElement('div'); d.textContent=s; return d.innerHTML; }
+function toggleSubs(el) { var body = el.parentElement.querySelector('.sub-body'); if (body) body.style.display = body.style.display === 'none' ? 'block' : 'none'; }
+init();
+</script>
+</body>
+</html>
