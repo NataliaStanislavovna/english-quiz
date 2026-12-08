@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Work &amp; Career: Deadlines, Priorities &amp; Action Points + as vs like</title>
+<style>
+:root {
+  --bg: #1a1a2e; --card: #16213e; --accent: #e94560; --accent-light: #ff6b81;
+  --correct: #2ed573; --wrong: #ff4757; --text: #eaeaea; --text-dim: #8892a4;
+  --border: #2a3a5e; --btn-radius: 12px;
+  --theory-bg: rgba(255,255,255,0.03); --theory-border: #3a4a6e;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; padding: 16px; -webkit-tap-highlight-color: transparent; }
+.container { max-width: 600px; margin: 0 auto; }
+.header { text-align: center; padding: 20px 0 16px; border-bottom: 1px solid var(--border); margin-bottom: 16px; }
+.header h1 { font-size: 22px; font-weight: 700; color: var(--accent-light); }
+.header .subtitle { font-size: 14px; color: var(--text-dim); margin-top: 4px; }
+.phrase-box { background: linear-gradient(135deg, rgba(233,69,96,0.12), rgba(255,107,129,0.08)); border: 1px solid rgba(233,69,96,0.3); border-radius: 12px; padding: 14px 16px; margin-bottom: 16px; text-align: center; }
+.phrase-box .label { font-size: 11px; color: var(--accent-light); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; }
+.phrase-box .phrase { font-size: 16px; font-weight: 600; font-style: italic; color: var(--text); }
+.phrase-box .translation { font-size: 13px; color: var(--text-dim); margin-top: 4px; }
+.progress-bar { width: 100%; height: 6px; background: var(--border); border-radius: 3px; margin-bottom: 16px; overflow: hidden; }
+.progress-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent-light)); border-radius: 3px; transition: width 0.4s ease; width: 0%; }
+.section-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 20px; margin-bottom: 16px; animation: fadeIn 0.3s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+.section-title { font-size: 16px; font-weight: 700; color: var(--text); margin-bottom: 12px; padding-bottom: 8px; border-bottom: 2px solid var(--accent); display: flex; align-items: center; gap: 8px; }
+.section-audio { text-align: center; margin-bottom: 14px; padding: 12px; background: rgba(233,69,96,0.08); border-radius: 10px; border: 1px solid rgba(233,69,96,0.2); }
+.section-title .icon { font-size: 20px; }
+.theory { background: var(--theory-bg); border-left: 3px solid var(--theory-border); border-radius: 0 8px 8px 0; padding: 12px 14px; margin-bottom: 16px; font-size: 14px; line-height: 1.7; color: var(--text-dim); }
+.theory strong { color: var(--text); font-weight: 600; }
+.question-block { margin-top: 14px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.06); }
+.question-number { font-size: 12px; font-weight: 600; color: var(--accent-light); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; }
+.sentence { font-size: 15px; line-height: 1.7; margin-bottom: 14px; padding: 12px; background: rgba(255,255,255,0.04); border-radius: 8px; }
+.speak-btn { background: rgba(233,69,96,0.15); border: 2px solid var(--accent); border-radius: 50%; width: 52px; height: 52px; font-size: 24px; color: var(--accent-light); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 12px; transition: all 0.2s ease; line-height: 1; }
+.speak-btn:active { transform: scale(0.92); }
+.speak-btn.speaking { animation: pulse 0.8s ease-in-out infinite; background: rgba(233,69,96,0.3); }
+@keyframes pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(233,69,96,0.4); } 50% { box-shadow: 0 0 0 10px rgba(233,69,96,0); } }
+.options { display: flex; flex-direction: column; gap: 8px; }
+.options.horizontal { flex-direction: row; justify-content: center; gap: 12px; }
+.option-btn { background: rgba(255,255,255,0.06); border: 2px solid var(--border); border-radius: var(--btn-radius); padding: 14px 20px; font-size: 15px; color: var(--text); cursor: pointer; transition: all 0.2s ease; text-align: center; min-height: 48px; display: flex; align-items: center; justify-content: center; user-select: none; -webkit-user-select: none; }
+.option-btn:active { transform: scale(0.97); }
+.option-btn.correct { background: rgba(46,213,115,0.15); border-color: var(--correct); color: var(--correct); font-weight: 600; }
+.option-btn.wrong { background: rgba(255,71,87,0.15); border-color: var(--wrong); color: var(--wrong); font-weight: 600; }
+.option-btn:disabled { cursor: default; opacity: 0.7; }
+.option-btn:disabled:active { transform: none; }
+.option-btn .letter { font-weight: 700; margin-right: 8px; color: var(--text-dim); }
+.option-btn.correct .letter { color: var(--correct); }
+.option-btn.wrong .letter { color: var(--wrong); }
+.tf-btn { flex: 1; max-width: 140px; padding: 18px 24px; font-size: 18px; font-weight: 700; letter-spacing: 1px; }
+.explanation { margin-top: 10px; padding: 10px 12px; background: rgba(46,213,115,0.08); border-left: 3px solid var(--correct); border-radius: 0 8px 8px 0; font-size: 13px; line-height: 1.6; color: var(--text-dim); display: none; }
+.explanation.visible { display: block; }
+.results { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 24px; text-align: center; animation: fadeIn 0.5s ease; }
+.results .score { font-size: 48px; font-weight: 800; margin: 16px 0; }
+.results .score .pct { font-size: 24px; color: var(--text-dim); }
+.results .score.excellent { color: var(--correct); }
+.results .score.good { color: var(--accent-light); }
+.results .score.needs-work { color: var(--wrong); }
+.results .message { font-size: 16px; color: var(--text-dim); margin-bottom: 20px; line-height: 1.5; }
+.results-detail { text-align: left; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border); }
+.results-detail h3 { font-size: 14px; color: var(--text-dim); margin-bottom: 12px; text-transform: uppercase; letter-spacing: 1px; }
+.result-item { padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.05); font-size: 14px; line-height: 1.5; }
+.result-item .ri-q { color: var(--text-dim); margin-bottom: 4px; }
+.result-item .ri-correct { color: var(--correct); font-weight: 600; }
+.result-item .ri-wrong { color: var(--wrong); font-weight: 600; text-decoration: line-through; margin-right: 8px; }
+.restart-btn { background: linear-gradient(135deg, var(--accent), var(--accent-light)); border: none; border-radius: var(--btn-radius); padding: 16px 40px; font-size: 16px; font-weight: 700; color: white; cursor: pointer; margin-top: 20px; transition: all 0.2s ease; }
+.restart-btn:active { transform: scale(0.97); }
+.hidden { display: none; }
+.speed-btn { background: rgba(255,255,255,0.08); border: 1px solid var(--border); border-radius: 20px; padding: 6px 14px; font-size: 13px; color: var(--text-dim); cursor: pointer; transition: all 0.2s ease; }
+.subtitles { background: rgba(255,255,255,0.04); border: 1px solid var(--border); border-radius: 10px; padding: 14px; margin-top: 10px; text-align: left; }
+.subtitles .sub-toggle { font-size: 12px; color: var(--accent-light); cursor: pointer; margin-bottom: 8px; display: block; }
+.subtitles .sub-line { margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid rgba(255,255,255,0.05); }
+.subtitles .sub-line:last-child { border-bottom: none; margin-bottom: 0; }
+.subtitles .sub-speaker { font-size: 11px; color: var(--accent-light); text-transform: uppercase; margin-bottom: 2px; }
+.subtitles .sub-hanzi { font-size: 16px; color: var(--text); line-height: 1.6; }
+.speed-btn:active { transform: scale(0.95); }
+.speed-btn.active { background: rgba(233,69,96,0.2); border-color: var(--accent); color: var(--accent-light); font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header"><h1>Work &amp; Career: Deadlines, Priorities &amp; Action Points + as vs like</h1><div class="subtitle">2026-12-08</div></div>
+  <div class="phrase-box"><div class="label">💡 Фраза дня</div><div class="phrase">To have a lot on your plate</div><div class="translation">To have a lot on your plate - «дел по горло», дословно «на тарелке много всего». Идиома рисует тарелку, доверху наполненную едой: всё, что вам сейчас нужно «переварить», - задачи, дедлайны, семейные дела. О перегруженном человеке: «She has a lot on her plate right now - a new job, a flat move and two children». В диалоге Нейтан говорит Грейс: «You have got a lot on your plate too» - «У тебя и так по горло дел». Это вежливая проверка перед тем, как просить о помощи. Идиома же помогает и вежливо отказать: «I would love to help, but I have a lot on my plate this week» - «Я бы с радостью помог, но у меня и так по горло дел на этой неделе» - отказ без обиды. Родня по смыслу: to be snowed under (уже было 04.10), to be up to your ears in work.</div></div>
+  <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+  <div id="quizContent"></div>
+  <div class="results hidden" id="results">
+    <div style="font-size:14px;color:var(--text-dim);text-transform:uppercase;letter-spacing:1px;">Результат</div>
+    <div class="score" id="scoreDisplay"></div>
+    <div class="message" id="scoreMessage"></div>
+    <div class="results-detail" id="resultsDetail"></div>
+    <button class="restart-btn" onclick="restartQuiz()">Пройти ещё раз</button>
+  </div>
+</div>
+<script>
+const quizData = {"title": "Work & Career: Deadlines, Priorities & Action Points + as vs like", "subtitle": "2026-12-08", "date": "2026-12-08", "phrase_of_the_day": "To have a lot on your plate", "phrase_translation": "To have a lot on your plate - «дел по горло», дословно «на тарелке много всего». Идиома рисует тарелку, доверху наполненную едой: всё, что вам сейчас нужно «переварить», - задачи, дедлайны, семейные дела. О перегруженном человеке: «She has a lot on her plate right now - a new job, a flat move and two children». В диалоге Нейтан говорит Грейс: «You have got a lot on your plate too» - «У тебя и так по горло дел». Это вежливая проверка перед тем, как просить о помощи. Идиома же помогает и вежливо отказать: «I would love to help, but I have a lot on my plate this week» - «Я бы с радостью помог, но у меня и так по горло дел на этой неделе» - отказ без обиды. Родня по смыслу: to be snowed under (уже было 04.10), to be up to your ears in work.", "audio_url": "https://nataliastanislavovna.github.io/english-quiz/lessons/audio_1208.mp3", "sections": [{"id": "s1", "title": "Vocabulary — Work & Deadlines", "icon": "📚", "theory": "", "instruction": "", "questions": [{"id": "v1", "type": "choice", "sentence": "Grace offers to help Nathan prioritise his tasks. What does to prioritise mean?", "options": ["To decide which tasks matter most and must be done before the others", "To write down every task you can think of, in the order the tasks arrive", "To work on all your tasks at once so that they all finish at the same time", "To move your difficult tasks to next week and hope they quietly disappear"], "correct": "To decide which tasks matter most and must be done before the others", "explanation": "To prioritise means to look at all your tasks and decide which ones matter most and must come first. Grace sorts Nathan's list - the report is a deadline, so it goes first. Why the other options are wrong: the option \"To write down every task you can think of, in the order the tasks arrive\" - that is only making a list, and a list does not choose; \"To work on all your tasks at once so that they all finish at the same time\" - doing everything at once is the opposite of choosing an order; \"To move your difficult tasks to next week and hope they quietly disappear\" - that is avoiding your work, and work never disappears quietly."}, {"id": "v2", "type": "choice", "sentence": "Nathan has to meet a deadline on Monday. What does to meet a deadline mean?", "options": ["To finish the work before the fixed time it is due", "To ask the client politely for more time and a new date", "To keep working to the final minute and send the work a day late", "To set a new date for the task yourself and inform the team"], "correct": "To finish the work before the fixed time it is due", "explanation": "To meet a deadline means to finish the work before the fixed time it is due. Nathan's report is due on Monday, so he meets the deadline if the finished report is there by Monday. The opposite is to miss a deadline. Why the other options are wrong: the option \"To ask the client politely for more time and a new date\" - that is asking for an extension, not meeting the deadline; \"To keep working to the final minute and send the work a day late\" - work sent late means the deadline was missed; \"To set a new date for the task yourself and inform the team\" - a deadline is fixed from the outside, and you cannot move it just by informing people."}, {"id": "v3", "type": "choice", "sentence": "Grace gives Nathan an action point for Monday morning. What is an action point?", "options": ["A specific task agreed at a meeting, with a person and a date", "The short notes that record who was present at the meeting", "The questions the team plans to ask at the next monthly meeting", "The slides and the pictures prepared for the Tuesday presentation"], "correct": "A specific task agreed at a meeting, with a person and a date", "explanation": "An action point is a specific task that a meeting agrees on, each with a person responsible and a date. Grace gives Nathan his action point - delegate the slides and circulate the agenda. Why the other options are wrong: the option \"The short notes that record who was present at the meeting\" - those notes are the minutes of the meeting, not the tasks; \"The questions the team plans to ask at the next monthly meeting\" - a question is not a task with an owner and a date; \"The slides and the pictures prepared for the Tuesday presentation\" - the slides are one task, while action points are the whole agreed list of tasks."}, {"id": "v4", "type": "choice", "sentence": "Grace will circulate the agenda before the meeting. What does to circulate mean here?", "options": ["To send the document to everyone on the team by email", "To read the document out loud at the start of the meeting", "To print one copy and leave it on the office noticeboard", "To rewrite the document until every team member is happy"], "correct": "To send the document to everyone on the team by email", "explanation": "To circulate a document means to send it round to everyone who needs it, usually by email. Grace circulates the agenda, so every team member gets it before the Tuesday meeting. Why the other options are wrong: the option \"To read the document out loud at the start of the meeting\" - reading aloud reaches the people in one room only, and only once; \"To print one copy and leave it on the office noticeboard\" - one copy on a wall is not sending it to everyone; \"To rewrite the document until every team member is happy\" - circulating is sending, not editing."}]}, {"id": "s2", "title": "Grammar — as vs like", "icon": "📖", "theory": "", "instruction": "", "questions": [{"id": "g1", "type": "choice", "sentence": "Complete the sentence: Nathan works ___ a project manager at a design agency.", "options": ["as", "like", "such as", "as if"], "correct": "as", "explanation": "As + job means that this is your real job - Nathan really is a project manager. Why the other options are wrong: the option \"like\" would mean he only seems similar to a project manager without being one; \"such as\" introduces examples, and there is no list of jobs here; \"as if\" needs a whole clause after it, as in as if he owned the agency."}, {"id": "g2", "type": "choice", "sentence": "Complete the sentence: After a busy week, Nathan's desk looks ___ a battlefield.", "options": ["like", "as", "such as", "as if"], "correct": "like", "explanation": "Like + noun is used for comparing appearance - the desk resembles a battlefield, but it is not one. Why the other options are wrong: the option \"as\" before a noun states a real role or fact, and the desk is not really a battlefield; \"such as\" introduces examples from a list, and no list is given; \"as if\" is followed by a clause, as in as if a battle had happened there."}, {"id": "g3", "type": "choice", "sentence": "Complete the sentence: ___ your line manager, I am asking you to go home now.", "options": ["As", "Like", "Such as", "As if"], "correct": "As", "explanation": "As your line manager means I am your line manager, and I am speaking in that role. The role is real, so as is the only choice. Why the other options are wrong: the option \"Like\" would mean the speaker resembles a line manager without being one - polite, but not true in this sentence; \"Such as\" introduces examples, and a line manager is not an example of anything here; \"As if\" would need a clause, as in as if you were my line manager."}, {"id": "g4", "type": "choice", "sentence": "Complete the sentence: Do ___ Grace says, and the list will be finished by Friday.", "options": ["as", "like", "such as", "as if"], "correct": "as", "explanation": "As introduces the whole action clause - do as Grace says means do it in the way she describes. In careful English, a clause after do takes as. Why the other options are wrong: the option \"like\" - Do like Grace says belongs to informal speech, while careful English keeps like for nouns and noun phrases; \"such as\" introduces examples, and Grace's words are not examples; \"as if\" changes the meaning to pretending, as in behave as if Grace had spoken."}]}, {"id": "s3", "title": "Practical English — At the Office", "icon": "💬", "theory": "", "instruction": "", "questions": [{"id": "p1", "type": "choice", "sentence": "You have three urgent tasks and one week. What do you say to your manager?", "options": ["I have three urgent tasks this week. Could we take five minutes today to decide together which one comes first?", "Here are my three tasks. Choose one for me, and please do not ask why I cannot manage them.", "I will do all three tasks tonight, and I would like Monday off to recover from my efforts.", "My tasks are impossible, so I have decided to finish two of them quietly next month."], "correct": "I have three urgent tasks this week. Could we take five minutes today to decide together which one comes first?", "explanation": "A polite request names the problem - three urgent tasks - and offers a short, practical step - five minutes today. Could we decide together asks for help without giving up. Why the other options are wrong: the option \"Here are my three tasks. Choose one for me, and please do not ask why I cannot manage them.\" - handing over the whole decision sounds helpless and a little rude; \"I will do all three tasks tonight, and I would like Monday off to recover from my efforts.\" - this promises too much and then asks for a reward; \"My tasks are impossible, so I have decided to finish two of them quietly next month.\" - hiding work until next month is not asking for help."}, {"id": "p2", "type": "choice", "sentence": "Your colleague stays at the office late every night. What do you say to them?", "options": ["It is nearly eight. That report will still be there tomorrow, and you will write it better after a proper dinner.", "If you keep working this late, I will have to tell the manager about your working hours.", "You should work faster during the day, and then your evenings would be free for more work.", "Leaving early looks bad in this office, but you clearly need the money, so carry on."], "correct": "It is nearly eight. That report will still be there tomorrow, and you will write it better after a proper dinner.", "explanation": "A caring sentence points at the hour, promises the work will survive, and gives a reason - a proper dinner makes tomorrow's version better. Why the other options are wrong: the option \"If you keep working this late, I will have to tell the manager about your working hours.\" - a threat is not care; \"You should work faster during the day, and then your evenings would be free for more work.\" - this frees the evenings for work, not for life; \"Leaving early looks bad in this office, but you clearly need the money, so carry on.\" - it insults both the colleague and the office in one sentence."}]}, {"id": "s4", "title": "Challenge", "icon": "✏️", "theory": "", "instruction": "", "questions": [{"id": "c1", "type": "choice", "sentence": "Which sentence uses as and like correctly?", "options": ["Nathan works as a designer and presented like a professional, though he has never trained as one.", "Nathan works like a designer and presented as a professional, though he has never trained as one.", "Nathan works such as a designer and presented like a professional, though he has never trained as one.", "Nathan works as if a designer and presented like a professional, though he has never trained as one."], "correct": "Nathan works as a designer and presented like a professional, though he has never trained as one.", "explanation": "Works as a designer - this is his real job, so as is right. Presented like a professional - he resembles a professional without being one, so like is right. Trained as one - again a real role, so as. Why the other options are wrong: the option \"Nathan works like a designer and presented as a professional, though he has never trained as one.\" - working like a designer suggests he is not one, and presented as a professional claims he is, so both words are swapped; \"Nathan works such as a designer and presented like a professional, though he has never trained as one.\" - such as never connects a job to a person; \"Nathan works as if a designer and presented like a professional, though he has never trained as one.\" - as if needs a clause after it, not a bare noun."}, {"id": "c2", "type": "choice", "sentence": "What does it mean to have a lot on your plate?", "options": ["To have many tasks and problems that you must deal with at the same time", "To have a big meal waiting for you at home after a long day at the office", "To have very few tasks left, so you can relax until the next project starts", "To have a special talent for finishing difficult work much faster than others"], "correct": "To have many tasks and problems that you must deal with at the same time", "explanation": "To have a lot on your plate means to have many tasks and problems to deal with at the same time. The plate is full, and you have to eat it all. Nathan says it to Grace - you have got a lot on your plate too - before asking whether she is staying late. Why the other options are wrong: the option \"To have a big meal waiting for you at home after a long day at the office\" - the plate here is a metaphor for work, not dinner; \"To have very few tasks left, so you can relax until the next project starts\" - a lot on your plate is the opposite of relaxing; \"To have a special talent for finishing difficult work much faster than others\" - the idiom is about the amount of work, not about speed."}]}, {"id": "s5", "title": "Listening Comprehension", "icon": "🎧", "theory": "", "instruction": "Listen to the audio, then answer the questions below.", "questions": [{"id": "l1", "type": "listen", "sentence": "Listen to the dialogue. Why does Grace tell Nathan to write the report before answering the client emails?", "options": ["The emails only feel urgent, while the report has a fixed date and cannot be moved", "The emails are not for him, and he can safely delete them both without answering", "The report is almost finished, so a few more minutes will complete the whole thing", "The clients prefer written answers on Mondays, because they never read Friday emails"], "correct": "The emails only feel urgent, while the report has a fixed date and cannot be moved", "explanation": "Grace says that emails scream because they can, but a deadline does not scream - it quietly arrives. The emails only feel urgent, while the report is due on a fixed day. That is why the report gets the first hours. Why the other options are wrong: the option \"The emails are not for him, and he can safely delete them both without answering\" - Grace never tells Nathan to delete the clients; \"The report is almost finished, so a few more minutes will complete the whole thing\" - Nathan has not even started the report; \"The clients prefer written answers on Mondays, because they never read Friday emails\" - no such preference is mentioned in the dialogue.", "audio_text": "Grace(F): Nathan? The lights on this floor are motion-controlled, and they switched themselves off an hour ago. You did not notice, I take it.\nNathan(M): Honestly, no. I have a report due on Monday, two client emails, and a presentation I have not even started. I am prioritising by panic.\nGrace(F): That is not a system, that is a weather report. Show me the list. Okay, three things. The report is a deadline, not a wish. It goes first.\nNathan(M): The client emails are screaming louder, though.\nGrace(F): Emails scream because they can. A deadline does not scream - it just quietly arrives. Write the report, then answer the emails.\nNathan(M): What about the presentation? I am hosting the team meeting on Tuesday, and my slides currently say slide one and nothing else.\nGrace(F): Then your action point for Monday morning is to delegate the slides to Priya and circulate the agenda before Tuesday. That is how managers breathe.\nNathan(M): Circulate. Such a manager word. You sound exactly like a leadership podcast.\nGrace(F): I am chairing the Monday meeting, remember. The vocabulary comes with the chair. Speaking of which, my career change is one year old this week.\nNathan(M): Right, you moved from sales to project management. Best decision you ever made?\nGrace(F): The second best. The first was leaving my old boss, who called every meeting urgent. I like decisions now. A meeting is just decisions with chairs around them.\nNathan(M): I am writing that down. Okay - report first, emails second, slides delegated, agenda circulated. And my work-life balance?\nGrace(F): Your work-life balance is in intensive care. Go home, eat something that did not come out of a vending machine, and tomorrow walk past this office. Past it, not into it.\nNathan(M): You have got a lot on your plate too, Grace. Are you staying much longer?\nGrace(F): I leave in ten minutes. My plate is organised - priorities set, action points written, minutes circulated. Now switch off that lamp."}, {"id": "l2", "type": "listen", "sentence": "Listen to the dialogue. What does Grace mean when she says that a meeting is just decisions with chairs around them?", "options": ["A meeting only makes sense if it produces clear decisions and agreed tasks", "Offices need more chairs so that everyone can sit comfortably during long talks", "People make better decisions when they are standing, so the chairs should go", "Meetings are mainly a chance to rest and chat quietly between the hard tasks"], "correct": "A meeting only makes sense if it produces clear decisions and agreed tasks", "explanation": "Grace says she likes decisions, and then explains her picture - a meeting is just decisions with chairs around them. A meeting earns its chairs only when clear decisions and agreed tasks come out of it. Why the other options are wrong: the option \"Offices need more chairs so that everyone can sit comfortably during long talks\" - the chairs are a joke image, not office advice; \"People make better decisions when they are standing, so the chairs should go\" - Grace never discusses standing; \"Meetings are mainly a chance to rest and chat quietly between the hard tasks\" - rest and chat is exactly what her meetings avoid.", "audio_text": "Grace(F): Nathan? The lights on this floor are motion-controlled, and they switched themselves off an hour ago. You did not notice, I take it.\nNathan(M): Honestly, no. I have a report due on Monday, two client emails, and a presentation I have not even started. I am prioritising by panic.\nGrace(F): That is not a system, that is a weather report. Show me the list. Okay, three things. The report is a deadline, not a wish. It goes first.\nNathan(M): The client emails are screaming louder, though.\nGrace(F): Emails scream because they can. A deadline does not scream - it just quietly arrives. Write the report, then answer the emails.\nNathan(M): What about the presentation? I am hosting the team meeting on Tuesday, and my slides currently say slide one and nothing else.\nGrace(F): Then your action point for Monday morning is to delegate the slides to Priya and circulate the agenda before Tuesday. That is how managers breathe.\nNathan(M): Circulate. Such a manager word. You sound exactly like a leadership podcast.\nGrace(F): I am chairing the Monday meeting, remember. The vocabulary comes with the chair. Speaking of which, my career change is one year old this week.\nNathan(M): Right, you moved from sales to project management. Best decision you ever made?\nGrace(F): The second best. The first was leaving my old boss, who called every meeting urgent. I like decisions now. A meeting is just decisions with chairs around them.\nNathan(M): I am writing that down. Okay - report first, emails second, slides delegated, agenda circulated. And my work-life balance?\nGrace(F): Your work-life balance is in intensive care. Go home, eat something that did not come out of a vending machine, and tomorrow walk past this office. Past it, not into it.\nNathan(M): You have got a lot on your plate too, Grace. Are you staying much longer?\nGrace(F): I leave in ten minutes. My plate is organised - priorities set, action points written, minutes circulated. Now switch off that lamp."}]}], "subtitles": [{"speaker": "Grace", "text": "Nathan? The lights on this floor are motion-controlled, and they switched themselves off an hour ago. You did not notice, I take it."}, {"speaker": "Nathan", "text": "Honestly, no. I have a report due on Monday, two client emails, and a presentation I have not even started. I am prioritising by panic."}, {"speaker": "Grace", "text": "That is not a system, that is a weather report. Show me the list. Okay, three things. The report is a deadline, not a wish. It goes first."}, {"speaker": "Nathan", "text": "The client emails are screaming louder, though."}, {"speaker": "Grace", "text": "Emails scream because they can. A deadline does not scream - it just quietly arrives. Write the report, then answer the emails."}, {"speaker": "Nathan", "text": "What about the presentation? I am hosting the team meeting on Tuesday, and my slides currently say slide one and nothing else."}, {"speaker": "Grace", "text": "Then your action point for Monday morning is to delegate the slides to Priya and circulate the agenda before Tuesday. That is how managers breathe."}, {"speaker": "Nathan", "text": "Circulate. Such a manager word. You sound exactly like a leadership podcast."}, {"speaker": "Grace", "text": "I am chairing the Monday meeting, remember. The vocabulary comes with the chair. Speaking of which, my career change is one year old this week."}, {"speaker": "Nathan", "text": "Right, you moved from sales to project management. Best decision you ever made?"}, {"speaker": "Grace", "text": "The second best. The first was leaving my old boss, who called every meeting urgent. I like decisions now. A meeting is just decisions with chairs around them."}, {"speaker": "Nathan", "text": "I am writing that down. Okay - report first, emails second, slides delegated, agenda circulated. And my work-life balance?"}, {"speaker": "Grace", "text": "Your work-life balance is in intensive care. Go home, eat something that did not come out of a vending machine, and tomorrow walk past this office. Past it, not into it."}, {"speaker": "Nathan", "text": "You have got a lot on your plate too, Grace. Are you staying much longer?"}, {"speaker": "Grace", "text": "I leave in ten minutes. My plate is organised - priorities set, action points written, minutes circulated. Now switch off that lamp."}]};
+let answered = 0, totalQuestions = 0, answers = {}, sectionData = [];
+
+function init() {
+  sectionData = quizData.sections || quizData;
+  sectionData.forEach(s => {
+    if (!answers[s.id]) answers[s.id] = {};
+    (s.questions || []).forEach(q => { totalQuestions++; answers[s.id][q.id] = null; });
+  });
+  renderAll(); updateProgress();
+  // Fix: after audio ends, reset so it can be replayed
+  var audioEl = document.getElementById('dialogAudio');
+  if (audioEl) {
+    audioEl.addEventListener('ended', function() {
+      this.currentTime = 0;
+      this.pause();
+    });
+  }
+}
+
+function renderAll() {
+  const c = document.getElementById('quizContent'); c.innerHTML = ''; let gq = 0;
+  // Dialogue card at the TOP (before all questions)
+  var dAudioTexts = [];
+  sectionData.forEach(s => (s.questions||[]).forEach(q => { if (q.type==='listen' && q.audio_text) dAudioTexts.push(q.audio_text); }));
+  dAudioTexts = [...new Set(dAudioTexts)];
+  var dAudioUrl = quizData.audio_url || '';
+  var subData = quizData.subtitles || [];
+  if (dAudioTexts.length > 0 || subData.length > 0) {
+    let h = '<div class="section-card dialogue-card" id="dialogueCard">';
+    h += '<div class="section-title"><span class="icon">🎧</span> Dialogue — сначала послушай</div>';
+    h += '<div class="section-audio">';
+    if (dAudioUrl) {
+      h += '<audio id="dialogAudio" controls preload="auto" style="width:100%;border-radius:10px;margin-bottom:6px;">';
+      h += '<source src="' + dAudioUrl + '" type="audio/mpeg">';
+      h += '</audio>';
+      h += '<div style="margin-top:8px;display:flex;justify-content:center;gap:8px;align-items:center;">';
+      h += '<span style="font-size:12px;color:var(--text-dim);">Скорость:</span>';
+      h += '<button class="speed-btn" data-speed="0.5" onclick="setAudioSpeed(0.5,this)">🐢 0.5x</button>';
+      h += '<button class="speed-btn" data-speed="0.75" onclick="setAudioSpeed(0.75,this)">0.75x</button>';
+      h += '<button class="speed-btn active" data-speed="1" onclick="setAudioSpeed(1,this)">1x</button>';
+      h += '</div>';
+    } else {
+      h += '<button class="speak-btn" id="dialogueSpeak" data-audio-b64="' + btoa(unescape(encodeURIComponent(JSON.stringify(dAudioTexts)))) + '" onclick="speakSection(this)">🔊</button>';
+    }
+    h += '<div style="font-size:12px;color:var(--text-dim);margin-top:6px;">Послушай и прочитай диалог — вопросы ниже по нему</div>';
+    // Copy button (copies the whole dialogue text to clipboard)
+    h += '<div style="margin-top:10px;display:flex;justify-content:center;">';
+    h += '<button class="speed-btn" style="padding:10px 18px;font-size:14px;" id="copyDialogueBtn" onclick="copyDialogue(this)">📋 Скопировать текст диалога</button>';
+    h += '</div>';
+    // Subtitles / transcript (expandable)
+    if (subData.length > 0) {
+      h += '<div class="subtitles">';
+      h += '<span class="sub-toggle" onclick="toggleSubs(this)">📝 Текст диалога (нажми, чтобы показать/скрыть)</span>';
+      h += '<div class="sub-body" style="display:none;">';
+      subData.forEach(function(sl) {
+        h += '<div class="sub-line">';
+        h += '<div class="sub-speaker">' + esc(sl.speaker) + '</div>';
+        h += '<div class="sub-hanzi">' + esc(sl.text) + '</div>';
+        h += '</div>';
+      });
+      h += '</div>';
+      h += '</div>';
+    }
+    h += '</div>';
+    h += '</div>';
+    c.insertAdjacentHTML('beforeend', h);
+  }
+  sectionData.forEach(sec => {
+    let h = '<div class="section-card" id="section_' + sec.id + '">';
+    h += '<div class="section-title"><span class="icon">' + (sec.icon||'📝') + '</span>' + esc(sec.title) + '</div>';
+    if (sec.theory) h += '<div class="theory">' + fmtTheory(sec.theory) + '</div>';
+    if (sec.instruction) h += '<div style="font-size:14px;color:var(--text-dim);margin-bottom:14px;">' + esc(sec.instruction) + '</div>';
+    // Listening section: compact replay button instead of the big audio block
+    var secAudioTexts = [...new Set((sec.questions||[]).filter(q=>q.type==='listen'&&q.audio_text).map(q=>q.audio_text))];
+    if (secAudioTexts.length > 0) {
+      h += '<div class="section-audio">';
+      h += '<button class="speed-btn" style="padding:10px 18px;font-size:14px;" onclick="replayDialogue()">▶ Прослушать диалог ещё раз</button>';
+      h += '</div>';
+    }
+    (sec.questions||[]).forEach(q => {
+      gq++; h += '<div class="question-block"><div class="question-number">Вопрос ' + gq + '</div>';
+      if (q.sentence) h += '<div class="sentence">' + fmtSent(q.sentence, sec.id, q.id, q.type) + '</div>';
+      h += renderOpts(sec.id, q);
+      if (q.explanation) h += '<div class="explanation" id="exp_'+sec.id+'_'+q.id+'">' + esc(q.explanation) + '</div>';
+      h += '</div>';
+    });
+    h += '</div>'; c.insertAdjacentHTML('beforeend', h);
+  });
+}
+
+function copyDialogue(btn) {
+  var subData = quizData.subtitles || [];
+  var text = subData.map(function(sl) { return sl.speaker + ': ' + sl.text; }).join('\n');
+  if (!text) {
+    var t = [];
+    sectionData.forEach(s => (s.questions||[]).forEach(q => { if (q.type==='listen' && q.audio_text) t.push(q.audio_text); }));
+    text = t.join('\n');
+  }
+  function done(ok) {
+    var old = '📋 Скопировать текст диалога';
+    btn.textContent = ok ? '✓ Скопировано' : '✗ Не удалось скопировать';
+    setTimeout(function() { btn.textContent = old; }, 2200);
+  }
+  function fallbackCopy(txt) {
+    var ta = document.createElement('textarea'); ta.value = txt;
+    ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.focus(); ta.select();
+    var ok = false; try { ok = document.execCommand('copy'); } catch(e) {}
+    document.body.removeChild(ta); return ok;
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(function() { done(true); }, function() {
+      done(fallbackCopy(text));
+    });
+  } else {
+    done(fallbackCopy(text));
+  }
+}
+
+function replayDialogue() {
+  var card = document.getElementById('dialogueCard');
+  if (card) card.scrollIntoView({behavior:'smooth', block:'center'});
+  var a = document.getElementById('dialogAudio');
+  if (a) { a.currentTime = 0; a.play(); return; }
+  var btn = document.getElementById('dialogueSpeak');
+  if (btn) speakSection(btn);
+}
+
+function speakSection(btn) {
+  const texts = JSON.parse(decodeURIComponent(escape(atob(btn.dataset.audioB64))));
+  if (window.speechSynthesis) window.speechSynthesis.cancel();
+  document.querySelectorAll('.speak-btn').forEach(b => b.classList.remove('speaking'));
+  if (!btn || texts.length === 0) return; btn.classList.add('speaking');
+  const v = window.speechSynthesis.getVoices();
+  const voice = v.find(x=>x.lang.startsWith('en')&&/female/i.test(x.name)) || v.find(x=>x.lang.startsWith('en-')) || v.find(x=>x.lang.startsWith('en'));
+  let idx = 0;
+  function next() {
+    if (idx >= texts.length) { btn.classList.remove('speaking'); return; }
+    const u = new SpeechSynthesisUtterance(texts[idx]); u.lang='en-US'; u.rate=0.85;
+    if (voice) u.voice = voice;
+    u.onend = () => { idx++; setTimeout(next, 400); };
+    u.onerror = () => { btn.classList.remove('speaking'); };
+    window.speechSynthesis.speak(u);
+  }
+  next();
+}
+function speak(btn) {
+  const text = btn.dataset.audioText;
+  if (window.speechSynthesis) window.speechSynthesis.cancel();
+  document.querySelectorAll('.speak-btn').forEach(b => b.classList.remove('speaking'));
+  if (!btn) return; btn.classList.add('speaking');
+  const u = new SpeechSynthesisUtterance(text); u.lang='en-US'; u.rate=0.85;
+  const v = window.speechSynthesis.getVoices();
+  const ev = v.find(x=>x.lang.startsWith('en')&&/female/i.test(x.name)) || v.find(x=>x.lang.startsWith('en-')) || v.find(x=>x.lang.startsWith('en'));
+  if (ev) u.voice = ev;
+  u.onend = () => btn.classList.remove('speaking');
+  u.onerror = () => btn.classList.remove('speaking');
+  window.speechSynthesis.speak(u);
+}
+
+if (window.speechSynthesis) { window.speechSynthesis.getVoices(); if (window.speechSynthesis.onvoiceschanged!==undefined) { window.speechSynthesis.onvoiceschanged = function(){}; } }
+
+function fmtTheory(t) { return esc(t).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\n/g,'<br>'); }
+function fmtSent(s,sid,qid,type) { if(!s) return ''; if(type==='choice'||type==='listen') { let bi=0; return esc(s).replace(/___+/g, function() { return '<span class="blank" id="blank_'+sid+'_'+qid+'_'+(bi++)+'">___</span>'; }); } return esc(s); }
+
+function renderOpts(sid, q) {
+  const L='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  if (q.type==='tf') return '<div class="options horizontal"><button class="option-btn tf-btn" data-sec="'+sid+'" data-q="'+q.id+'" data-val="T" onclick="sel(this)">✓ True</button><button class="option-btn tf-btn" data-sec="'+sid+'" data-q="'+q.id+'" data-val="F" onclick="sel(this)">✗ False</button></div>';
+  if (q.type==='choice'||q.type==='listen') {
+    let h='<div class="options">';
+    var _opts = (q.options||[]).slice();
+    for (var _i=_opts.length-1; _i>0; _i--) { var _j=Math.floor(Math.random()*(_i+1)); var _t=_opts[_i]; _opts[_i]=_opts[_j]; _opts[_j]=_t; }
+    _opts.forEach((o,i) => { h+='<button class="option-btn" data-sec="'+sid+'" data-q="'+q.id+'" data-val="'+esc(o)+'" onclick="sel(this)"><span class="letter">'+L[i]+'</span>'+esc(o)+'</button>'; });
+    return h+'</div>';
+  }
+  return '';
+}
+
+function sel(btn) {
+  const sid=btn.dataset.sec, qid=btn.dataset.q, val=btn.dataset.val;
+  if(answers[sid][qid]!==null) return;
+  answers[sid][qid]=val; answered++;
+  const sec=sectionData.find(s=>s.id===sid), q=sec.questions.find(x=>x.id==qid);
+  const corr=String(q.correct), ok=val===corr;
+  btn.parentElement.querySelectorAll('.option-btn').forEach(s => {
+    s.disabled=true; if(s.dataset.val===corr) s.classList.add('correct'); if(s===btn&&!ok) s.classList.add('wrong');
+  });
+  const blanks=document.querySelectorAll('[id^="blank_'+sid+'_'+qid+'"]');
+  if(blanks.length) {
+    const parts=corr.split(/\s*\.\.\.\s*/).filter(w=>w.trim());
+    if(parts.length>1 && blanks.length>1) {
+      blanks.forEach((b,bi)=> { if(parts[bi]) { b.textContent=parts[bi]; b.classList.add(ok?'filled':'wrong-fill'); } });
+    } else {
+      blanks[0].textContent=corr.replace(/\s*\.\.\.\s*/g,' ');
+      blanks[0].classList.add(ok?'filled':'wrong-fill');
+      for(let bi=1;bi<blanks.length;bi++) { blanks[bi].textContent=''; blanks[bi].classList.add(ok?'filled':'wrong-fill'); }
+    }
+  }
+  const ex=document.getElementById('exp_'+sid+'_'+qid); if(ex) ex.classList.add('visible');
+  updateProgress();
+  if(answered>=totalQuestions) setTimeout(showRes, 800);
+}
+
+function updateProgress() { document.getElementById('progressFill').style.width = (totalQuestions>0?(answered/totalQuestions*100):0)+'%'; }
+
+function showRes() {
+  document.getElementById('quizContent').classList.add('hidden');
+  document.getElementById('results').classList.remove('hidden');
+  let ok=0, d='';
+  sectionData.forEach(sec => {
+    sec.questions.forEach(q => {
+      const ua=answers[sec.id][q.id], cs=String(q.correct), isOK=ua===cs; if(isOK) ok++;
+      d+='<div class="result-item"><div class="ri-q">'+esc(sec.title)+' — '+q.id+'</div>';
+      if(q.sentence) d+='<div>'+esc(q.sentence.replace(/___+/g,cs))+'</div>';
+      else if(q.options) d+='<div>'+esc(q.options.join(' / '))+'</div>';
+      if(!isOK&&ua!==null) d+='<div><span class="ri-wrong">'+esc(ua)+'</span> <span class="ri-correct">'+esc(cs)+'</span></div>';
+      if(isOK) d+='<div><span class="ri-correct">✓ '+esc(cs)+'</span></div>';
+      if(q.explanation) d+='<div style="color:var(--text-dim);font-size:12px;margin-top:4px;">'+esc(q.explanation)+'</div>';
+      d+='</div>';
+    });
+  });
+  const p=Math.round(ok/totalQuestions*100), el=document.getElementById('scoreDisplay');
+  el.innerHTML=ok+'/'+totalQuestions+' <span class="pct">('+p+'%)</span>';
+  el.className='score '+(p>=90?'excellent':p>=60?'good':'needs-work');
+  let m=''; if(p>=90) m='🎉 Отлично!'; else if(p>=70) m='👍 Хороший результат!'; else if(p>=50) m='📚 Стоит повторить.'; else m='💪 Попробуй ещё раз!';
+  document.getElementById('scoreMessage').textContent=m;
+  document.getElementById('resultsDetail').innerHTML='<h3>Подробно</h3>'+d;
+}
+
+function restartQuiz() {
+  answered=0; if(window.speechSynthesis) window.speechSynthesis.cancel();
+  Object.keys(answers).forEach(k=>Object.keys(answers[k]).forEach(qk=>answers[k][qk]=null));
+  document.getElementById('quizContent').classList.remove('hidden');
+  document.getElementById('results').classList.add('hidden');
+  renderAll(); updateProgress(); window.scrollTo(0,0);
+  // Re-attach audio ended handler after re-render
+  var audioEl = document.getElementById('dialogAudio');
+  if (audioEl) {
+    audioEl.addEventListener('ended', function() {
+      this.currentTime = 0;
+      this.pause();
+    });
+  }
+}
+
+function setAudioSpeed(speed, btn) {
+  const audio = document.getElementById('dialogAudio');
+  if (audio) audio.playbackRate = speed;
+  document.querySelectorAll('.speed-btn').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+}
+
+function esc(s) { if(!s) return ''; const d=document.createElement('div'); d.textContent=s; return d.innerHTML; }
+function toggleSubs(el) { var body = el.parentElement.querySelector('.sub-body'); if (body) body.style.display = body.style.display === 'none' ? 'block' : 'none'; }
+init();
+</script>
+</body>
+</html>
