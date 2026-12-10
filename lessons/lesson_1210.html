@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Shopping: Winter Sales, Returns &amp; Credit Notes + Both / Either / Neither</title>
+<style>
+:root {
+  --bg: #1a1a2e; --card: #16213e; --accent: #e94560; --accent-light: #ff6b81;
+  --correct: #2ed573; --wrong: #ff4757; --text: #eaeaea; --text-dim: #8892a4;
+  --border: #2a3a5e; --btn-radius: 12px;
+  --theory-bg: rgba(255,255,255,0.03); --theory-border: #3a4a6e;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; padding: 16px; -webkit-tap-highlight-color: transparent; }
+.container { max-width: 600px; margin: 0 auto; }
+.header { text-align: center; padding: 20px 0 16px; border-bottom: 1px solid var(--border); margin-bottom: 16px; }
+.header h1 { font-size: 22px; font-weight: 700; color: var(--accent-light); }
+.header .subtitle { font-size: 14px; color: var(--text-dim); margin-top: 4px; }
+.phrase-box { background: linear-gradient(135deg, rgba(233,69,96,0.12), rgba(255,107,129,0.08)); border: 1px solid rgba(233,69,96,0.3); border-radius: 12px; padding: 14px 16px; margin-bottom: 16px; text-align: center; }
+.phrase-box .label { font-size: 11px; color: var(--accent-light); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; }
+.phrase-box .phrase { font-size: 16px; font-weight: 600; font-style: italic; color: var(--text); }
+.phrase-box .translation { font-size: 13px; color: var(--text-dim); margin-top: 4px; }
+.progress-bar { width: 100%; height: 6px; background: var(--border); border-radius: 3px; margin-bottom: 16px; overflow: hidden; }
+.progress-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent-light)); border-radius: 3px; transition: width 0.4s ease; width: 0%; }
+.section-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 20px; margin-bottom: 16px; animation: fadeIn 0.3s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+.section-title { font-size: 16px; font-weight: 700; color: var(--text); margin-bottom: 12px; padding-bottom: 8px; border-bottom: 2px solid var(--accent); display: flex; align-items: center; gap: 8px; }
+.section-audio { text-align: center; margin-bottom: 14px; padding: 12px; background: rgba(233,69,96,0.08); border-radius: 10px; border: 1px solid rgba(233,69,96,0.2); }
+.section-title .icon { font-size: 20px; }
+.theory { background: var(--theory-bg); border-left: 3px solid var(--theory-border); border-radius: 0 8px 8px 0; padding: 12px 14px; margin-bottom: 16px; font-size: 14px; line-height: 1.7; color: var(--text-dim); }
+.theory strong { color: var(--text); font-weight: 600; }
+.question-block { margin-top: 14px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.06); }
+.question-number { font-size: 12px; font-weight: 600; color: var(--accent-light); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; }
+.sentence { font-size: 15px; line-height: 1.7; margin-bottom: 14px; padding: 12px; background: rgba(255,255,255,0.04); border-radius: 8px; }
+.speak-btn { background: rgba(233,69,96,0.15); border: 2px solid var(--accent); border-radius: 50%; width: 52px; height: 52px; font-size: 24px; color: var(--accent-light); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 12px; transition: all 0.2s ease; line-height: 1; }
+.speak-btn:active { transform: scale(0.92); }
+.speak-btn.speaking { animation: pulse 0.8s ease-in-out infinite; background: rgba(233,69,96,0.3); }
+@keyframes pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(233,69,96,0.4); } 50% { box-shadow: 0 0 0 10px rgba(233,69,96,0); } }
+.options { display: flex; flex-direction: column; gap: 8px; }
+.options.horizontal { flex-direction: row; justify-content: center; gap: 12px; }
+.option-btn { background: rgba(255,255,255,0.06); border: 2px solid var(--border); border-radius: var(--btn-radius); padding: 14px 20px; font-size: 15px; color: var(--text); cursor: pointer; transition: all 0.2s ease; text-align: center; min-height: 48px; display: flex; align-items: center; justify-content: center; user-select: none; -webkit-user-select: none; }
+.option-btn:active { transform: scale(0.97); }
+.option-btn.correct { background: rgba(46,213,115,0.15); border-color: var(--correct); color: var(--correct); font-weight: 600; }
+.option-btn.wrong { background: rgba(255,71,87,0.15); border-color: var(--wrong); color: var(--wrong); font-weight: 600; }
+.option-btn:disabled { cursor: default; opacity: 0.7; }
+.option-btn:disabled:active { transform: none; }
+.option-btn .letter { font-weight: 700; margin-right: 8px; color: var(--text-dim); }
+.option-btn.correct .letter { color: var(--correct); }
+.option-btn.wrong .letter { color: var(--wrong); }
+.tf-btn { flex: 1; max-width: 140px; padding: 18px 24px; font-size: 18px; font-weight: 700; letter-spacing: 1px; }
+.explanation { margin-top: 10px; padding: 10px 12px; background: rgba(46,213,115,0.08); border-left: 3px solid var(--correct); border-radius: 0 8px 8px 0; font-size: 13px; line-height: 1.6; color: var(--text-dim); display: none; }
+.explanation.visible { display: block; }
+.results { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 24px; text-align: center; animation: fadeIn 0.5s ease; }
+.results .score { font-size: 48px; font-weight: 800; margin: 16px 0; }
+.results .score .pct { font-size: 24px; color: var(--text-dim); }
+.results .score.excellent { color: var(--correct); }
+.results .score.good { color: var(--accent-light); }
+.results .score.needs-work { color: var(--wrong); }
+.results .message { font-size: 16px; color: var(--text-dim); margin-bottom: 20px; line-height: 1.5; }
+.results-detail { text-align: left; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border); }
+.results-detail h3 { font-size: 14px; color: var(--text-dim); margin-bottom: 12px; text-transform: uppercase; letter-spacing: 1px; }
+.result-item { padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.05); font-size: 14px; line-height: 1.5; }
+.result-item .ri-q { color: var(--text-dim); margin-bottom: 4px; }
+.result-item .ri-correct { color: var(--correct); font-weight: 600; }
+.result-item .ri-wrong { color: var(--wrong); font-weight: 600; text-decoration: line-through; margin-right: 8px; }
+.restart-btn { background: linear-gradient(135deg, var(--accent), var(--accent-light)); border: none; border-radius: var(--btn-radius); padding: 16px 40px; font-size: 16px; font-weight: 700; color: white; cursor: pointer; margin-top: 20px; transition: all 0.2s ease; }
+.restart-btn:active { transform: scale(0.97); }
+.hidden { display: none; }
+.speed-btn { background: rgba(255,255,255,0.08); border: 1px solid var(--border); border-radius: 20px; padding: 6px 14px; font-size: 13px; color: var(--text-dim); cursor: pointer; transition: all 0.2s ease; }
+.subtitles { background: rgba(255,255,255,0.04); border: 1px solid var(--border); border-radius: 10px; padding: 14px; margin-top: 10px; text-align: left; }
+.subtitles .sub-toggle { font-size: 12px; color: var(--accent-light); cursor: pointer; margin-bottom: 8px; display: block; }
+.subtitles .sub-line { margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid rgba(255,255,255,0.05); }
+.subtitles .sub-line:last-child { border-bottom: none; margin-bottom: 0; }
+.subtitles .sub-speaker { font-size: 11px; color: var(--accent-light); text-transform: uppercase; margin-bottom: 2px; }
+.subtitles .sub-hanzi { font-size: 16px; color: var(--text); line-height: 1.6; }
+.speed-btn:active { transform: scale(0.95); }
+.speed-btn.active { background: rgba(233,69,96,0.2); border-color: var(--accent); color: var(--accent-light); font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header"><h1>Shopping: Winter Sales, Returns &amp; Credit Notes + Both / Either / Neither</h1><div class="subtitle">2026-12-10</div></div>
+  <div class="phrase-box"><div class="label">💡 Фраза дня</div><div class="phrase">Shop till you drop</div><div class="translation">Shop till you drop — «шопиться до упаду», ходить по магазинам, пока не свалишься с ног. Весёлая фраза про марафон покупок: «The January sales start on Saturday — we shop till we drop» — «Распродажи начинаются в субботу — будем шопиться до упаду». Родня по духу: retail therapy — «шопинг как терапия», поход по магазинам ради настроения, а не вещей. В диалоге Хлоя бережёт силы к январским распродажам, так что фраза дня как раз кстати. Напоминание от кассира: после такого марафона падают и цены, и кошельки.</div></div>
+  <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+  <div id="quizContent"></div>
+  <div class="results hidden" id="results">
+    <div style="font-size:14px;color:var(--text-dim);text-transform:uppercase;letter-spacing:1px;">Результат</div>
+    <div class="score" id="scoreDisplay"></div>
+    <div class="message" id="scoreMessage"></div>
+    <div class="results-detail" id="resultsDetail"></div>
+    <button class="restart-btn" onclick="restartQuiz()">Пройти ещё раз</button>
+  </div>
+</div>
+<script>
+const quizData = {"title": "Shopping: Winter Sales, Returns & Credit Notes + Both / Either / Neither", "subtitle": "2026-12-10", "date": "2026-12-10", "phrase_of_the_day": "Shop till you drop", "phrase_translation": "Shop till you drop — «шопиться до упаду», ходить по магазинам, пока не свалишься с ног. Весёлая фраза про марафон покупок: «The January sales start on Saturday — we shop till we drop» — «Распродажи начинаются в субботу — будем шопиться до упаду». Родня по духу: retail therapy — «шопинг как терапия», поход по магазинам ради настроения, а не вещей. В диалоге Хлоя бережёт силы к январским распродажам, так что фраза дня как раз кстати. Напоминание от кассира: после такого марафона падают и цены, и кошельки.", "audio_url": "https://nataliastanislavovna.github.io/english-quiz/lessons/audio_1210.mp3", "sections": [{"id": "s1", "title": "Vocabulary — Shopping & Winter Sales", "icon": "📚", "theory": "", "instruction": "", "questions": [{"id": "v1", "type": "choice", "sentence": "Chloe has no receipt, so Lucas offers her a credit note. What is a credit note?", "options": ["Store credit that works like money, but only in that one shop", "A bank note that the shop prints for customers who pay in cash", "A written promise that the shop will order the item in her size", "A ticket that takes fifty percent off everything she buys next"], "correct": "Store credit that works like money, but only in that one shop", "explanation": "A credit note is store credit. It works like money, but only in that shop, and it usually expires. Lucas says it works like money, but only in this shop, and it expires in six months. Why the other options are wrong: the option \"A bank note that the shop prints for customers who pay in cash\" - shops do not print money, and a credit note comes from returning goods, not from paying in cash; \"A written promise that the shop will order the item in her size\" - that would be a special order, and Lucas offers the credit note instead of a refund; \"A ticket that takes fifty percent off everything she buys next\" - a credit note carries the full price of the jumper, not a percentage off."}, {"id": "v2", "type": "choice", "sentence": "While Lucas checks the store room, Chloe says she has been window shopping at the scarf display. What does window shopping mean?", "options": ["Looking at goods in windows and displays without any plan to buy", "Waiting near the display while an assistant brings you the right size", "Comparing prices of scarves in several different shops before paying", "Buying many small cheap items instead of one large expensive thing"], "correct": "Looking at goods in windows and displays without any plan to buy", "explanation": "Window shopping means looking at things in shop windows and displays for pleasure, with no plan to buy anything. Chloe passes the time this way while Lucas searches for the jumpers. Why the other options are wrong: the option \"Waiting near the display while an assistant brings you the right size\" - that is simply waiting for service, no looking around is involved; \"Comparing prices of scarves in several different shops before paying\" - comparing prices in different shops is called shopping around; \"Buying many small cheap items instead of one large expensive thing\" - window shopping involves no buying at all."}, {"id": "v3", "type": "choice", "sentence": "Lucas cannot give Chloe a refund without a receipt. What is a refund?", "options": ["Money returned to the customer for an item taken back to the shop", "Another item of the same price that the customer chooses instead", "A polite letter from the shop explaining its returns policy in full", "A smaller size of the same item, brought from the store room by staff"], "correct": "Money returned to the customer for an item taken back to the shop", "explanation": "A refund is your money back. Without a receipt, the shop cannot be sure the item was bought there, so Lucas cannot refund - but he can offer an exchange or a credit note. Why the other options are wrong: the option \"Another item of the same price that the customer chooses instead\" - that is an exchange, which Lucas offers as an alternative to a refund; \"A polite letter from the shop explaining its returns policy in full\" - a refund is money, not a letter; \"A smaller size of the same item, brought from the store room by staff\" - that is simply part of the exchange."}, {"id": "v4", "type": "choice", "sentence": "Chloe asks whether the small jumper is still in the sale. What does it mean when an item is in the sale?", "options": ["Its price is reduced for a limited time, often at the end of a season", "It is the last one in the shop and cannot be exchanged or returned", "It has a small mark or a broken zip, so the shop sells it more cheaply", "It belongs to the new collection and will cost even more next month"], "correct": "Its price is reduced for a limited time, often at the end of a season", "explanation": "A sale is a period when the shop reduces prices, often at the end of a season. The jumper was in the sale, but Lucas says the sale ended yesterday - the price is back to normal. Why the other options are wrong: the option \"It is the last one in the shop and cannot be exchanged or returned\" - that describes a final sale item, a special case, not the general meaning; \"It has a small mark or a broken zip, so the shop sells it more cheaply\" - that is a damaged or second-quality item; \"It belongs to the new collection and will cost even more next month\" - new collections are full price, not sale price."}]}, {"id": "s2", "title": "Grammar — Both, Either and Neither", "icon": "📖", "theory": "", "instruction": "", "questions": [{"id": "g1", "type": "choice", "sentence": "Complete the sentence. Chloe tried on the blue and the green jumpers, but ___ of them looked right on her.", "options": ["Neither", "Both", "Either", "All"], "correct": "Neither", "explanation": "Neither of them means not one and not the other of the two. The word but tells us the result was bad, so neither of them looked right. Why the other options are wrong: the option \"Both\" - both of them looked right would mean the two jumpers looked good, the opposite of the sentence; \"Either\" - either of them needs a negative verb, as in she did not like either of them; \"All\" - all is for three or more things, and there are only two jumpers."}, {"id": "g2", "type": "choice", "sentence": "Complete the sentence. Neither of the two sizes ___ her, so Lucas went to look in the store room.", "options": ["fits", "fit", "are fitting", "have fitted"], "correct": "fits", "explanation": "After neither of, careful English uses a singular verb - neither of the two sizes fits her. Why the other options are wrong: the option \"fit\" - fit is the plural form, and neither of normally takes the singular in careful English; \"are fitting\" - the continuous form is wrong here, because this is a plain statement about size, not an action in progress; \"have fitted\" - the present perfect suggests experience over time, not a simple fact about these two sizes."}, {"id": "g3", "type": "choice", "sentence": "Complete the sentence. You can pay ___ in cash or by card - the till takes both.", "options": ["either", "neither", "both", "whether"], "correct": "either", "explanation": "Either...or offers a choice of two - pay in cash or pay by card, one of the two. The sentence ends with the till takes both, which confirms that the two possibilities exist. Why the other options are wrong: the option \"neither\" - neither...nor joins two negatives, and it would say that no payment works; \"both\" - both goes with and, as in both cash and cards, not with or; \"whether\" - whether introduces an indirect question, as in I asked whether they took cards."}, {"id": "g4", "type": "choice", "sentence": "Complete the sentence. Both the medium and the small ___ in stock, so Chloe could choose.", "options": ["were", "was", "is", "has been"], "correct": "were", "explanation": "Both...and always takes a plural verb - two sizes, so both the medium and the small were in stock. Why the other options are wrong: the option \"was\" - was is singular, but both...and speaks about two things together; \"is\" - the sentence is about the past visit to the shop, so the present form does not fit; \"has been\" - the present perfect does not fit the past context set by could choose."}]}, {"id": "s3", "title": "Practical English — At the Shop", "icon": "💬", "theory": "", "instruction": "", "questions": [{"id": "p1", "type": "choice", "sentence": "Your aunt gave you a jumper for your birthday, but the size is wrong. You bring it back to the shop. What do you say?", "options": ["Hello. I would like to exchange this jumper for a smaller size. It was a gift, so I am afraid I have no receipt.", "This jumper is the wrong size, and I want my money back today, receipt or no receipt.", "My aunt bought this here, so you must find her bank statement and check what she paid for it.", "Could you tell me who chose this colour for me? I need to have a serious word with that person."], "correct": "Hello. I would like to exchange this jumper for a smaller size. It was a gift, so I am afraid I have no receipt.", "explanation": "The good version states the request clearly - an exchange for a smaller size - and explains the missing receipt honestly with it was a gift and I am afraid. The assistant can then offer what the shop allows. Why the other options are wrong: the option \"This jumper is the wrong size, and I want my money back today, receipt or no receipt.\" - demanding a refund without a receipt is pushy, and most shops may simply refuse; \"My aunt bought this here, so you must find her bank statement and check what she paid for it.\" - checking the aunt's bank statement is not the shop's job; \"Could you tell me who chose this colour for me? I need to have a serious word with that person.\" - this is not a request for service at all."}, {"id": "p2", "type": "choice", "sentence": "You are holding a scarf, and the window sign says fifty percent off. You want to know if the scarf is included. What do you ask?", "options": ["Excuse me, could you tell me whether this scarf is in the sale as well, or only the jumpers?", "Why is this scarf full price? Your sign clearly says fifty percent off everything.", "Is this scarf cheap or not? I do not have all day to stand here and find out.", "How much did this scarf cost last winter? I want the old price, not the new one."], "correct": "Excuse me, could you tell me whether this scarf is in the sale as well, or only the jumpers?", "explanation": "The polite question opens with Excuse me and uses an indirect question - could you tell me whether - with normal sentence order after whether. This is useful, because sale signs often cover only selected items. Why the other options are wrong: the option \"Why is this scarf full price? Your sign clearly says fifty percent off everything.\" - this assumes the sign is right and sounds like an accusation; \"Is this scarf cheap or not? I do not have all day to stand here and find out.\" - rude and impatient; \"How much did this scarf cost last winter? I want the old price, not the new one.\" - the old price does not help you today."}]}, {"id": "s4", "title": "Challenge", "icon": "✏️", "theory": "", "instruction": "", "questions": [{"id": "c1", "type": "choice", "sentence": "Complete the sentence. Neither the shop assistant nor the store managers ___ able to find the gift receipt in the system.", "options": ["were", "was", "is", "are being"], "correct": "were", "explanation": "With neither...nor, the verb agrees with the nearer subject - here the store managers, which is plural, so were is correct. Why the other options are wrong: the option \"was\" - was would agree with the assistant, but the assistant is not the nearer subject in this sentence; \"is\" - the sentence is about a past search, so the present form does not fit; \"are being\" - the continuous form is wrong with able to find, which describes a completed attempt, not an action in progress."}, {"id": "c2", "type": "choice", "sentence": "Complete the sentence. There were Christmas markets on ___ side of the street, so they walked slowly and looked at everything.", "options": ["either", "neither", "both", "every"], "correct": "either", "explanation": "On either side of the street is a fixed pattern where either means each of the two sides - so the markets stood on both sides, and the walkers had plenty to look at. Why the other options are wrong: the option \"neither\" - neither side would mean there were no markets at all, but they stopped and looked at everything; \"both\" - both needs a plural noun, so it would have to be both sides; \"every\" - every describes three or more things seen separately, not the two sides of one street."}]}, {"id": "s5", "title": "Listening Comprehension", "icon": "🎧", "theory": "", "instruction": "Listen to the audio, then answer the questions below.", "questions": [{"id": "l1", "type": "listen", "sentence": "Listen to the dialogue. Why can the shop not simply give Chloe her money back?", "options": ["She has no receipt, so the shop can only offer an exchange or store credit", "The till is closing, and refunds are only possible during the first hour of the day", "The jumper was bought in another branch, and refunds happen only in that branch", "Her aunt paid in cash, and the shop never gives refunds for cash purchases at all"], "correct": "She has no receipt, so the shop can only offer an exchange or store credit", "explanation": "Chloe has no receipt, because her aunt believes receipts ruin the magic of giving. Lucas says that without a receipt he cannot give a refund, but he can offer an exchange or a credit note. Why the other options are wrong: the option \"The till is closing, and refunds are only possible during the first hour of the day\" - nobody mentions opening hours or a closing till; \"The jumper was bought in another branch, and refunds happen only in that branch\" - the dialogue never says the jumper came from another branch; \"Her aunt paid in cash, and the shop never gives refunds for cash purchases at all\" - the way the aunt paid is never mentioned, the problem is the missing receipt.", "audio_text": "Chloe(F): Hello. I would like to exchange this jumper, please. It was a birthday gift from my aunt.\nLucas(M): Of course. Do you have the receipt with you?\nChloe(F): Not exactly. My aunt believes receipts ruin the magic of giving.\nLucas(M): They certainly do. Without a receipt I cannot give you a refund, but I can offer you an exchange or a credit note.\nChloe(F): What exactly is a credit note?\nLucas(M): Store credit. It works like money, but only in this shop, and it expires in six months.\nChloe(F): My aunt would call that a challenge, not a limitation.\nLucas(M): That is the spirit. So what is wrong with the jumper? The colour?\nChloe(F): The colour is lovely. The size is optimistic. My aunt is convinced I am a medium. I have never in my life been a medium.\nLucas(M): Then let us check the rail. We should have the medium and the small, but neither of them is hanging there. One moment.\nChloe(F): Take your time. I have been window shopping at that scarf display for the last ten minutes anyway.\nLucas(M): Found them, behind the jumpers nobody wants. Would you like to try both on? The fitting room is behind the mirrors.\nChloe(F): The small one is perfect. Is it still in the sale?\nLucas(M): It was, but the sale ended yesterday, I am afraid. The sign is still up because nobody has taken it down.\nChloe(F): So the sign is a lie?\nLucas(M): The sign is optimistic. Like your aunt.\nChloe(F): Then I will take the credit note. I want to be ready for the January sales, and my aunt deserves an excited phone call.\nLucas(M): Half of our customers say exactly the same thing in December. Here you are. The note fits into a normal wallet, which is more than the jumper ever did."}, {"id": "l2", "type": "listen", "sentence": "Listen to the dialogue. Why is the small jumper no longer half price?", "options": ["The sale ended yesterday, although nobody has taken the sign down yet", "The small sizes were never part of the sale, only the medium ones were", "Chloe's aunt already bought the very last jumper that was in the sale", "The assistant removed the discount because Chloe argued about the receipt"], "correct": "The sale ended yesterday, although nobody has taken the sign down yet", "explanation": "Lucas says the jumper was in the sale, but the sale ended yesterday - the sign is still up only because nobody has taken it down. Chloe jokes that the sign is a lie, and Lucas answers that the sign is optimistic. Why the other options are wrong: the option \"The small sizes were never part of the sale, only the medium ones were\" - Lucas says the jumper was in the sale, so sizes are not the issue; \"Chloe's aunt already bought the very last jumper that was in the sale\" - the aunt bought one jumper, but nothing is sold out; \"The assistant removed the discount because Chloe argued about the receipt\" - nobody argues, and the assistant is friendly throughout.", "audio_text": "Chloe(F): Hello. I would like to exchange this jumper, please. It was a birthday gift from my aunt.\nLucas(M): Of course. Do you have the receipt with you?\nChloe(F): Not exactly. My aunt believes receipts ruin the magic of giving.\nLucas(M): They certainly do. Without a receipt I cannot give you a refund, but I can offer you an exchange or a credit note.\nChloe(F): What exactly is a credit note?\nLucas(M): Store credit. It works like money, but only in this shop, and it expires in six months.\nChloe(F): My aunt would call that a challenge, not a limitation.\nLucas(M): That is the spirit. So what is wrong with the jumper? The colour?\nChloe(F): The colour is lovely. The size is optimistic. My aunt is convinced I am a medium. I have never in my life been a medium.\nLucas(M): Then let us check the rail. We should have the medium and the small, but neither of them is hanging there. One moment.\nChloe(F): Take your time. I have been window shopping at that scarf display for the last ten minutes anyway.\nLucas(M): Found them, behind the jumpers nobody wants. Would you like to try both on? The fitting room is behind the mirrors.\nChloe(F): The small one is perfect. Is it still in the sale?\nLucas(M): It was, but the sale ended yesterday, I am afraid. The sign is still up because nobody has taken it down.\nChloe(F): So the sign is a lie?\nLucas(M): The sign is optimistic. Like your aunt.\nChloe(F): Then I will take the credit note. I want to be ready for the January sales, and my aunt deserves an excited phone call.\nLucas(M): Half of our customers say exactly the same thing in December. Here you are. The note fits into a normal wallet, which is more than the jumper ever did."}]}], "subtitles": [{"speaker": "Chloe", "text": "Hello. I would like to exchange this jumper, please. It was a birthday gift from my aunt."}, {"speaker": "Lucas", "text": "Of course. Do you have the receipt with you?"}, {"speaker": "Chloe", "text": "Not exactly. My aunt believes receipts ruin the magic of giving."}, {"speaker": "Lucas", "text": "They certainly do. Without a receipt I cannot give you a refund, but I can offer you an exchange or a credit note."}, {"speaker": "Chloe", "text": "What exactly is a credit note?"}, {"speaker": "Lucas", "text": "Store credit. It works like money, but only in this shop, and it expires in six months."}, {"speaker": "Chloe", "text": "My aunt would call that a challenge, not a limitation."}, {"speaker": "Lucas", "text": "That is the spirit. So what is wrong with the jumper? The colour?"}, {"speaker": "Chloe", "text": "The colour is lovely. The size is optimistic. My aunt is convinced I am a medium. I have never in my life been a medium."}, {"speaker": "Lucas", "text": "Then let us check the rail. We should have the medium and the small, but neither of them is hanging there. One moment."}, {"speaker": "Chloe", "text": "Take your time. I have been window shopping at that scarf display for the last ten minutes anyway."}, {"speaker": "Lucas", "text": "Found them, behind the jumpers nobody wants. Would you like to try both on? The fitting room is behind the mirrors."}, {"speaker": "Chloe", "text": "The small one is perfect. Is it still in the sale?"}, {"speaker": "Lucas", "text": "It was, but the sale ended yesterday, I am afraid. The sign is still up because nobody has taken it down."}, {"speaker": "Chloe", "text": "So the sign is a lie?"}, {"speaker": "Lucas", "text": "The sign is optimistic. Like your aunt."}, {"speaker": "Chloe", "text": "Then I will take the credit note. I want to be ready for the January sales, and my aunt deserves an excited phone call."}, {"speaker": "Lucas", "text": "Half of our customers say exactly the same thing in December. Here you are. The note fits into a normal wallet, which is more than the jumper ever did."}]};
+let answered = 0, totalQuestions = 0, answers = {}, sectionData = [];
+
+function init() {
+  sectionData = quizData.sections || quizData;
+  sectionData.forEach(s => {
+    if (!answers[s.id]) answers[s.id] = {};
+    (s.questions || []).forEach(q => { totalQuestions++; answers[s.id][q.id] = null; });
+  });
+  renderAll(); updateProgress();
+  // Fix: after audio ends, reset so it can be replayed
+  var audioEl = document.getElementById('dialogAudio');
+  if (audioEl) {
+    audioEl.addEventListener('ended', function() {
+      this.currentTime = 0;
+      this.pause();
+    });
+  }
+}
+
+function renderAll() {
+  const c = document.getElementById('quizContent'); c.innerHTML = ''; let gq = 0;
+  // Dialogue card at the TOP (before all questions)
+  var dAudioTexts = [];
+  sectionData.forEach(s => (s.questions||[]).forEach(q => { if (q.type==='listen' && q.audio_text) dAudioTexts.push(q.audio_text); }));
+  dAudioTexts = [...new Set(dAudioTexts)];
+  var dAudioUrl = quizData.audio_url || '';
+  var subData = quizData.subtitles || [];
+  if (dAudioTexts.length > 0 || subData.length > 0) {
+    let h = '<div class="section-card dialogue-card" id="dialogueCard">';
+    h += '<div class="section-title"><span class="icon">🎧</span> Dialogue — сначала послушай</div>';
+    h += '<div class="section-audio">';
+    if (dAudioUrl) {
+      h += '<audio id="dialogAudio" controls preload="auto" style="width:100%;border-radius:10px;margin-bottom:6px;">';
+      h += '<source src="' + dAudioUrl + '" type="audio/mpeg">';
+      h += '</audio>';
+      h += '<div style="margin-top:8px;display:flex;justify-content:center;gap:8px;align-items:center;">';
+      h += '<span style="font-size:12px;color:var(--text-dim);">Скорость:</span>';
+      h += '<button class="speed-btn" data-speed="0.5" onclick="setAudioSpeed(0.5,this)">🐢 0.5x</button>';
+      h += '<button class="speed-btn" data-speed="0.75" onclick="setAudioSpeed(0.75,this)">0.75x</button>';
+      h += '<button class="speed-btn active" data-speed="1" onclick="setAudioSpeed(1,this)">1x</button>';
+      h += '</div>';
+    } else {
+      h += '<button class="speak-btn" id="dialogueSpeak" data-audio-b64="' + btoa(unescape(encodeURIComponent(JSON.stringify(dAudioTexts)))) + '" onclick="speakSection(this)">🔊</button>';
+    }
+    h += '<div style="font-size:12px;color:var(--text-dim);margin-top:6px;">Послушай и прочитай диалог — вопросы ниже по нему</div>';
+    // Copy button (copies the whole dialogue text to clipboard)
+    h += '<div style="margin-top:10px;display:flex;justify-content:center;">';
+    h += '<button class="speed-btn" style="padding:10px 18px;font-size:14px;" id="copyDialogueBtn" onclick="copyDialogue(this)">📋 Скопировать текст диалога</button>';
+    h += '</div>';
+    // Subtitles / transcript (expandable)
+    if (subData.length > 0) {
+      h += '<div class="subtitles">';
+      h += '<span class="sub-toggle" onclick="toggleSubs(this)">📝 Текст диалога (нажми, чтобы показать/скрыть)</span>';
+      h += '<div class="sub-body" style="display:none;">';
+      subData.forEach(function(sl) {
+        h += '<div class="sub-line">';
+        h += '<div class="sub-speaker">' + esc(sl.speaker) + '</div>';
+        h += '<div class="sub-hanzi">' + esc(sl.text) + '</div>';
+        h += '</div>';
+      });
+      h += '</div>';
+      h += '</div>';
+    }
+    h += '</div>';
+    h += '</div>';
+    c.insertAdjacentHTML('beforeend', h);
+  }
+  sectionData.forEach(sec => {
+    let h = '<div class="section-card" id="section_' + sec.id + '">';
+    h += '<div class="section-title"><span class="icon">' + (sec.icon||'📝') + '</span>' + esc(sec.title) + '</div>';
+    if (sec.theory) h += '<div class="theory">' + fmtTheory(sec.theory) + '</div>';
+    if (sec.instruction) h += '<div style="font-size:14px;color:var(--text-dim);margin-bottom:14px;">' + esc(sec.instruction) + '</div>';
+    // Listening section: compact replay button instead of the big audio block
+    var secAudioTexts = [...new Set((sec.questions||[]).filter(q=>q.type==='listen'&&q.audio_text).map(q=>q.audio_text))];
+    if (secAudioTexts.length > 0) {
+      h += '<div class="section-audio">';
+      h += '<button class="speed-btn" style="padding:10px 18px;font-size:14px;" onclick="replayDialogue()">▶ Прослушать диалог ещё раз</button>';
+      h += '</div>';
+    }
+    (sec.questions||[]).forEach(q => {
+      gq++; h += '<div class="question-block"><div class="question-number">Вопрос ' + gq + '</div>';
+      if (q.sentence) h += '<div class="sentence">' + fmtSent(q.sentence, sec.id, q.id, q.type) + '</div>';
+      h += renderOpts(sec.id, q);
+      if (q.explanation) h += '<div class="explanation" id="exp_'+sec.id+'_'+q.id+'">' + esc(q.explanation) + '</div>';
+      h += '</div>';
+    });
+    h += '</div>'; c.insertAdjacentHTML('beforeend', h);
+  });
+}
+
+function copyDialogue(btn) {
+  var subData = quizData.subtitles || [];
+  var text = subData.map(function(sl) { return sl.speaker + ': ' + sl.text; }).join('\n');
+  if (!text) {
+    var t = [];
+    sectionData.forEach(s => (s.questions||[]).forEach(q => { if (q.type==='listen' && q.audio_text) t.push(q.audio_text); }));
+    text = t.join('\n');
+  }
+  function done(ok) {
+    var old = '📋 Скопировать текст диалога';
+    btn.textContent = ok ? '✓ Скопировано' : '✗ Не удалось скопировать';
+    setTimeout(function() { btn.textContent = old; }, 2200);
+  }
+  function fallbackCopy(txt) {
+    var ta = document.createElement('textarea'); ta.value = txt;
+    ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.focus(); ta.select();
+    var ok = false; try { ok = document.execCommand('copy'); } catch(e) {}
+    document.body.removeChild(ta); return ok;
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(function() { done(true); }, function() {
+      done(fallbackCopy(text));
+    });
+  } else {
+    done(fallbackCopy(text));
+  }
+}
+
+function replayDialogue() {
+  var card = document.getElementById('dialogueCard');
+  if (card) card.scrollIntoView({behavior:'smooth', block:'center'});
+  var a = document.getElementById('dialogAudio');
+  if (a) { a.currentTime = 0; a.play(); return; }
+  var btn = document.getElementById('dialogueSpeak');
+  if (btn) speakSection(btn);
+}
+
+function speakSection(btn) {
+  const texts = JSON.parse(decodeURIComponent(escape(atob(btn.dataset.audioB64))));
+  if (window.speechSynthesis) window.speechSynthesis.cancel();
+  document.querySelectorAll('.speak-btn').forEach(b => b.classList.remove('speaking'));
+  if (!btn || texts.length === 0) return; btn.classList.add('speaking');
+  const v = window.speechSynthesis.getVoices();
+  const voice = v.find(x=>x.lang.startsWith('en')&&/female/i.test(x.name)) || v.find(x=>x.lang.startsWith('en-')) || v.find(x=>x.lang.startsWith('en'));
+  let idx = 0;
+  function next() {
+    if (idx >= texts.length) { btn.classList.remove('speaking'); return; }
+    const u = new SpeechSynthesisUtterance(texts[idx]); u.lang='en-US'; u.rate=0.85;
+    if (voice) u.voice = voice;
+    u.onend = () => { idx++; setTimeout(next, 400); };
+    u.onerror = () => { btn.classList.remove('speaking'); };
+    window.speechSynthesis.speak(u);
+  }
+  next();
+}
+function speak(btn) {
+  const text = btn.dataset.audioText;
+  if (window.speechSynthesis) window.speechSynthesis.cancel();
+  document.querySelectorAll('.speak-btn').forEach(b => b.classList.remove('speaking'));
+  if (!btn) return; btn.classList.add('speaking');
+  const u = new SpeechSynthesisUtterance(text); u.lang='en-US'; u.rate=0.85;
+  const v = window.speechSynthesis.getVoices();
+  const ev = v.find(x=>x.lang.startsWith('en')&&/female/i.test(x.name)) || v.find(x=>x.lang.startsWith('en-')) || v.find(x=>x.lang.startsWith('en'));
+  if (ev) u.voice = ev;
+  u.onend = () => btn.classList.remove('speaking');
+  u.onerror = () => btn.classList.remove('speaking');
+  window.speechSynthesis.speak(u);
+}
+
+if (window.speechSynthesis) { window.speechSynthesis.getVoices(); if (window.speechSynthesis.onvoiceschanged!==undefined) { window.speechSynthesis.onvoiceschanged = function(){}; } }
+
+function fmtTheory(t) { return esc(t).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\n/g,'<br>'); }
+function fmtSent(s,sid,qid,type) { if(!s) return ''; if(type==='choice'||type==='listen') { let bi=0; return esc(s).replace(/___+/g, function() { return '<span class="blank" id="blank_'+sid+'_'+qid+'_'+(bi++)+'">___</span>'; }); } return esc(s); }
+
+function renderOpts(sid, q) {
+  const L='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  if (q.type==='tf') return '<div class="options horizontal"><button class="option-btn tf-btn" data-sec="'+sid+'" data-q="'+q.id+'" data-val="T" onclick="sel(this)">✓ True</button><button class="option-btn tf-btn" data-sec="'+sid+'" data-q="'+q.id+'" data-val="F" onclick="sel(this)">✗ False</button></div>';
+  if (q.type==='choice'||q.type==='listen') {
+    let h='<div class="options">';
+    var _opts = (q.options||[]).slice();
+    for (var _i=_opts.length-1; _i>0; _i--) { var _j=Math.floor(Math.random()*(_i+1)); var _t=_opts[_i]; _opts[_i]=_opts[_j]; _opts[_j]=_t; }
+    _opts.forEach((o,i) => { h+='<button class="option-btn" data-sec="'+sid+'" data-q="'+q.id+'" data-val="'+esc(o)+'" onclick="sel(this)"><span class="letter">'+L[i]+'</span>'+esc(o)+'</button>'; });
+    return h+'</div>';
+  }
+  return '';
+}
+
+function sel(btn) {
+  const sid=btn.dataset.sec, qid=btn.dataset.q, val=btn.dataset.val;
+  if(answers[sid][qid]!==null) return;
+  answers[sid][qid]=val; answered++;
+  const sec=sectionData.find(s=>s.id===sid), q=sec.questions.find(x=>x.id==qid);
+  const corr=String(q.correct), ok=val===corr;
+  btn.parentElement.querySelectorAll('.option-btn').forEach(s => {
+    s.disabled=true; if(s.dataset.val===corr) s.classList.add('correct'); if(s===btn&&!ok) s.classList.add('wrong');
+  });
+  const blanks=document.querySelectorAll('[id^="blank_'+sid+'_'+qid+'"]');
+  if(blanks.length) {
+    const parts=corr.split(/\s*\.\.\.\s*/).filter(w=>w.trim());
+    if(parts.length>1 && blanks.length>1) {
+      blanks.forEach((b,bi)=> { if(parts[bi]) { b.textContent=parts[bi]; b.classList.add(ok?'filled':'wrong-fill'); } });
+    } else {
+      blanks[0].textContent=corr.replace(/\s*\.\.\.\s*/g,' ');
+      blanks[0].classList.add(ok?'filled':'wrong-fill');
+      for(let bi=1;bi<blanks.length;bi++) { blanks[bi].textContent=''; blanks[bi].classList.add(ok?'filled':'wrong-fill'); }
+    }
+  }
+  const ex=document.getElementById('exp_'+sid+'_'+qid); if(ex) ex.classList.add('visible');
+  updateProgress();
+  if(answered>=totalQuestions) setTimeout(showRes, 800);
+}
+
+function updateProgress() { document.getElementById('progressFill').style.width = (totalQuestions>0?(answered/totalQuestions*100):0)+'%'; }
+
+function showRes() {
+  document.getElementById('quizContent').classList.add('hidden');
+  document.getElementById('results').classList.remove('hidden');
+  let ok=0, d='';
+  sectionData.forEach(sec => {
+    sec.questions.forEach(q => {
+      const ua=answers[sec.id][q.id], cs=String(q.correct), isOK=ua===cs; if(isOK) ok++;
+      d+='<div class="result-item"><div class="ri-q">'+esc(sec.title)+' — '+q.id+'</div>';
+      if(q.sentence) d+='<div>'+esc(q.sentence.replace(/___+/g,cs))+'</div>';
+      else if(q.options) d+='<div>'+esc(q.options.join(' / '))+'</div>';
+      if(!isOK&&ua!==null) d+='<div><span class="ri-wrong">'+esc(ua)+'</span> <span class="ri-correct">'+esc(cs)+'</span></div>';
+      if(isOK) d+='<div><span class="ri-correct">✓ '+esc(cs)+'</span></div>';
+      if(q.explanation) d+='<div style="color:var(--text-dim);font-size:12px;margin-top:4px;">'+esc(q.explanation)+'</div>';
+      d+='</div>';
+    });
+  });
+  const p=Math.round(ok/totalQuestions*100), el=document.getElementById('scoreDisplay');
+  el.innerHTML=ok+'/'+totalQuestions+' <span class="pct">('+p+'%)</span>';
+  el.className='score '+(p>=90?'excellent':p>=60?'good':'needs-work');
+  let m=''; if(p>=90) m='🎉 Отлично!'; else if(p>=70) m='👍 Хороший результат!'; else if(p>=50) m='📚 Стоит повторить.'; else m='💪 Попробуй ещё раз!';
+  document.getElementById('scoreMessage').textContent=m;
+  document.getElementById('resultsDetail').innerHTML='<h3>Подробно</h3>'+d;
+}
+
+function restartQuiz() {
+  answered=0; if(window.speechSynthesis) window.speechSynthesis.cancel();
+  Object.keys(answers).forEach(k=>Object.keys(answers[k]).forEach(qk=>answers[k][qk]=null));
+  document.getElementById('quizContent').classList.remove('hidden');
+  document.getElementById('results').classList.add('hidden');
+  renderAll(); updateProgress(); window.scrollTo(0,0);
+  // Re-attach audio ended handler after re-render
+  var audioEl = document.getElementById('dialogAudio');
+  if (audioEl) {
+    audioEl.addEventListener('ended', function() {
+      this.currentTime = 0;
+      this.pause();
+    });
+  }
+}
+
+function setAudioSpeed(speed, btn) {
+  const audio = document.getElementById('dialogAudio');
+  if (audio) audio.playbackRate = speed;
+  document.querySelectorAll('.speed-btn').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+}
+
+function esc(s) { if(!s) return ''; const d=document.createElement('div'); d.textContent=s; return d.innerHTML; }
+function toggleSubs(el) { var body = el.parentElement.querySelector('.sub-body'); if (body) body.style.display = body.style.display === 'none' ? 'block' : 'none'; }
+init();
+</script>
+</body>
+</html>
